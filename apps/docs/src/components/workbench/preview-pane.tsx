@@ -203,7 +203,7 @@ export function PreviewPane({
             </div>
           </div>
           <p className="text-muted-foreground text-center text-xs">
-            Rendered live from <code>@patternbase/{framework}</code>
+            Rendered live from the same source you copy into your project
           </p>
         </CardContent>
       )}

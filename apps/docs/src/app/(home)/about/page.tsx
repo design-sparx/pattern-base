@@ -61,15 +61,12 @@ export default function AboutPage() {
             One typed interface, four UI libraries
           </h2>
           <p className="text-muted-foreground mt-4 max-w-2xl leading-relaxed">
-            Every pattern ships as a self-contained, fully typed React
-            component. The prop interface is defined once in{" "}
-            <code className="bg-muted rounded px-1.5 py-0.5 text-sm">
-              @patternbase/core
-            </code>{" "}
-            and implemented identically across four framework packages — so you
-            can switch UI stacks without rewriting your AI features. Patterns
-            build on each library&apos;s own primitives, inheriting your theme,
-            tokens, and design system instead of fighting them.
+            Every pattern is a self-contained, fully typed React component you
+            copy into your project and own. The prop interface is defined once
+            and implemented identically for each UI library — so you can switch
+            UI stacks without rewriting your AI features. Patterns build on each
+            library&apos;s own primitives, inheriting your theme, tokens, and
+            design system instead of fighting them.
           </p>
         </div>
       </section>
