@@ -76,14 +76,11 @@ Each pattern detail page (e.g. `/patterns/prompt-actions/open-input`) is assembl
 
 1. **Pattern metadata** (`src/data/patterns.ts`) — Arrays of patterns and categories with IDs, slugs, names, descriptions, and tags. Lookup helpers (`getPatternBySlug`, `getCategoryById`) resolve URL params to data.
 
-2. **Component registry** (`src/lib/registry.tsx`) — A map from pattern ID to component factories. Each entry has `antd`, `mantine`, and `shadcn` functions that render the actual library component with demo data:
+2. **Preview catalog** (`src/lib/preview-catalog/{antd,mantine,shadcn}.tsx`) — One map per UI library from pattern ID to a component that renders the actual library component with demo data:
 
    ```ts
-   'open-input': {
-      antd: () => <AntOpenInput placeholder="Ask anything..." />,
-      mantine: () => <MnOpenInput placeholder="Ask anything..." />,
-      shadcn: () => <ShOpenInput placeholder="Ask anything..." />,
-    }
+   // src/lib/preview-catalog/mantine.tsx
+   'open-input': () => <MnOpenInput placeholder="Ask anything..." />,
    ```
 
 3. **Snippet templates** (`src/data/snippet-templates.ts`) — Template functions keyed by pattern ID that return framework-specific usage examples shown in the Code tab.
@@ -94,7 +91,7 @@ The `ComponentPreview` component ties these together with a tabbed UI (Preview /
 
 1. Add pattern metadata to `src/data/patterns.ts`
 2. Add demo data to `src/data/demo-data.ts` if needed
-3. Register all three framework components with demo data in `src/lib/registry.tsx`
+3. Add all three framework components with demo data to the preview catalog in `src/lib/preview-catalog/{antd,mantine,shadcn}.tsx`
 4. Add snippet templates for all three frameworks in `src/data/snippet-templates.ts`
 5. Add a prop table to `src/data/props-data.ts`
 

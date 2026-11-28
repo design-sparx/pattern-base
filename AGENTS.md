@@ -47,7 +47,7 @@ Canonical repo: `https://github.com/design-sparx/pattern-base` (`origin` points 
 1. `src/data/patterns.ts` — metadata (`PatternMeta`) + lookup helpers (`getPatternBySlug()`, `getCategoryById()`, `getPatternsByCategory()`).
 2. `src/app/(shell)/patterns/[category]/[pattern]/page.tsx` — dynamic route under the `(shell)` route group, `generateStaticParams()`, renders a TOC-based layout: Overview section, Interactive Demo section (`PreviewSection` wrapping `PreviewPane` + `WorkbenchProvider`), Props section (`PropsTable`), and Docs section (`DocsCard`), plus a sticky `TableOfContents` rail on `xl+`.
 3. `src/data/demo-data.ts` — shared demo constants (`demoSuggestions`, `demoParameters`, `demoSteps`, `demoCitations`, `demoVariations`, `demoCostBreakdown`, `demoModels`).
-4. `src/lib/registry/{index,mantine,antd,shadcn}.tsx` — per-framework registries of real components; `index.tsx` builds `componentRegistry: Record<string, RegistryEntry>` by intersecting the three (a pattern is dropped unless all three frameworks register it).
+4. `src/lib/preview-catalog/{index,mantine,antd,shadcn}.tsx` — the **preview catalog**: per-framework maps of real components (`mantinePreviewCatalog`, etc.); `index.tsx` builds `previewCatalog: Record<string, PreviewCatalogEntry>` by intersecting the three (a pattern is dropped unless all three frameworks include it).
 5. `src/data/snippet-templates.ts` — auto-generated full implementations for all three frameworks; regenerate with `pnpm generate-snippets`. The docs `build` script runs it first (`pnpm generate-snippets && next build`).
 6. `src/components/workbench/workbench.tsx` — retained for reference; the pattern page now composes sections directly: `PreviewSection` (`WorkbenchProvider` + `PreviewPane`) for the live preview, `PropsTable` for props, and `DocsCard` for docs/examples.
 7. `src/components/workbench/framework-slots/` — one slot per framework, loaded with `next/dynamic` so only the active framework's chunk mounts; `preloadInactiveSlots()` prefetches the others during idle time.
@@ -64,7 +64,7 @@ Canonical repo: `https://github.com/design-sparx/pattern-base` (`origin` points 
 - On Windows, `pnpm exec eslint`/`pnpm exec prettier` fail on paths that contain `(shell)` or `[category]` — the cmd.exe launcher globs/mangles the parens and brackets (`/patterns/[category]/page.tsx was unexpected at this time`). Run them via node directly with a glob that avoids the literal bracket segment: `node ./node_modules/eslint/bin/eslint.js "src/app/(shell)/**/page.tsx"` (from `apps/docs` so the ESLint config finds the right `tsconfig.json`); same trick for prettier. Plain paths (no parens/brackets) work fine via `pnpm exec`.
 - Framework deps (react, antd, @mantine/\*) are peerDependencies externalized by tsup. shadcn/ui's Radix and icon deps are bundled by tsup; only `tailwindcss` is an external peer. Never import any framework deps into `@patternbase/core`.
 - Docs resolves workspace packages from their `dist` via `next.config.mjs` `transpilePackages`, so run `pnpm build` before working against them in docs.
-- Tests live in `packages/core`, `packages/shadcn`, and `apps/docs` (vitest + jsdom). `packages/{antd,mantine}` currently have none. Docs lib tests: `src/lib/{registry-parity,workbench-params,public-shell}.test.ts`.
+- Tests live in `packages/core`, `packages/shadcn`, and `apps/docs` (vitest + jsdom). `packages/{antd,mantine}` currently have none. Docs lib tests: `src/lib/{preview-catalog-parity,workbench-params,public-shell}.test.ts`.
 - Snippets are auto-generated from actual component source files. Run `pnpm generate-snippets` inside `apps/docs` to regenerate. The generated file (`apps/docs/src/data/snippet-templates.ts`) is tracked and committed.
 
 ## Theme System
@@ -110,7 +110,7 @@ Canonical repo: `https://github.com/design-sparx/pattern-base` (`origin` points 
 
 1. `packages/core/src/types/patterns.ts` — prop interfaces; export from `packages/core/src/index.ts`.
 2. `packages/{antd,mantine,shadcn}/src/components/<name>/` — implementation + `index.ts` barrel (in shadcn, add any needed primitives to `src/components/ui/` first), then re-export from each package `src/index.ts`.
-3. Docs app: metadata in `apps/docs/src/data/patterns.ts`; demo data in `data/demo-data.ts`; registry entry in each of `src/lib/registry/{mantine,antd,shadcn}.tsx` (the pattern is dropped from docs unless all three register it); explanation in `data/pattern-explanations.ts`; prop table in `data/props-data.ts`. Snippets are auto-generated from component source files.
+3. Docs app: metadata in `apps/docs/src/data/patterns.ts`; demo data in `data/demo-data.ts`; preview catalog entry in each of `src/lib/preview-catalog/{mantine,antd,shadcn}.tsx` (the pattern is dropped from docs unless all three include it); explanation in `data/pattern-explanations.ts`; prop table in `data/props-data.ts`. Snippets are auto-generated from component source files.
 
 ## Plans
 
