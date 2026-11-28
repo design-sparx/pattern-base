@@ -1,0 +1,71 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  installCommand,
+  installNotes,
+  REGISTRY_BASE_URL,
+} from "./install-commands";
+
+import { patterns } from "@/data/patterns";
+import { FRAMEWORKS } from "@/lib/workbench-params";
+
+describe("installNotes", () => {
+  it("says antd and Mantine items land in src/components/patternbase/<pattern>/", () => {
+    for (const lib of ["antd", "mantine"] as const) {
+      expect(installNotes("citation", lib).join(" ")).toContain(
+        "src/components/patternbase/citation/",
+      );
+    }
+  });
+
+  it("mentions the MantineProvider setup for Mantine only", () => {
+    expect(installNotes("citation", "mantine").join(" ")).toContain(
+      "MantineProvider",
+    );
+    expect(installNotes("citation", "antd").join(" ")).not.toContain(
+      "MantineProvider",
+    );
+  });
+
+  it("mentions the dropzone styles for attachments-mantine only", () => {
+    expect(installNotes("attachments", "mantine").join(" ")).toContain(
+      "@mantine/dropzone/styles.css",
+    );
+    expect(installNotes("citation", "mantine").join(" ")).not.toContain(
+      "dropzone",
+    );
+    expect(installNotes("attachments", "antd").join(" ")).not.toContain(
+      "dropzone",
+    );
+  });
+});
+
+describe("installCommand", () => {
+  it("uses the full registry URL form for every UI library", () => {
+    expect(installCommand("citation", "shadcn")).toBe(
+      "npx shadcn@latest add https://pattern-base.netlify.app/r/citation-shadcn.json",
+    );
+    expect(installCommand("citation", "antd")).toBe(
+      "npx shadcn@latest add https://pattern-base.netlify.app/r/citation-antd.json",
+    );
+    expect(installCommand("citation", "mantine")).toBe(
+      "npx shadcn@latest add https://pattern-base.netlify.app/r/citation-mantine.json",
+    );
+  });
+
+  it("is derived from the single base URL", () => {
+    expect(REGISTRY_BASE_URL).toBe("https://pattern-base.netlify.app");
+  });
+
+  it("has a command per UI library for every pattern", () => {
+    for (const { id } of patterns) {
+      for (const uiLibrary of FRAMEWORKS) {
+        expect(installCommand(id, uiLibrary)).toMatch(
+          new RegExp(
+            `^npx shadcn@latest add https://\\S+/r/${id}-${uiLibrary}\\.json$`,
+          ),
+        );
+      }
+    }
+  });
+});
