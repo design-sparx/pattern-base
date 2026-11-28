@@ -16,16 +16,39 @@ export const CORE_TYPES_FILE = join(
   "patterns.ts",
 );
 
-function componentsDir(uiLibrary: UiLibrary): string {
-  return join(PACKAGES_DIR, uiLibrary, "src", "components");
+function componentsDir(uiLibrary: UiLibrary, packagesDir = PACKAGES_DIR) {
+  return join(packagesDir, uiLibrary, "src", "components");
+}
+
+/** Where one implementation lives (it may not exist). */
+export function implementationFile(
+  uiLibrary: UiLibrary,
+  patternId: string,
+  packagesDir = PACKAGES_DIR,
+): string {
+  return join(
+    componentsDir(uiLibrary, packagesDir),
+    patternId,
+    `${patternId}.tsx`,
+  );
+}
+
+/** Pattern ids found on disk for one UI library: one folder per pattern. */
+export function listImplementedPatternIds(
+  uiLibrary: UiLibrary,
+  packagesDir = PACKAGES_DIR,
+): string[] {
+  return readdirSync(componentsDir(uiLibrary, packagesDir), {
+    withFileTypes: true,
+  })
+    .filter((d) => d.isDirectory() && d.name !== "ui")
+    .map((d) => d.name)
+    .sort();
 }
 
 /** Pattern ids, taken from the Mantine implementations (all libraries have the same set). */
 export function listPatternIds(): string[] {
-  return readdirSync(componentsDir("mantine"), { withFileTypes: true })
-    .filter((d) => d.isDirectory())
-    .map((d) => d.name)
-    .sort();
+  return listImplementedPatternIds("mantine");
 }
 
 /** Reads one implementation's source. Throws when it does not exist. */
@@ -33,11 +56,7 @@ export function readImplementationSource(
   uiLibrary: UiLibrary,
   patternId: string,
 ): string {
-  const filePath = join(
-    componentsDir(uiLibrary),
-    patternId,
-    `${patternId}.tsx`,
-  );
+  const filePath = implementationFile(uiLibrary, patternId);
   if (!existsSync(filePath)) {
     throw new Error(
       `Missing implementation: ${uiLibrary}/${patternId} (expected ${filePath})`,
