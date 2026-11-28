@@ -1,52 +1,111 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  copyAllText,
+  copyPasteInstall,
+  copyPasteUpdateGuidance,
+  dependencyInstallCommand,
   installCommand,
-  installerNote,
   installNotes,
   REGISTRY_BASE_URL,
   updateCommands,
+  usesShadcnCli,
 } from "./install-commands";
 
 import { patterns } from "@/data/patterns";
-import { FRAMEWORKS } from "@/lib/workbench-params";
+import { registrySources } from "@/data/registry-sources";
+
+const COPY_PASTE_LIBRARIES = ["antd", "mantine"] as const;
+
+describe("usesShadcnCli", () => {
+  it("is true for shadcn/ui only", () => {
+    expect(usesShadcnCli("shadcn")).toBe(true);
+    expect(usesShadcnCli("mantine")).toBe(false);
+    expect(usesShadcnCli("antd")).toBe(false);
+  });
+});
+
+describe("dependencyInstallCommand", () => {
+  it("installs exactly the given packages with one npm command", () => {
+    expect(
+      dependencyInstallCommand([
+        "@mantine/core@^9",
+        "@mantine/hooks@^9",
+        "@tabler/icons-react@^3",
+      ]),
+    ).toBe(
+      'npm install "@mantine/core@^9" "@mantine/hooks@^9" "@tabler/icons-react@^3"',
+    );
+  });
+
+  it("has no command when there is nothing to install", () => {
+    expect(dependencyInstallCommand([])).toBeUndefined();
+  });
+});
+
+describe("copyAllText", () => {
+  it("puts a filename header above each file", () => {
+    expect(
+      copyAllText([
+        { name: "a.tsx", content: "const a = 1;\n" },
+        { name: "types.ts", content: "export type T = 1;\n" },
+      ]),
+    ).toBe("// a.tsx\nconst a = 1;\n\n// types.ts\nexport type T = 1;\n");
+  });
+});
+
+describe("copyPasteInstall for antd and Mantine", () => {
+  it("installs the item's declared dependencies and copies into src/components/patternbase/<pattern>/", () => {
+    for (const { id } of patterns) {
+      for (const lib of COPY_PASTE_LIBRARIES) {
+        const shown = registrySources[id][lib];
+        const install = copyPasteInstall(id, shown);
+        expect(install.folder).toBe(`src/components/patternbase/${id}/`);
+        const packages = (install.dependencyCommand ?? "")
+          .split('"')
+          .filter((_, index) => index % 2 === 1);
+        expect(packages, `${id}-${lib}`).toEqual(shown.dependencies);
+        expect(install.copyAll).toBe(copyAllText(shown.files));
+      }
+    }
+  });
+
+  it("shows a Mantine pattern's real packages, e.g. citation", () => {
+    const install = copyPasteInstall(
+      "citation",
+      registrySources.citation.mantine,
+    );
+    expect(install.dependencyCommand).toMatch(
+      /^npm install "@mantine\/core@\^\d+"/,
+    );
+  });
+
+  it("never shows the shadcn CLI anywhere a Mantine or antd user reads", () => {
+    for (const { id } of patterns) {
+      for (const lib of COPY_PASTE_LIBRARIES) {
+        const install = copyPasteInstall(id, registrySources[id][lib]);
+        const shown = [
+          install.dependencyCommand,
+          install.folder,
+          ...installNotes(id, lib),
+        ].join("\n");
+        expect(shown, `${id}-${lib}`).not.toMatch(/shadcn/i);
+      }
+    }
+  });
+});
 
 describe("installNotes", () => {
-  it("explains that the shadcn CLI is only the installer for antd and Mantine", () => {
-    for (const lib of ["antd", "mantine"] as const) {
-      const notes = installNotes("citation", lib);
-      expect(notes[0]).toContain("shadcn CLI");
-      expect(notes[0]).toContain("Tailwind");
-      expect(notes[0]).toContain("components.json");
-    }
-  });
-
-  it("does not add the installer note for shadcn, which really uses shadcn", () => {
-    expect(installNotes("citation", "shadcn").join(" ")).not.toContain(
-      "only the installer",
+  it("says shadcn files land per components.json", () => {
+    expect(installNotes("citation", "shadcn").join(" ")).toContain(
+      "components.json",
     );
   });
 
-  it("exposes the installer note for the updates section", () => {
-    expect(installerNote("mantine")).toBe(
-      installNotes("citation", "mantine")[0],
-    );
-    expect(installerNote("antd")).toBe(installNotes("citation", "antd")[0]);
-    expect(installerNote("shadcn")).toBeUndefined();
-  });
-
-  it("says antd and Mantine items land in src/components/patternbase/<pattern>/", () => {
-    for (const lib of ["antd", "mantine"] as const) {
-      expect(installNotes("citation", lib).join(" ")).toContain(
-        "src/components/patternbase/citation/",
-      );
-    }
-  });
-
-  it("mentions the MantineProvider setup for Mantine only", () => {
-    expect(installNotes("citation", "mantine").join(" ")).toContain(
-      "MantineProvider",
-    );
+  it("mentions the MantineProvider and styles.css setup for Mantine only", () => {
+    const mantine = installNotes("citation", "mantine").join(" ");
+    expect(mantine).toContain("MantineProvider");
+    expect(mantine).toContain("@mantine/core/styles.css");
     expect(installNotes("citation", "antd").join(" ")).not.toContain(
       "MantineProvider",
     );
@@ -65,37 +124,39 @@ describe("installNotes", () => {
   });
 });
 
-describe("updateCommands", () => {
-  it("reviews with --diff and applies with --overwrite, per UI library", () => {
-    expect(updateCommands("citation", "mantine")).toEqual({
+describe("copyPasteUpdateGuidance", () => {
+  it("tells antd and Mantine users to compare the Source tab and re-copy, with no CLI", () => {
+    const text = copyPasteUpdateGuidance("citation");
+    expect(text).toContain("Recent changes");
+    expect(text).toContain("Source tab");
+    expect(text).toContain("src/components/patternbase/citation/");
+    expect(text).not.toMatch(/shadcn|--diff|--overwrite/i);
+  });
+});
+
+describe("updateCommands (shadcn only)", () => {
+  it("reviews with --diff and applies with --overwrite", () => {
+    expect(updateCommands("citation")).toEqual({
       review:
-        "npx shadcn@latest add https://pattern-base.netlify.app/r/citation-mantine.json --diff",
+        "npx shadcn@latest add https://pattern-base.netlify.app/r/citation-shadcn.json --diff",
       apply:
-        "npx shadcn@latest add https://pattern-base.netlify.app/r/citation-mantine.json --overwrite",
+        "npx shadcn@latest add https://pattern-base.netlify.app/r/citation-shadcn.json --overwrite",
     });
   });
 
   it("extends the install command, so a change of form follows automatically", () => {
     for (const { id } of patterns) {
-      for (const uiLibrary of FRAMEWORKS) {
-        const { review, apply } = updateCommands(id, uiLibrary);
-        expect(review).toBe(`${installCommand(id, uiLibrary)} --diff`);
-        expect(apply).toBe(`${installCommand(id, uiLibrary)} --overwrite`);
-      }
+      const { review, apply } = updateCommands(id);
+      expect(review).toBe(`${installCommand(id, "shadcn")} --diff`);
+      expect(apply).toBe(`${installCommand(id, "shadcn")} --overwrite`);
     }
   });
 });
 
-describe("installCommand", () => {
-  it("uses the full registry URL form for every UI library", () => {
+describe("installCommand (shadcn only)", () => {
+  it("uses the full registry URL form", () => {
     expect(installCommand("citation", "shadcn")).toBe(
       "npx shadcn@latest add https://pattern-base.netlify.app/r/citation-shadcn.json",
-    );
-    expect(installCommand("citation", "antd")).toBe(
-      "npx shadcn@latest add https://pattern-base.netlify.app/r/citation-antd.json",
-    );
-    expect(installCommand("citation", "mantine")).toBe(
-      "npx shadcn@latest add https://pattern-base.netlify.app/r/citation-mantine.json",
     );
   });
 
@@ -103,15 +164,13 @@ describe("installCommand", () => {
     expect(REGISTRY_BASE_URL).toBe("https://pattern-base.netlify.app");
   });
 
-  it("has a command per UI library for every pattern", () => {
+  it("has a command for every pattern", () => {
     for (const { id } of patterns) {
-      for (const uiLibrary of FRAMEWORKS) {
-        expect(installCommand(id, uiLibrary)).toMatch(
-          new RegExp(
-            `^npx shadcn@latest add https://\\S+/r/${id}-${uiLibrary}\\.json$`,
-          ),
-        );
-      }
+      expect(installCommand(id, "shadcn")).toMatch(
+        new RegExp(
+          `^npx shadcn@latest add https://\\S+/r/${id}-shadcn\\.json$`,
+        ),
+      );
     }
   });
 });

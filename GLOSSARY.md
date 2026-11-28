@@ -38,6 +38,10 @@ _Avoid_: Package, catalog
 One installable unit in the registry. Each implementation is exactly one registry item, named `<pattern>-<ui library>`, e.g. `citation-mantine`.
 _Avoid_: Package, component (for the installable unit)
 
+**Copy-paste install**:
+How Mantine and Ant Design users get a pattern: `npm install` its dependencies, then copy the Source tab files into their project. No shadcn command is shown to them; shadcn/ui users install through the registry.
+_Avoid_: Manual install, fallback
+
 **Preview catalog**:
 The docs site's lookup from each pattern to its live preview in every UI library. It is unrelated to the registry.
 _Avoid_: Registry (for this concept), component map

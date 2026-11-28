@@ -9,10 +9,10 @@ export interface ShownFile {
   content: string;
 }
 
-/** The registry item files of one pattern, per UI library. */
+/** The registry item files and npm dependencies of one pattern, per UI library. */
 export type PatternSources = Record<
   "mantine" | "antd" | "shadcn",
-  { files: ShownFile[] }
+  { files: ShownFile[]; dependencies: string[] }
 >;
 
 export const registrySources: Record<string, PatternSources> = {
@@ -27,6 +27,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Input Patterns ──\n\nexport interface OpenInputProps {\n  placeholder?: string;\n  onSubmit: (prompt: string) => void;\n  isLoading?: boolean;\n  suggestions?: string[];\n  multiModal?: boolean;\n  acceptedFileTypes?: string[];\n  maxLength?: number;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -39,6 +43,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Input Patterns ──\n\nexport interface OpenInputProps {\n  placeholder?: string;\n  onSubmit: (prompt: string) => void;\n  isLoading?: boolean;\n  suggestions?: string[];\n  multiModal?: boolean;\n  acceptedFileTypes?: string[];\n  maxLength?: number;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@ant-design/icons@^6",
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -51,6 +59,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Input Patterns ──\n\nexport interface OpenInputProps {\n  placeholder?: string;\n  onSubmit: (prompt: string) => void;\n  isLoading?: boolean;\n  suggestions?: string[];\n  multiModal?: boolean;\n  acceptedFileTypes?: string[];\n  maxLength?: number;\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -65,6 +76,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\n/**\n * Core type definitions for AI UX patterns\n */\n\n// ── Wayfinder Patterns ──\n\nexport interface StarterPrompt {\n  id: string;\n  title: string;\n  description?: string;\n  prompt: string;\n  category?: string;\n  icon?: ReactNode;\n}\n\nexport interface SuggestionsProps {\n  suggestions: StarterPrompt[];\n  onSelect: (prompt: StarterPrompt) => void;\n  columns?: 2 | 3 | 4;\n  variant?: \"chip\" | \"card\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
       ]
     },
     "antd": {
@@ -77,6 +91,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\n/**\n * Core type definitions for AI UX patterns\n */\n\n// ── Wayfinder Patterns ──\n\nexport interface StarterPrompt {\n  id: string;\n  title: string;\n  description?: string;\n  prompt: string;\n  category?: string;\n  icon?: ReactNode;\n}\n\nexport interface SuggestionsProps {\n  suggestions: StarterPrompt[];\n  onSelect: (prompt: StarterPrompt) => void;\n  columns?: 2 | 3 | 4;\n  variant?: \"chip\" | \"card\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -89,7 +106,8 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\n/**\n * Core type definitions for AI UX patterns\n */\n\n// ── Wayfinder Patterns ──\n\nexport interface StarterPrompt {\n  id: string;\n  title: string;\n  description?: string;\n  prompt: string;\n  category?: string;\n  icon?: ReactNode;\n}\n\nexport interface SuggestionsProps {\n  suggestions: StarterPrompt[];\n  onSelect: (prompt: StarterPrompt) => void;\n  columns?: 2 | 3 | 4;\n  variant?: \"chip\" | \"card\";\n}\n"
         }
-      ]
+      ],
+      "dependencies": []
     }
   },
   "parameter-control": {
@@ -103,6 +121,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Tuner Patterns ──\n\nexport interface ParameterControlItem {\n  id: string;\n  label: string;\n  type: \"slider\" | \"toggle\" | \"select\" | \"matrix\";\n  value: unknown;\n  min?: number;\n  max?: number;\n  step?: number;\n  options?: { label: string; value: unknown }[];\n  description?: string;\n}\n\nexport interface ParameterControlProps {\n  parameters: ParameterControlItem[];\n  onChange: (id: string, value: unknown) => void;\n  title?: string;\n  layout?: \"vertical\" | \"horizontal\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -115,6 +137,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Tuner Patterns ──\n\nexport interface ParameterControlItem {\n  id: string;\n  label: string;\n  type: \"slider\" | \"toggle\" | \"select\" | \"matrix\";\n  value: unknown;\n  min?: number;\n  max?: number;\n  step?: number;\n  options?: { label: string; value: unknown }[];\n  description?: string;\n}\n\nexport interface ParameterControlProps {\n  parameters: ParameterControlItem[];\n  onChange: (id: string, value: unknown) => void;\n  title?: string;\n  layout?: \"vertical\" | \"horizontal\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@ant-design/icons@^6",
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -127,6 +153,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Tuner Patterns ──\n\nexport interface ParameterControlItem {\n  id: string;\n  label: string;\n  type: \"slider\" | \"toggle\" | \"select\" | \"matrix\";\n  value: unknown;\n  min?: number;\n  max?: number;\n  step?: number;\n  options?: { label: string; value: unknown }[];\n  description?: string;\n}\n\nexport interface ParameterControlProps {\n  parameters: ParameterControlItem[];\n  onChange: (id: string, value: unknown) => void;\n  title?: string;\n  layout?: \"vertical\" | \"horizontal\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -141,6 +170,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Governor Patterns ──\n\nexport interface ThoughtStep {\n  id: string;\n  type: \"thinking\" | \"action\" | \"tool_call\" | \"result\";\n  content: string;\n  timestamp: Date;\n  metadata?: Record<string, unknown>;\n}\n\nexport interface StreamOfThoughtProps {\n  steps: ThoughtStep[];\n  isStreaming?: boolean;\n  collapsible?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
       ]
     },
     "antd": {
@@ -153,6 +185,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Governor Patterns ──\n\nexport interface ThoughtStep {\n  id: string;\n  type: \"thinking\" | \"action\" | \"tool_call\" | \"result\";\n  content: string;\n  timestamp: Date;\n  metadata?: Record<string, unknown>;\n}\n\nexport interface StreamOfThoughtProps {\n  steps: ThoughtStep[];\n  isStreaming?: boolean;\n  collapsible?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -165,7 +200,8 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Governor Patterns ──\n\nexport interface ThoughtStep {\n  id: string;\n  type: \"thinking\" | \"action\" | \"tool_call\" | \"result\";\n  content: string;\n  timestamp: Date;\n  metadata?: Record<string, unknown>;\n}\n\nexport interface StreamOfThoughtProps {\n  steps: ThoughtStep[];\n  isStreaming?: boolean;\n  collapsible?: boolean;\n}\n"
         }
-      ]
+      ],
+      "dependencies": []
     }
   },
   "citation": {
@@ -179,6 +215,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface CitationItem {\n  id: string;\n  source: string;\n  url?: string;\n  snippet: string;\n  relevance?: number;\n}\n\nexport interface CitationProps {\n  citation: CitationItem;\n}\n\nexport interface CitationsListProps {\n  citations: CitationItem[];\n  title?: string;\n  maxVisible?: number;\n}\n\nexport interface InlineCitationProps {\n  citationNumber: number;\n  source: string;\n  url?: string;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
       ]
     },
     "antd": {
@@ -191,6 +230,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface CitationItem {\n  id: string;\n  source: string;\n  url?: string;\n  snippet: string;\n  relevance?: number;\n}\n\nexport interface CitationProps {\n  citation: CitationItem;\n}\n\nexport interface CitationsListProps {\n  citations: CitationItem[];\n  title?: string;\n  maxVisible?: number;\n}\n\nexport interface InlineCitationProps {\n  citationNumber: number;\n  source: string;\n  url?: string;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@ant-design/icons@^6",
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -203,7 +246,8 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface CitationItem {\n  id: string;\n  source: string;\n  url?: string;\n  snippet: string;\n  relevance?: number;\n}\n\nexport interface CitationProps {\n  citation: CitationItem;\n}\n\nexport interface CitationsListProps {\n  citations: CitationItem[];\n  title?: string;\n  maxVisible?: number;\n}\n\nexport interface InlineCitationProps {\n  citationNumber: number;\n  source: string;\n  url?: string;\n}\n"
         }
-      ]
+      ],
+      "dependencies": []
     }
   },
   "regenerate": {
@@ -217,6 +261,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Prompt Action Patterns ──\n\nexport interface RegenerateProps {\n  onRegenerate: () => void;\n  isRegenerating?: boolean;\n  variant?: \"button\" | \"icon\" | \"dropdown\";\n  options?: {\n    label: string;\n    onSelect: () => void;\n  }[];\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -229,6 +277,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Prompt Action Patterns ──\n\nexport interface RegenerateProps {\n  onRegenerate: () => void;\n  isRegenerating?: boolean;\n  variant?: \"button\" | \"icon\" | \"dropdown\";\n  options?: {\n    label: string;\n    onSelect: () => void;\n  }[];\n}\n"
         }
+      ],
+      "dependencies": [
+        "@ant-design/icons@^6",
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -241,6 +293,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Prompt Action Patterns ──\n\nexport interface RegenerateProps {\n  onRegenerate: () => void;\n  isRegenerating?: boolean;\n  variant?: \"button\" | \"icon\" | \"dropdown\";\n  options?: {\n    label: string;\n    onSelect: () => void;\n  }[];\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -255,6 +310,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Trust Builder Patterns ──\n\nexport interface DisclosureProps {\n  variant: \"badge\" | \"banner\" | \"inline\";\n  type: \"ai-generated\" | \"ai-assisted\" | \"ai-suggested\";\n  model?: string;\n  timestamp?: Date;\n  customLabel?: string;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -267,6 +326,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Trust Builder Patterns ──\n\nexport interface DisclosureProps {\n  variant: \"badge\" | \"banner\" | \"inline\";\n  type: \"ai-generated\" | \"ai-assisted\" | \"ai-suggested\";\n  model?: string;\n  timestamp?: Date;\n  customLabel?: string;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@ant-design/icons@^6",
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -279,6 +342,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Trust Builder Patterns ──\n\nexport interface DisclosureProps {\n  variant: \"badge\" | \"banner\" | \"inline\";\n  type: \"ai-generated\" | \"ai-assisted\" | \"ai-suggested\";\n  model?: string;\n  timestamp?: Date;\n  customLabel?: string;\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -293,6 +359,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface VariationItem {\n  id: string;\n  content: string;\n  label?: string;\n  metadata?: Record<string, unknown>;\n}\n\nexport interface VariationsProps {\n  variations: VariationItem[];\n  selectedId?: string;\n  onSelect?: (id: string) => void;\n  layout?: \"grid\" | \"list\" | \"tabs\";\n  columns?: 2 | 3;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -305,6 +375,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface VariationItem {\n  id: string;\n  content: string;\n  label?: string;\n  metadata?: Record<string, unknown>;\n}\n\nexport interface VariationsProps {\n  variations: VariationItem[];\n  selectedId?: string;\n  onSelect?: (id: string) => void;\n  layout?: \"grid\" | \"list\" | \"tabs\";\n  columns?: 2 | 3;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@ant-design/icons@^6",
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -317,6 +391,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface VariationItem {\n  id: string;\n  content: string;\n  label?: string;\n  metadata?: Record<string, unknown>;\n}\n\nexport interface VariationsProps {\n  variations: VariationItem[];\n  selectedId?: string;\n  onSelect?: (id: string) => void;\n  layout?: \"grid\" | \"list\" | \"tabs\";\n  columns?: 2 | 3;\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -331,6 +408,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface CostBreakdown {\n  inputTokens: number;\n  outputTokens: number;\n  totalTokens: number;\n  inputCost: number;\n  outputCost: number;\n  totalCost: number;\n  model?: string;\n}\n\nexport interface CostEstimateProps {\n  breakdown: CostBreakdown;\n  currency?: string;\n  showTokens?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
       ]
     },
     "antd": {
@@ -343,6 +423,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface CostBreakdown {\n  inputTokens: number;\n  outputTokens: number;\n  totalTokens: number;\n  inputCost: number;\n  outputCost: number;\n  totalCost: number;\n  model?: string;\n}\n\nexport interface CostEstimateProps {\n  breakdown: CostBreakdown;\n  currency?: string;\n  showTokens?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -355,7 +438,8 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface CostBreakdown {\n  inputTokens: number;\n  outputTokens: number;\n  totalTokens: number;\n  inputCost: number;\n  outputCost: number;\n  totalCost: number;\n  model?: string;\n}\n\nexport interface CostEstimateProps {\n  breakdown: CostBreakdown;\n  currency?: string;\n  showTokens?: boolean;\n}\n"
         }
-      ]
+      ],
+      "dependencies": []
     }
   },
   "model-management": {
@@ -369,6 +453,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface ModelInfo {\n  id: string;\n  name: string;\n  provider: string;\n  description?: string;\n  contextWindow?: number;\n  maxTokens?: number;\n  costPer1kInput?: number;\n  costPer1kOutput?: number;\n  capabilities?: string[];\n}\n\nexport interface ModelManagementProps {\n  models: ModelInfo[];\n  selectedModelId: string;\n  onSelectModel: (modelId: string) => void;\n  showDetails?: boolean;\n  groupByProvider?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
       ]
     },
     "antd": {
@@ -381,6 +468,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface ModelInfo {\n  id: string;\n  name: string;\n  provider: string;\n  description?: string;\n  contextWindow?: number;\n  maxTokens?: number;\n  costPer1kInput?: number;\n  costPer1kOutput?: number;\n  capabilities?: string[];\n}\n\nexport interface ModelManagementProps {\n  models: ModelInfo[];\n  selectedModelId: string;\n  onSelectModel: (modelId: string) => void;\n  showDetails?: boolean;\n  groupByProvider?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -393,7 +483,8 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface ModelInfo {\n  id: string;\n  name: string;\n  provider: string;\n  description?: string;\n  contextWindow?: number;\n  maxTokens?: number;\n  costPer1kInput?: number;\n  costPer1kOutput?: number;\n  capabilities?: string[];\n}\n\nexport interface ModelManagementProps {\n  models: ModelInfo[];\n  selectedModelId: string;\n  onSelectModel: (modelId: string) => void;\n  showDetails?: boolean;\n  groupByProvider?: boolean;\n}\n"
         }
-      ]
+      ],
+      "dependencies": []
     }
   },
   "follow-up": {
@@ -407,6 +498,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\n// ── Additional Wayfinder Patterns ──\n\nexport interface FollowUpItem {\n  id: string;\n  text: string;\n  icon?: ReactNode;\n  category?: string;\n}\n\nexport interface FollowUpProps {\n  followUps: FollowUpItem[];\n  onSelect: (followUp: FollowUpItem) => void;\n  variant?: \"chip\" | \"list\" | \"button\";\n  title?: string;\n  maxVisible?: number;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -419,6 +514,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\n// ── Additional Wayfinder Patterns ──\n\nexport interface FollowUpItem {\n  id: string;\n  text: string;\n  icon?: ReactNode;\n  category?: string;\n}\n\nexport interface FollowUpProps {\n  followUps: FollowUpItem[];\n  onSelect: (followUp: FollowUpItem) => void;\n  variant?: \"chip\" | \"list\" | \"button\";\n  title?: string;\n  maxVisible?: number;\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -431,6 +529,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\n// ── Additional Wayfinder Patterns ──\n\nexport interface FollowUpItem {\n  id: string;\n  text: string;\n  icon?: ReactNode;\n  category?: string;\n}\n\nexport interface FollowUpProps {\n  followUps: FollowUpItem[];\n  onSelect: (followUp: FollowUpItem) => void;\n  variant?: \"chip\" | \"list\" | \"button\";\n  title?: string;\n  maxVisible?: number;\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -445,6 +546,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface TemplateVariable {\n  id: string;\n  label: string;\n  placeholder?: string;\n  type?: \"text\" | \"select\" | \"number\";\n  options?: { label: string; value: string }[];\n  defaultValue?: string;\n}\n\nexport interface TemplateItem {\n  id: string;\n  name: string;\n  description?: string;\n  icon?: ReactNode;\n  category?: string;\n  template: string;\n  variables?: TemplateVariable[];\n}\n\nexport interface TemplatesProps {\n  templates: TemplateItem[];\n  onSelect: (\n    template: TemplateItem,\n    variables?: Record<string, string>,\n  ) => void;\n  layout?: \"grid\" | \"list\";\n  columns?: 2 | 3 | 4;\n  searchable?: boolean;\n  groupByCategory?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -457,6 +562,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface TemplateVariable {\n  id: string;\n  label: string;\n  placeholder?: string;\n  type?: \"text\" | \"select\" | \"number\";\n  options?: { label: string; value: string }[];\n  defaultValue?: string;\n}\n\nexport interface TemplateItem {\n  id: string;\n  name: string;\n  description?: string;\n  icon?: ReactNode;\n  category?: string;\n  template: string;\n  variables?: TemplateVariable[];\n}\n\nexport interface TemplatesProps {\n  templates: TemplateItem[];\n  onSelect: (\n    template: TemplateItem,\n    variables?: Record<string, string>,\n  ) => void;\n  layout?: \"grid\" | \"list\";\n  columns?: 2 | 3 | 4;\n  searchable?: boolean;\n  groupByCategory?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -469,6 +577,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface TemplateVariable {\n  id: string;\n  label: string;\n  placeholder?: string;\n  type?: \"text\" | \"select\" | \"number\";\n  options?: { label: string; value: string }[];\n  defaultValue?: string;\n}\n\nexport interface TemplateItem {\n  id: string;\n  name: string;\n  description?: string;\n  icon?: ReactNode;\n  category?: string;\n  template: string;\n  variables?: TemplateVariable[];\n}\n\nexport interface TemplatesProps {\n  templates: TemplateItem[];\n  onSelect: (\n    template: TemplateItem,\n    variables?: Record<string, string>,\n  ) => void;\n  layout?: \"grid\" | \"list\";\n  columns?: 2 | 3 | 4;\n  searchable?: boolean;\n  groupByCategory?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -483,6 +594,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface GalleryItem {\n  id: string;\n  type: \"image\" | \"text\" | \"card\";\n  src?: string;\n  alt?: string;\n  content?: string;\n  title?: string;\n  metadata?: Record<string, unknown>;\n  selected?: boolean;\n}\n\nexport interface GalleryProps {\n  items: GalleryItem[];\n  onSelect?: (item: GalleryItem) => void;\n  onLoadMore?: () => void;\n  columns?: 2 | 3 | 4;\n  selectable?: boolean;\n  loading?: boolean;\n  emptyMessage?: string;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
       ]
     },
     "antd": {
@@ -495,6 +609,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface GalleryItem {\n  id: string;\n  type: \"image\" | \"text\" | \"card\";\n  src?: string;\n  alt?: string;\n  content?: string;\n  title?: string;\n  metadata?: Record<string, unknown>;\n  selected?: boolean;\n}\n\nexport interface GalleryProps {\n  items: GalleryItem[];\n  onSelect?: (item: GalleryItem) => void;\n  onLoadMore?: () => void;\n  columns?: 2 | 3 | 4;\n  selectable?: boolean;\n  loading?: boolean;\n  emptyMessage?: string;\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -507,7 +624,8 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface GalleryItem {\n  id: string;\n  type: \"image\" | \"text\" | \"card\";\n  src?: string;\n  alt?: string;\n  content?: string;\n  title?: string;\n  metadata?: Record<string, unknown>;\n  selected?: boolean;\n}\n\nexport interface GalleryProps {\n  items: GalleryItem[];\n  onSelect?: (item: GalleryItem) => void;\n  onLoadMore?: () => void;\n  columns?: 2 | 3 | 4;\n  selectable?: boolean;\n  loading?: boolean;\n  emptyMessage?: string;\n}\n"
         }
-      ]
+      ],
+      "dependencies": []
     }
   },
   "attachments": {
@@ -521,6 +639,11 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Additional Tuner Patterns ──\n\nexport interface AttachmentItem {\n  id: string;\n  name: string;\n  type: string;\n  size: number;\n  url?: string;\n  previewUrl?: string;\n  status?: \"uploading\" | \"complete\" | \"error\";\n  progress?: number;\n}\n\nexport interface AttachmentsProps {\n  attachments: AttachmentItem[];\n  onAdd: (files: File[]) => void;\n  onRemove: (id: string) => void;\n  maxFiles?: number;\n  maxSize?: number;\n  acceptedTypes?: string[];\n  showPreview?: boolean;\n  variant?: \"compact\" | \"full\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@mantine/dropzone@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -533,6 +656,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Additional Tuner Patterns ──\n\nexport interface AttachmentItem {\n  id: string;\n  name: string;\n  type: string;\n  size: number;\n  url?: string;\n  previewUrl?: string;\n  status?: \"uploading\" | \"complete\" | \"error\";\n  progress?: number;\n}\n\nexport interface AttachmentsProps {\n  attachments: AttachmentItem[];\n  onAdd: (files: File[]) => void;\n  onRemove: (id: string) => void;\n  maxFiles?: number;\n  maxSize?: number;\n  acceptedTypes?: string[];\n  showPreview?: boolean;\n  variant?: \"compact\" | \"full\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@ant-design/icons@^6",
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -545,6 +672,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Additional Tuner Patterns ──\n\nexport interface AttachmentItem {\n  id: string;\n  name: string;\n  type: string;\n  size: number;\n  url?: string;\n  previewUrl?: string;\n  status?: \"uploading\" | \"complete\" | \"error\";\n  progress?: number;\n}\n\nexport interface AttachmentsProps {\n  attachments: AttachmentItem[];\n  onAdd: (files: File[]) => void;\n  onRemove: (id: string) => void;\n  maxFiles?: number;\n  maxSize?: number;\n  acceptedTypes?: string[];\n  showPreview?: boolean;\n  variant?: \"compact\" | \"full\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -559,6 +689,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface FilterOption {\n  id: string;\n  label: string;\n  value: string;\n  count?: number;\n}\n\nexport interface FilterGroup {\n  id: string;\n  label: string;\n  type: \"checkbox\" | \"radio\" | \"range\" | \"select\";\n  options?: FilterOption[];\n  min?: number;\n  max?: number;\n  step?: number;\n}\n\nexport interface FiltersProps {\n  groups: FilterGroup[];\n  values: Record<string, unknown>;\n  onChange: (groupId: string, value: unknown) => void;\n  onClear?: () => void;\n  layout?: \"vertical\" | \"horizontal\" | \"popover\";\n  title?: string;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
       ]
     },
     "antd": {
@@ -571,6 +704,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface FilterOption {\n  id: string;\n  label: string;\n  value: string;\n  count?: number;\n}\n\nexport interface FilterGroup {\n  id: string;\n  label: string;\n  type: \"checkbox\" | \"radio\" | \"range\" | \"select\";\n  options?: FilterOption[];\n  min?: number;\n  max?: number;\n  step?: number;\n}\n\nexport interface FiltersProps {\n  groups: FilterGroup[];\n  values: Record<string, unknown>;\n  onChange: (groupId: string, value: unknown) => void;\n  onClear?: () => void;\n  layout?: \"vertical\" | \"horizontal\" | \"popover\";\n  title?: string;\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -583,7 +719,8 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface FilterOption {\n  id: string;\n  label: string;\n  value: string;\n  count?: number;\n}\n\nexport interface FilterGroup {\n  id: string;\n  label: string;\n  type: \"checkbox\" | \"radio\" | \"range\" | \"select\";\n  options?: FilterOption[];\n  min?: number;\n  max?: number;\n  step?: number;\n}\n\nexport interface FiltersProps {\n  groups: FilterGroup[];\n  values: Record<string, unknown>;\n  onChange: (groupId: string, value: unknown) => void;\n  onClear?: () => void;\n  layout?: \"vertical\" | \"horizontal\" | \"popover\";\n  title?: string;\n}\n"
         }
-      ]
+      ],
+      "dependencies": []
     }
   },
   "connectors": {
@@ -597,6 +734,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface ConnectorSource {\n  id: string;\n  name: string;\n  type?: \"file\" | \"url\" | \"database\" | \"api\" | \"knowledge-base\";\n  status: \"connected\" | \"syncing\" | \"error\" | \"disconnected\";\n  description?: string;\n  lastSyncedAt?: Date;\n}\n\nexport interface ConnectorsProps {\n  sources: ConnectorSource[];\n  onConnect: (sourceId: string) => void;\n  onDisconnect: (sourceId: string) => void;\n  onSync?: (sourceId: string) => void;\n  title?: string;\n  variant?: \"list\" | \"cards\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -609,6 +750,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface ConnectorSource {\n  id: string;\n  name: string;\n  type?: \"file\" | \"url\" | \"database\" | \"api\" | \"knowledge-base\";\n  status: \"connected\" | \"syncing\" | \"error\" | \"disconnected\";\n  description?: string;\n  lastSyncedAt?: Date;\n}\n\nexport interface ConnectorsProps {\n  sources: ConnectorSource[];\n  onConnect: (sourceId: string) => void;\n  onDisconnect: (sourceId: string) => void;\n  onSync?: (sourceId: string) => void;\n  title?: string;\n  variant?: \"list\" | \"cards\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -621,6 +765,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface ConnectorSource {\n  id: string;\n  name: string;\n  type?: \"file\" | \"url\" | \"database\" | \"api\" | \"knowledge-base\";\n  status: \"connected\" | \"syncing\" | \"error\" | \"disconnected\";\n  description?: string;\n  lastSyncedAt?: Date;\n}\n\nexport interface ConnectorsProps {\n  sources: ConnectorSource[];\n  onConnect: (sourceId: string) => void;\n  onDisconnect: (sourceId: string) => void;\n  onSync?: (sourceId: string) => void;\n  title?: string;\n  variant?: \"list\" | \"cards\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -635,6 +782,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface ModeOption {\n  id: string;\n  label: string;\n  description?: string;\n  icon?: ReactNode;\n  disabled?: boolean;\n}\n\nexport interface ModesProps {\n  modes: ModeOption[];\n  selectedModeId: string;\n  onModeChange: (modeId: string) => void;\n  title?: string;\n  variant?: \"segmented\" | \"tabs\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
       ]
     },
     "antd": {
@@ -647,6 +797,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface ModeOption {\n  id: string;\n  label: string;\n  description?: string;\n  icon?: ReactNode;\n  disabled?: boolean;\n}\n\nexport interface ModesProps {\n  modes: ModeOption[];\n  selectedModeId: string;\n  onModeChange: (modeId: string) => void;\n  title?: string;\n  variant?: \"segmented\" | \"tabs\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -659,7 +812,8 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface ModeOption {\n  id: string;\n  label: string;\n  description?: string;\n  icon?: ReactNode;\n  disabled?: boolean;\n}\n\nexport interface ModesProps {\n  modes: ModeOption[];\n  selectedModeId: string;\n  onModeChange: (modeId: string) => void;\n  title?: string;\n  variant?: \"segmented\" | \"tabs\";\n}\n"
         }
-      ]
+      ],
+      "dependencies": []
     }
   },
   "preset-styles": {
@@ -673,6 +827,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface PresetStyle {\n  id: string;\n  label: string;\n  description?: string;\n  icon?: ReactNode;\n  values: Record<string, unknown>;\n}\n\nexport interface PresetStylesProps {\n  presets: PresetStyle[];\n  selectedPresetId?: string;\n  onApplyPreset: (presetId: string, values: Record<string, unknown>) => void;\n  title?: string;\n  variant?: \"buttons\" | \"cards\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
       ]
     },
     "antd": {
@@ -685,6 +842,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface PresetStyle {\n  id: string;\n  label: string;\n  description?: string;\n  icon?: ReactNode;\n  values: Record<string, unknown>;\n}\n\nexport interface PresetStylesProps {\n  presets: PresetStyle[];\n  selectedPresetId?: string;\n  onApplyPreset: (presetId: string, values: Record<string, unknown>) => void;\n  title?: string;\n  variant?: \"buttons\" | \"cards\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -697,7 +857,8 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface PresetStyle {\n  id: string;\n  label: string;\n  description?: string;\n  icon?: ReactNode;\n  values: Record<string, unknown>;\n}\n\nexport interface PresetStylesProps {\n  presets: PresetStyle[];\n  selectedPresetId?: string;\n  onApplyPreset: (presetId: string, values: Record<string, unknown>) => void;\n  title?: string;\n  variant?: \"buttons\" | \"cards\";\n}\n"
         }
-      ]
+      ],
+      "dependencies": []
     }
   },
   "prompt-enhancer": {
@@ -711,6 +872,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface PromptEnhancerProps {\n  prompt: string;\n  enhancedPrompt?: string;\n  onEnhance: (prompt: string) => void;\n  onApply?: (enhancedPrompt: string) => void;\n  onEnhancedPromptChange?: (value: string) => void;\n  isEnhancing?: boolean;\n  title?: string;\n  variant?: \"split\" | \"inline\";\n  showDiff?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -723,6 +888,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface PromptEnhancerProps {\n  prompt: string;\n  enhancedPrompt?: string;\n  onEnhance: (prompt: string) => void;\n  onApply?: (enhancedPrompt: string) => void;\n  onEnhancedPromptChange?: (value: string) => void;\n  isEnhancing?: boolean;\n  title?: string;\n  variant?: \"split\" | \"inline\";\n  showDiff?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -735,6 +903,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface PromptEnhancerProps {\n  prompt: string;\n  enhancedPrompt?: string;\n  onEnhance: (prompt: string) => void;\n  onApply?: (enhancedPrompt: string) => void;\n  onEnhancedPromptChange?: (value: string) => void;\n  isEnhancing?: boolean;\n  title?: string;\n  variant?: \"split\" | \"inline\";\n  showDiff?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -749,6 +920,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface SavedStyleItem {\n  id: string;\n  name: string;\n  description?: string;\n  values: Record<string, unknown>;\n  isDefault?: boolean;\n}\n\nexport interface SavedStylesProps {\n  styles: SavedStyleItem[];\n  selectedStyleId?: string;\n  onSelectStyle: (styleId: string) => void;\n  onSaveStyle: (name: string) => void;\n  onDeleteStyle?: (styleId: string) => void;\n  title?: string;\n  variant?: \"list\" | \"cards\";\n  maxVisible?: number;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -761,6 +936,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface SavedStyleItem {\n  id: string;\n  name: string;\n  description?: string;\n  values: Record<string, unknown>;\n  isDefault?: boolean;\n}\n\nexport interface SavedStylesProps {\n  styles: SavedStyleItem[];\n  selectedStyleId?: string;\n  onSelectStyle: (styleId: string) => void;\n  onSaveStyle: (name: string) => void;\n  onDeleteStyle?: (styleId: string) => void;\n  title?: string;\n  variant?: \"list\" | \"cards\";\n  maxVisible?: number;\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -773,6 +951,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface SavedStyleItem {\n  id: string;\n  name: string;\n  description?: string;\n  values: Record<string, unknown>;\n  isDefault?: boolean;\n}\n\nexport interface SavedStylesProps {\n  styles: SavedStyleItem[];\n  selectedStyleId?: string;\n  onSelectStyle: (styleId: string) => void;\n  onSaveStyle: (name: string) => void;\n  onDeleteStyle?: (styleId: string) => void;\n  title?: string;\n  variant?: \"list\" | \"cards\";\n  maxVisible?: number;\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -787,6 +968,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface VoiceToneAxis {\n  id: string;\n  label: string;\n  leftLabel: string;\n  rightLabel: string;\n  value: number;\n  min?: number;\n  max?: number;\n  step?: number;\n}\n\nexport interface VoiceAndToneProps {\n  axes: VoiceToneAxis[];\n  onChange: (axisId: string, value: number) => void;\n  title?: string;\n  showValues?: boolean;\n  variant?: \"sliders\" | \"compact\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
       ]
     },
     "antd": {
@@ -799,6 +983,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface VoiceToneAxis {\n  id: string;\n  label: string;\n  leftLabel: string;\n  rightLabel: string;\n  value: number;\n  min?: number;\n  max?: number;\n  step?: number;\n}\n\nexport interface VoiceAndToneProps {\n  axes: VoiceToneAxis[];\n  onChange: (axisId: string, value: number) => void;\n  title?: string;\n  showValues?: boolean;\n  variant?: \"sliders\" | \"compact\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -811,7 +998,8 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface VoiceToneAxis {\n  id: string;\n  label: string;\n  leftLabel: string;\n  rightLabel: string;\n  value: number;\n  min?: number;\n  max?: number;\n  step?: number;\n}\n\nexport interface VoiceAndToneProps {\n  axes: VoiceToneAxis[];\n  onChange: (axisId: string, value: number) => void;\n  title?: string;\n  showValues?: boolean;\n  variant?: \"sliders\" | \"compact\";\n}\n"
         }
-      ]
+      ],
+      "dependencies": []
     }
   },
   "action-plan": {
@@ -825,6 +1013,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Additional Governor Patterns ──\n\nexport interface ActionPlanStep {\n  id: string;\n  title: string;\n  description?: string;\n  status: \"pending\" | \"in-progress\" | \"completed\" | \"failed\" | \"skipped\";\n  substeps?: ActionPlanStep[];\n  estimatedDuration?: string;\n  tool?: string;\n}\n\nexport interface ActionPlanProps {\n  steps: ActionPlanStep[];\n  title?: string;\n  onApprove?: () => void;\n  onReject?: () => void;\n  onStepClick?: (stepId: string) => void;\n  editable?: boolean;\n  showEstimates?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
       ]
     },
     "antd": {
@@ -837,6 +1028,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Additional Governor Patterns ──\n\nexport interface ActionPlanStep {\n  id: string;\n  title: string;\n  description?: string;\n  status: \"pending\" | \"in-progress\" | \"completed\" | \"failed\" | \"skipped\";\n  substeps?: ActionPlanStep[];\n  estimatedDuration?: string;\n  tool?: string;\n}\n\nexport interface ActionPlanProps {\n  steps: ActionPlanStep[];\n  title?: string;\n  onApprove?: () => void;\n  onReject?: () => void;\n  onStepClick?: (stepId: string) => void;\n  editable?: boolean;\n  showEstimates?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@ant-design/icons@^6",
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -849,6 +1044,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Additional Governor Patterns ──\n\nexport interface ActionPlanStep {\n  id: string;\n  title: string;\n  description?: string;\n  status: \"pending\" | \"in-progress\" | \"completed\" | \"failed\" | \"skipped\";\n  substeps?: ActionPlanStep[];\n  estimatedDuration?: string;\n  tool?: string;\n}\n\nexport interface ActionPlanProps {\n  steps: ActionPlanStep[];\n  title?: string;\n  onApprove?: () => void;\n  onReject?: () => void;\n  onStepClick?: (stepId: string) => void;\n  editable?: boolean;\n  showEstimates?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -863,6 +1061,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface ControlCapability {\n  id: string;\n  label: string;\n  description?: string;\n  enabled: boolean;\n  locked?: boolean;\n  status?: \"active\" | \"disabled\" | \"restricted\";\n}\n\nexport interface ControlsProps {\n  controls: ControlCapability[];\n  onToggleControl: (controlId: string, enabled: boolean) => void;\n  title?: string;\n  variant?: \"list\" | \"cards\";\n  showStatus?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
       ]
     },
     "antd": {
@@ -875,6 +1076,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface ControlCapability {\n  id: string;\n  label: string;\n  description?: string;\n  enabled: boolean;\n  locked?: boolean;\n  status?: \"active\" | \"disabled\" | \"restricted\";\n}\n\nexport interface ControlsProps {\n  controls: ControlCapability[];\n  onToggleControl: (controlId: string, enabled: boolean) => void;\n  title?: string;\n  variant?: \"list\" | \"cards\";\n  showStatus?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -887,7 +1091,8 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface ControlCapability {\n  id: string;\n  label: string;\n  description?: string;\n  enabled: boolean;\n  locked?: boolean;\n  status?: \"active\" | \"disabled\" | \"restricted\";\n}\n\nexport interface ControlsProps {\n  controls: ControlCapability[];\n  onToggleControl: (controlId: string, enabled: boolean) => void;\n  title?: string;\n  variant?: \"list\" | \"cards\";\n  showStatus?: boolean;\n}\n"
         }
-      ]
+      ],
+      "dependencies": []
     }
   },
   "draft-mode": {
@@ -901,6 +1106,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface DraftItem {\n  id: string;\n  number: number;\n  label?: string;\n  preview?: string;\n  createdAt?: Date;\n}\n\nexport interface DraftModeProps {\n  drafts: DraftItem[];\n  activeDraftId?: string;\n  onSelectDraft: (draftId: string) => void;\n  onRevertToDraft: (draftId: string) => void;\n  onBranchFromDraft?: (draftId: string) => void;\n  title?: string;\n  variant?: \"list\" | \"timeline\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -913,6 +1122,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface DraftItem {\n  id: string;\n  number: number;\n  label?: string;\n  preview?: string;\n  createdAt?: Date;\n}\n\nexport interface DraftModeProps {\n  drafts: DraftItem[];\n  activeDraftId?: string;\n  onSelectDraft: (draftId: string) => void;\n  onRevertToDraft: (draftId: string) => void;\n  onBranchFromDraft?: (draftId: string) => void;\n  title?: string;\n  variant?: \"list\" | \"timeline\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -925,6 +1137,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface DraftItem {\n  id: string;\n  number: number;\n  label?: string;\n  preview?: string;\n  createdAt?: Date;\n}\n\nexport interface DraftModeProps {\n  drafts: DraftItem[];\n  activeDraftId?: string;\n  onSelectDraft: (draftId: string) => void;\n  onRevertToDraft: (draftId: string) => void;\n  onBranchFromDraft?: (draftId: string) => void;\n  title?: string;\n  variant?: \"list\" | \"timeline\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -939,6 +1154,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface MemoryEntry {\n  id: string;\n  label: string;\n  value: string;\n  category?: string;\n  updatedAt?: Date;\n  locked?: boolean;\n}\n\nexport interface MemoryProps {\n  memories: MemoryEntry[];\n  onEditMemory: (memoryId: string, value: string) => void;\n  onDeleteMemory: (memoryId: string) => void;\n  title?: string;\n  variant?: \"list\" | \"cards\";\n  showTimestamps?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -951,6 +1170,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface MemoryEntry {\n  id: string;\n  label: string;\n  value: string;\n  category?: string;\n  updatedAt?: Date;\n  locked?: boolean;\n}\n\nexport interface MemoryProps {\n  memories: MemoryEntry[];\n  onEditMemory: (memoryId: string, value: string) => void;\n  onDeleteMemory: (memoryId: string) => void;\n  title?: string;\n  variant?: \"list\" | \"cards\";\n  showTimestamps?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@ant-design/icons@^6",
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -963,6 +1186,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface MemoryEntry {\n  id: string;\n  label: string;\n  value: string;\n  category?: string;\n  updatedAt?: Date;\n  locked?: boolean;\n}\n\nexport interface MemoryProps {\n  memories: MemoryEntry[];\n  onEditMemory: (memoryId: string, value: string) => void;\n  onDeleteMemory: (memoryId: string) => void;\n  title?: string;\n  variant?: \"list\" | \"cards\";\n  showTimestamps?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -977,6 +1203,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface ReferenceItem {\n  id: string;\n  title: string;\n  type?: \"url\" | \"document\" | \"snippet\";\n  location?: string;\n  excerpt?: string;\n  selected?: boolean;\n  relevance?: number;\n}\n\nexport interface ReferencesProps {\n  references: ReferenceItem[];\n  onSelectReference?: (referenceId: string) => void;\n  onRemoveReference?: (referenceId: string) => void;\n  title?: string;\n  variant?: \"list\" | \"cards\";\n  showRelevance?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -989,6 +1219,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface ReferenceItem {\n  id: string;\n  title: string;\n  type?: \"url\" | \"document\" | \"snippet\";\n  location?: string;\n  excerpt?: string;\n  selected?: boolean;\n  relevance?: number;\n}\n\nexport interface ReferencesProps {\n  references: ReferenceItem[];\n  onSelectReference?: (referenceId: string) => void;\n  onRemoveReference?: (referenceId: string) => void;\n  title?: string;\n  variant?: \"list\" | \"cards\";\n  showRelevance?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@ant-design/icons@^6",
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1001,6 +1235,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface ReferenceItem {\n  id: string;\n  title: string;\n  type?: \"url\" | \"document\" | \"snippet\";\n  location?: string;\n  excerpt?: string;\n  selected?: boolean;\n  relevance?: number;\n}\n\nexport interface ReferencesProps {\n  references: ReferenceItem[];\n  onSelectReference?: (referenceId: string) => void;\n  onRemoveReference?: (referenceId: string) => void;\n  title?: string;\n  variant?: \"list\" | \"cards\";\n  showRelevance?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -1015,6 +1252,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface SampleResponseProps {\n  sample?: string;\n  prompt?: string;\n  onGenerateSample: () => void;\n  onRegenerateSample?: () => void;\n  onAcceptSample?: () => void;\n  isGenerating?: boolean;\n  title?: string;\n  variant?: \"card\" | \"inline\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -1027,6 +1268,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface SampleResponseProps {\n  sample?: string;\n  prompt?: string;\n  onGenerateSample: () => void;\n  onRegenerateSample?: () => void;\n  onAcceptSample?: () => void;\n  isGenerating?: boolean;\n  title?: string;\n  variant?: \"card\" | \"inline\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@ant-design/icons@^6",
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1039,6 +1284,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface SampleResponseProps {\n  sample?: string;\n  prompt?: string;\n  onGenerateSample: () => void;\n  onRegenerateSample?: () => void;\n  onAcceptSample?: () => void;\n  isGenerating?: boolean;\n  title?: string;\n  variant?: \"card\" | \"inline\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -1053,6 +1301,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface SharedVisionParticipant {\n  id: string;\n  name: string;\n  role?: string;\n  isActive?: boolean;\n}\n\nexport interface SharedVisionGoal {\n  id: string;\n  text: string;\n  priority?: \"high\" | \"medium\" | \"low\";\n  ownerId?: string;\n}\n\nexport interface SharedVisionContextItem {\n  id: string;\n  label: string;\n  value: string;\n  type?: \"constraint\" | \"assumption\" | \"input\";\n}\n\nexport interface SharedVisionProps {\n  participants: SharedVisionParticipant[];\n  goals: SharedVisionGoal[];\n  context: SharedVisionContextItem[];\n  onAddGoal?: (goal: string) => void;\n  onSelectParticipant?: (participantId: string) => void;\n  title?: string;\n  variant?: \"board\" | \"compact\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -1065,6 +1317,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface SharedVisionParticipant {\n  id: string;\n  name: string;\n  role?: string;\n  isActive?: boolean;\n}\n\nexport interface SharedVisionGoal {\n  id: string;\n  text: string;\n  priority?: \"high\" | \"medium\" | \"low\";\n  ownerId?: string;\n}\n\nexport interface SharedVisionContextItem {\n  id: string;\n  label: string;\n  value: string;\n  type?: \"constraint\" | \"assumption\" | \"input\";\n}\n\nexport interface SharedVisionProps {\n  participants: SharedVisionParticipant[];\n  goals: SharedVisionGoal[];\n  context: SharedVisionContextItem[];\n  onAddGoal?: (goal: string) => void;\n  onSelectParticipant?: (participantId: string) => void;\n  title?: string;\n  variant?: \"board\" | \"compact\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@ant-design/icons@^6",
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1077,6 +1333,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface SharedVisionParticipant {\n  id: string;\n  name: string;\n  role?: string;\n  isActive?: boolean;\n}\n\nexport interface SharedVisionGoal {\n  id: string;\n  text: string;\n  priority?: \"high\" | \"medium\" | \"low\";\n  ownerId?: string;\n}\n\nexport interface SharedVisionContextItem {\n  id: string;\n  label: string;\n  value: string;\n  type?: \"constraint\" | \"assumption\" | \"input\";\n}\n\nexport interface SharedVisionProps {\n  participants: SharedVisionParticipant[];\n  goals: SharedVisionGoal[];\n  context: SharedVisionContextItem[];\n  onAddGoal?: (goal: string) => void;\n  onSelectParticipant?: (participantId: string) => void;\n  title?: string;\n  variant?: \"board\" | \"compact\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -1091,6 +1350,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface VerificationClaim {\n  id: string;\n  text: string;\n  confidence: number;\n  status?: \"verified\" | \"uncertain\" | \"disputed\";\n  source?: string;\n  url?: string;\n}\n\nexport interface VerificationProps {\n  claims: VerificationClaim[];\n  onRunVerification?: () => void;\n  onSelectClaim?: (claimId: string) => void;\n  title?: string;\n  showSources?: boolean;\n  variant?: \"list\" | \"inline\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -1103,6 +1366,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface VerificationClaim {\n  id: string;\n  text: string;\n  confidence: number;\n  status?: \"verified\" | \"uncertain\" | \"disputed\";\n  source?: string;\n  url?: string;\n}\n\nexport interface VerificationProps {\n  claims: VerificationClaim[];\n  onRunVerification?: () => void;\n  onSelectClaim?: (claimId: string) => void;\n  title?: string;\n  showSources?: boolean;\n  variant?: \"list\" | \"inline\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@ant-design/icons@^6",
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1115,6 +1382,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface VerificationClaim {\n  id: string;\n  text: string;\n  confidence: number;\n  status?: \"verified\" | \"uncertain\" | \"disputed\";\n  source?: string;\n  url?: string;\n}\n\nexport interface VerificationProps {\n  claims: VerificationClaim[];\n  onRunVerification?: () => void;\n  onSelectClaim?: (claimId: string) => void;\n  title?: string;\n  showSources?: boolean;\n  variant?: \"list\" | \"inline\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -1129,6 +1399,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface BranchItem {\n  id: string;\n  parentId?: string;\n  label: string;\n  preview?: string;\n  depth?: number;\n  createdAt?: Date;\n}\n\nexport interface BranchesProps {\n  branches: BranchItem[];\n  activeBranchId?: string;\n  onSelectBranch: (branchId: string) => void;\n  onCreateBranch: (fromBranchId: string) => void;\n  title?: string;\n  variant?: \"tree\" | \"list\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -1141,6 +1415,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface BranchItem {\n  id: string;\n  parentId?: string;\n  label: string;\n  preview?: string;\n  depth?: number;\n  createdAt?: Date;\n}\n\nexport interface BranchesProps {\n  branches: BranchItem[];\n  activeBranchId?: string;\n  onSelectBranch: (branchId: string) => void;\n  onCreateBranch: (fromBranchId: string) => void;\n  title?: string;\n  variant?: \"tree\" | \"list\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1153,6 +1430,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface BranchItem {\n  id: string;\n  parentId?: string;\n  label: string;\n  preview?: string;\n  depth?: number;\n  createdAt?: Date;\n}\n\nexport interface BranchesProps {\n  branches: BranchItem[];\n  activeBranchId?: string;\n  onSelectBranch: (branchId: string) => void;\n  onCreateBranch: (fromBranchId: string) => void;\n  title?: string;\n  variant?: \"tree\" | \"list\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -1167,6 +1447,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface CaveatProps {\n  message: string;\n  variant?: \"inline\" | \"banner\" | \"tooltip\";\n  severity?: \"info\" | \"warning\" | \"error\";\n  title?: string;\n  learnMoreUrl?: string;\n  dismissible?: boolean;\n  onDismiss?: () => void;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -1179,6 +1463,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface CaveatProps {\n  message: string;\n  variant?: \"inline\" | \"banner\" | \"tooltip\";\n  severity?: \"info\" | \"warning\" | \"error\";\n  title?: string;\n  learnMoreUrl?: string;\n  dismissible?: boolean;\n  onDismiss?: () => void;\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1191,6 +1478,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface CaveatProps {\n  message: string;\n  variant?: \"inline\" | \"banner\" | \"tooltip\";\n  severity?: \"info\" | \"warning\" | \"error\";\n  title?: string;\n  learnMoreUrl?: string;\n  dismissible?: boolean;\n  onDismiss?: () => void;\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -1205,6 +1495,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface ConsentItem {\n  id: string;\n  label: string;\n  description?: string;\n  required?: boolean;\n  defaultChecked?: boolean;\n}\n\nexport interface ConsentProps {\n  items: ConsentItem[];\n  onAccept: (acceptedIds: string[]) => void;\n  onDecline?: () => void;\n  title?: string;\n  description?: string;\n  acceptLabel?: string;\n  declineLabel?: string;\n  variant?: \"modal\" | \"inline\" | \"banner\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
       ]
     },
     "antd": {
@@ -1217,6 +1510,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface ConsentItem {\n  id: string;\n  label: string;\n  description?: string;\n  required?: boolean;\n  defaultChecked?: boolean;\n}\n\nexport interface ConsentProps {\n  items: ConsentItem[];\n  onAccept: (acceptedIds: string[]) => void;\n  onDecline?: () => void;\n  title?: string;\n  description?: string;\n  acceptLabel?: string;\n  declineLabel?: string;\n  variant?: \"modal\" | \"inline\" | \"banner\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1229,7 +1525,8 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface ConsentItem {\n  id: string;\n  label: string;\n  description?: string;\n  required?: boolean;\n  defaultChecked?: boolean;\n}\n\nexport interface ConsentProps {\n  items: ConsentItem[];\n  onAccept: (acceptedIds: string[]) => void;\n  onDecline?: () => void;\n  title?: string;\n  description?: string;\n  acceptLabel?: string;\n  declineLabel?: string;\n  variant?: \"modal\" | \"inline\" | \"banner\";\n}\n"
         }
-      ]
+      ],
+      "dependencies": []
     }
   },
   "auto-fill": {
@@ -1243,6 +1540,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Additional Prompt Action Patterns ──\n\nexport interface AutoFillSuggestion {\n  id: string;\n  text: string;\n  matchScore?: number;\n  source?: string;\n}\n\nexport interface AutoFillProps {\n  suggestions: AutoFillSuggestion[];\n  onSelect: (suggestion: AutoFillSuggestion) => void;\n  onQueryChange?: (query: string) => void;\n  query?: string;\n  isLoading?: boolean;\n  placeholder?: string;\n  maxSuggestions?: number;\n  highlightMatch?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
       ]
     },
     "antd": {
@@ -1255,6 +1555,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Additional Prompt Action Patterns ──\n\nexport interface AutoFillSuggestion {\n  id: string;\n  text: string;\n  matchScore?: number;\n  source?: string;\n}\n\nexport interface AutoFillProps {\n  suggestions: AutoFillSuggestion[];\n  onSelect: (suggestion: AutoFillSuggestion) => void;\n  onQueryChange?: (query: string) => void;\n  query?: string;\n  isLoading?: boolean;\n  placeholder?: string;\n  maxSuggestions?: number;\n  highlightMatch?: boolean;\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1267,7 +1570,8 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Additional Prompt Action Patterns ──\n\nexport interface AutoFillSuggestion {\n  id: string;\n  text: string;\n  matchScore?: number;\n  source?: string;\n}\n\nexport interface AutoFillProps {\n  suggestions: AutoFillSuggestion[];\n  onSelect: (suggestion: AutoFillSuggestion) => void;\n  onQueryChange?: (query: string) => void;\n  query?: string;\n  isLoading?: boolean;\n  placeholder?: string;\n  maxSuggestions?: number;\n  highlightMatch?: boolean;\n}\n"
         }
-      ]
+      ],
+      "dependencies": []
     }
   },
   "summary": {
@@ -1281,6 +1585,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface SummaryProps {\n  content: string;\n  originalLength?: number;\n  summaryLength?: number;\n  onRegenerate?: () => void;\n  onCopy?: () => void;\n  onExpand?: () => void;\n  isGenerating?: boolean;\n  title?: string;\n  variant?: \"card\" | \"inline\" | \"collapsible\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -1293,6 +1601,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface SummaryProps {\n  content: string;\n  originalLength?: number;\n  summaryLength?: number;\n  onRegenerate?: () => void;\n  onCopy?: () => void;\n  onExpand?: () => void;\n  isGenerating?: boolean;\n  title?: string;\n  variant?: \"card\" | \"inline\" | \"collapsible\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@ant-design/icons@^6",
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1305,6 +1617,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface SummaryProps {\n  content: string;\n  originalLength?: number;\n  summaryLength?: number;\n  onRegenerate?: () => void;\n  onCopy?: () => void;\n  onExpand?: () => void;\n  isGenerating?: boolean;\n  title?: string;\n  variant?: \"card\" | \"inline\" | \"collapsible\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -1319,6 +1634,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\n// ── Batch 2 Wayfinder Patterns ──\n\nexport interface InitialCtaAction {\n  id: string;\n  label: string;\n  description?: string;\n  icon?: ReactNode;\n}\n\nexport interface InitialCtaProps {\n  title: string;\n  subtitle?: string;\n  actions: InitialCtaAction[];\n  onAction: (action: InitialCtaAction) => void;\n  variant?: \"centered\" | \"cards\" | \"minimal\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
       ]
     },
     "antd": {
@@ -1331,6 +1649,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\n// ── Batch 2 Wayfinder Patterns ──\n\nexport interface InitialCtaAction {\n  id: string;\n  label: string;\n  description?: string;\n  icon?: ReactNode;\n}\n\nexport interface InitialCtaProps {\n  title: string;\n  subtitle?: string;\n  actions: InitialCtaAction[];\n  onAction: (action: InitialCtaAction) => void;\n  variant?: \"centered\" | \"cards\" | \"minimal\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1343,7 +1664,8 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\n// ── Batch 2 Wayfinder Patterns ──\n\nexport interface InitialCtaAction {\n  id: string;\n  label: string;\n  description?: string;\n  icon?: ReactNode;\n}\n\nexport interface InitialCtaProps {\n  title: string;\n  subtitle?: string;\n  actions: InitialCtaAction[];\n  onAction: (action: InitialCtaAction) => void;\n  variant?: \"centered\" | \"cards\" | \"minimal\";\n}\n"
         }
-      ]
+      ],
+      "dependencies": []
     }
   },
   "nudges": {
@@ -1357,6 +1679,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface NudgeItem {\n  id: string;\n  message: string;\n  type?: \"tip\" | \"reminder\" | \"suggestion\";\n  icon?: ReactNode;\n  actionLabel?: string;\n  onAction?: () => void;\n}\n\nexport interface NudgesProps {\n  nudges: NudgeItem[];\n  onDismiss?: (id: string) => void;\n  variant?: \"toast\" | \"inline\" | \"banner\";\n  position?: \"top\" | \"bottom\";\n  maxVisible?: number;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -1369,6 +1695,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface NudgeItem {\n  id: string;\n  message: string;\n  type?: \"tip\" | \"reminder\" | \"suggestion\";\n  icon?: ReactNode;\n  actionLabel?: string;\n  onAction?: () => void;\n}\n\nexport interface NudgesProps {\n  nudges: NudgeItem[];\n  onDismiss?: (id: string) => void;\n  variant?: \"toast\" | \"inline\" | \"banner\";\n  position?: \"top\" | \"bottom\";\n  maxVisible?: number;\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1381,6 +1710,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface NudgeItem {\n  id: string;\n  message: string;\n  type?: \"tip\" | \"reminder\" | \"suggestion\";\n  icon?: ReactNode;\n  actionLabel?: string;\n  onAction?: () => void;\n}\n\nexport interface NudgesProps {\n  nudges: NudgeItem[];\n  onDismiss?: (id: string) => void;\n  variant?: \"toast\" | \"inline\" | \"banner\";\n  position?: \"top\" | \"bottom\";\n  maxVisible?: number;\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -1395,6 +1727,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface PromptDetail {\n  id: string;\n  label: string;\n  value: string;\n  type?: \"text\" | \"badge\" | \"link\";\n  url?: string;\n}\n\nexport interface PromptDetailsProps {\n  prompt: string;\n  details: PromptDetail[];\n  timestamp?: Date;\n  model?: string;\n  tokenCount?: number;\n  variant?: \"card\" | \"inline\" | \"popover\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
       ]
     },
     "antd": {
@@ -1407,6 +1742,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface PromptDetail {\n  id: string;\n  label: string;\n  value: string;\n  type?: \"text\" | \"badge\" | \"link\";\n  url?: string;\n}\n\nexport interface PromptDetailsProps {\n  prompt: string;\n  details: PromptDetail[];\n  timestamp?: Date;\n  model?: string;\n  tokenCount?: number;\n  variant?: \"card\" | \"inline\" | \"popover\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1419,7 +1757,8 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface PromptDetail {\n  id: string;\n  label: string;\n  value: string;\n  type?: \"text\" | \"badge\" | \"link\";\n  url?: string;\n}\n\nexport interface PromptDetailsProps {\n  prompt: string;\n  details: PromptDetail[];\n  timestamp?: Date;\n  model?: string;\n  tokenCount?: number;\n  variant?: \"card\" | \"inline\" | \"popover\";\n}\n"
         }
-      ]
+      ],
+      "dependencies": []
     }
   },
   "randomize": {
@@ -1433,6 +1772,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface RandomizeProps {\n  onRandomize: () => void;\n  isRandomizing?: boolean;\n  currentSeed?: string;\n  onSeedChange?: (seed: string) => void;\n  showSeed?: boolean;\n  label?: string;\n  variant?: \"button\" | \"icon\" | \"fab\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -1445,6 +1788,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface RandomizeProps {\n  onRandomize: () => void;\n  isRandomizing?: boolean;\n  currentSeed?: string;\n  onSeedChange?: (seed: string) => void;\n  showSeed?: boolean;\n  label?: string;\n  variant?: \"button\" | \"icon\" | \"fab\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1457,6 +1803,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface RandomizeProps {\n  onRandomize: () => void;\n  isRandomizing?: boolean;\n  currentSeed?: string;\n  onSeedChange?: (seed: string) => void;\n  showSeed?: boolean;\n  label?: string;\n  variant?: \"button\" | \"icon\" | \"fab\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -1471,6 +1820,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Batch 2 Prompt Action Patterns ──\n\nexport interface ExpandProps {\n  content: string;\n  onExpand: () => void;\n  expandedContent?: string;\n  isExpanding?: boolean;\n  title?: string;\n  variant?: \"button\" | \"inline\" | \"accordion\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -1483,6 +1836,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Batch 2 Prompt Action Patterns ──\n\nexport interface ExpandProps {\n  content: string;\n  onExpand: () => void;\n  expandedContent?: string;\n  isExpanding?: boolean;\n  title?: string;\n  variant?: \"button\" | \"inline\" | \"accordion\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1495,6 +1851,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Batch 2 Prompt Action Patterns ──\n\nexport interface ExpandProps {\n  content: string;\n  onExpand: () => void;\n  expandedContent?: string;\n  isExpanding?: boolean;\n  title?: string;\n  variant?: \"button\" | \"inline\" | \"accordion\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -1509,6 +1868,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface TransformOption {\n  id: string;\n  label: string;\n  description?: string;\n  icon?: ReactNode;\n}\n\nexport interface TransformProps {\n  content: string;\n  options: TransformOption[];\n  onTransform: (optionId: string) => void;\n  transformedContent?: string;\n  isTransforming?: boolean;\n  title?: string;\n  variant?: \"buttons\" | \"dropdown\" | \"toolbar\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -1521,6 +1884,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface TransformOption {\n  id: string;\n  label: string;\n  description?: string;\n  icon?: ReactNode;\n}\n\nexport interface TransformProps {\n  content: string;\n  options: TransformOption[];\n  onTransform: (optionId: string) => void;\n  transformedContent?: string;\n  isTransforming?: boolean;\n  title?: string;\n  variant?: \"buttons\" | \"dropdown\" | \"toolbar\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1533,6 +1899,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface TransformOption {\n  id: string;\n  label: string;\n  description?: string;\n  icon?: ReactNode;\n}\n\nexport interface TransformProps {\n  content: string;\n  options: TransformOption[];\n  onTransform: (optionId: string) => void;\n  transformedContent?: string;\n  isTransforming?: boolean;\n  title?: string;\n  variant?: \"buttons\" | \"dropdown\" | \"toolbar\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -1547,6 +1916,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface InlineActionItem {\n  id: string;\n  label: string;\n  icon?: ReactNode;\n  type?: \"primary\" | \"secondary\" | \"danger\";\n}\n\nexport interface InlineActionProps {\n  actions: InlineActionItem[];\n  onAction: (actionId: string) => void;\n  content?: string;\n  variant?: \"toolbar\" | \"contextual\" | \"floating\";\n  size?: \"small\" | \"medium\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
       ]
     },
     "antd": {
@@ -1559,6 +1931,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface InlineActionItem {\n  id: string;\n  label: string;\n  icon?: ReactNode;\n  type?: \"primary\" | \"secondary\" | \"danger\";\n}\n\nexport interface InlineActionProps {\n  actions: InlineActionItem[];\n  onAction: (actionId: string) => void;\n  content?: string;\n  variant?: \"toolbar\" | \"contextual\" | \"floating\";\n  size?: \"small\" | \"medium\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1571,7 +1946,8 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface InlineActionItem {\n  id: string;\n  label: string;\n  icon?: ReactNode;\n  type?: \"primary\" | \"secondary\" | \"danger\";\n}\n\nexport interface InlineActionProps {\n  actions: InlineActionItem[];\n  onAction: (actionId: string) => void;\n  content?: string;\n  variant?: \"toolbar\" | \"contextual\" | \"floating\";\n  size?: \"small\" | \"medium\";\n}\n"
         }
-      ]
+      ],
+      "dependencies": []
     }
   },
   "chained-action": {
@@ -1585,6 +1961,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface ChainedActionStep {\n  id: string;\n  label: string;\n  description?: string;\n  status?: \"idle\" | \"active\" | \"completed\" | \"error\";\n  result?: string;\n}\n\nexport interface ChainedActionProps {\n  steps: ChainedActionStep[];\n  onExecute: () => void;\n  onStepClick?: (stepId: string) => void;\n  isExecuting?: boolean;\n  title?: string;\n  variant?: \"linear\" | \"branching\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
       ]
     },
     "antd": {
@@ -1597,6 +1976,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface ChainedActionStep {\n  id: string;\n  label: string;\n  description?: string;\n  status?: \"idle\" | \"active\" | \"completed\" | \"error\";\n  result?: string;\n}\n\nexport interface ChainedActionProps {\n  steps: ChainedActionStep[];\n  onExecute: () => void;\n  onStepClick?: (stepId: string) => void;\n  isExecuting?: boolean;\n  title?: string;\n  variant?: \"linear\" | \"branching\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@ant-design/icons@^6",
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1609,6 +1992,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface ChainedActionStep {\n  id: string;\n  label: string;\n  description?: string;\n  status?: \"idle\" | \"active\" | \"completed\" | \"error\";\n  result?: string;\n}\n\nexport interface ChainedActionProps {\n  steps: ChainedActionStep[];\n  onExecute: () => void;\n  onStepClick?: (stepId: string) => void;\n  isExecuting?: boolean;\n  title?: string;\n  variant?: \"linear\" | \"branching\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -1623,6 +2009,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Batch 2 Trust Builder Patterns ──\n\nexport interface DataOwnershipItem {\n  id: string;\n  dataType: string;\n  description?: string;\n  retention?: string;\n  deletable?: boolean;\n}\n\nexport interface DataOwnershipProps {\n  items: DataOwnershipItem[];\n  onDelete?: (id: string) => void;\n  onExport?: () => void;\n  onDeleteAll?: () => void;\n  title?: string;\n  variant?: \"list\" | \"card\" | \"table\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -1635,6 +2025,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Batch 2 Trust Builder Patterns ──\n\nexport interface DataOwnershipItem {\n  id: string;\n  dataType: string;\n  description?: string;\n  retention?: string;\n  deletable?: boolean;\n}\n\nexport interface DataOwnershipProps {\n  items: DataOwnershipItem[];\n  onDelete?: (id: string) => void;\n  onExport?: () => void;\n  onDeleteAll?: () => void;\n  title?: string;\n  variant?: \"list\" | \"card\" | \"table\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@ant-design/icons@^6",
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1647,6 +2041,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Batch 2 Trust Builder Patterns ──\n\nexport interface DataOwnershipItem {\n  id: string;\n  dataType: string;\n  description?: string;\n  retention?: string;\n  deletable?: boolean;\n}\n\nexport interface DataOwnershipProps {\n  items: DataOwnershipItem[];\n  onDelete?: (id: string) => void;\n  onExport?: () => void;\n  onDeleteAll?: () => void;\n  title?: string;\n  variant?: \"list\" | \"card\" | \"table\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -1661,6 +2058,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface FootprintEntry {\n  id: string;\n  action: string;\n  timestamp: Date;\n  model?: string;\n  inputPreview?: string;\n  outputPreview?: string;\n  metadata?: Record<string, unknown>;\n}\n\nexport interface FootprintsProps {\n  entries: FootprintEntry[];\n  onEntryClick?: (id: string) => void;\n  onClear?: () => void;\n  title?: string;\n  maxVisible?: number;\n  showTimestamps?: boolean;\n  variant?: \"timeline\" | \"list\" | \"compact\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -1673,6 +2074,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface FootprintEntry {\n  id: string;\n  action: string;\n  timestamp: Date;\n  model?: string;\n  inputPreview?: string;\n  outputPreview?: string;\n  metadata?: Record<string, unknown>;\n}\n\nexport interface FootprintsProps {\n  entries: FootprintEntry[];\n  onEntryClick?: (id: string) => void;\n  onClear?: () => void;\n  title?: string;\n  maxVisible?: number;\n  showTimestamps?: boolean;\n  variant?: \"timeline\" | \"list\" | \"compact\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1685,6 +2089,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface FootprintEntry {\n  id: string;\n  action: string;\n  timestamp: Date;\n  model?: string;\n  inputPreview?: string;\n  outputPreview?: string;\n  metadata?: Record<string, unknown>;\n}\n\nexport interface FootprintsProps {\n  entries: FootprintEntry[];\n  onEntryClick?: (id: string) => void;\n  onClear?: () => void;\n  title?: string;\n  maxVisible?: number;\n  showTimestamps?: boolean;\n  variant?: \"timeline\" | \"list\" | \"compact\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -1699,6 +2106,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface IncognitoModeProps {\n  enabled: boolean;\n  onToggle?: (enabled: boolean) => void;\n  onEndSession?: () => void;\n  title?: string;\n  description?: string;\n  retentionNotice?: string;\n  variant?: \"card\" | \"banner\" | \"inline\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -1711,6 +2122,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface IncognitoModeProps {\n  enabled: boolean;\n  onToggle?: (enabled: boolean) => void;\n  onEndSession?: () => void;\n  title?: string;\n  description?: string;\n  retentionNotice?: string;\n  variant?: \"card\" | \"banner\" | \"inline\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@ant-design/icons@^6",
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1723,6 +2138,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface IncognitoModeProps {\n  enabled: boolean;\n  onToggle?: (enabled: boolean) => void;\n  onEndSession?: () => void;\n  title?: string;\n  description?: string;\n  retentionNotice?: string;\n  variant?: \"card\" | \"banner\" | \"inline\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -1737,6 +2155,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface WatermarkProps {\n  label?: string;\n  visibility?: \"visible\" | \"invisible\";\n  variant?: \"badge\" | \"inline\" | \"banner\";\n  confidence?: number;\n  algorithm?: string;\n  onVerify?: () => void;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -1749,6 +2171,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface WatermarkProps {\n  label?: string;\n  visibility?: \"visible\" | \"invisible\";\n  variant?: \"badge\" | \"inline\" | \"banner\";\n  confidence?: number;\n  algorithm?: string;\n  onVerify?: () => void;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@ant-design/icons@^6",
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1761,6 +2187,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface WatermarkProps {\n  label?: string;\n  visibility?: \"visible\" | \"invisible\";\n  variant?: \"badge\" | \"inline\" | \"banner\";\n  confidence?: number;\n  algorithm?: string;\n  onVerify?: () => void;\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -1775,6 +2204,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface AvatarProps {\n  name: string;\n  persona?: string;\n  imageUrl?: string;\n  badgeLabel?: string;\n  status?: \"online\" | \"idle\" | \"offline\";\n  size?: \"small\" | \"medium\" | \"large\";\n  variant?: \"inline\" | \"compact\" | \"card\";\n  onSelect?: () => void;\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
       ]
     },
     "antd": {
@@ -1787,6 +2219,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface AvatarProps {\n  name: string;\n  persona?: string;\n  imageUrl?: string;\n  badgeLabel?: string;\n  status?: \"online\" | \"idle\" | \"offline\";\n  size?: \"small\" | \"medium\" | \"large\";\n  variant?: \"inline\" | \"compact\" | \"card\";\n  onSelect?: () => void;\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1799,7 +2234,8 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface AvatarProps {\n  name: string;\n  persona?: string;\n  imageUrl?: string;\n  badgeLabel?: string;\n  status?: \"online\" | \"idle\" | \"offline\";\n  size?: \"small\" | \"medium\" | \"large\";\n  variant?: \"inline\" | \"compact\" | \"card\";\n  onSelect?: () => void;\n}\n"
         }
-      ]
+      ],
+      "dependencies": []
     }
   },
   "color": {
@@ -1813,6 +2249,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface ColorOption {\n  id: string;\n  label: string;\n  value: string;\n  description?: string;\n}\n\nexport interface ColorProps {\n  options: ColorOption[];\n  selectedColorId?: string;\n  onSelectColor?: (colorId: string) => void;\n  title?: string;\n  showLabels?: boolean;\n  variant?: \"swatches\" | \"chips\" | \"card\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
       ]
     },
     "antd": {
@@ -1825,6 +2264,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface ColorOption {\n  id: string;\n  label: string;\n  value: string;\n  description?: string;\n}\n\nexport interface ColorProps {\n  options: ColorOption[];\n  selectedColorId?: string;\n  onSelectColor?: (colorId: string) => void;\n  title?: string;\n  showLabels?: boolean;\n  variant?: \"swatches\" | \"chips\" | \"card\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1837,7 +2279,8 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface ColorOption {\n  id: string;\n  label: string;\n  value: string;\n  description?: string;\n}\n\nexport interface ColorProps {\n  options: ColorOption[];\n  selectedColorId?: string;\n  onSelectColor?: (colorId: string) => void;\n  title?: string;\n  showLabels?: boolean;\n  variant?: \"swatches\" | \"chips\" | \"card\";\n}\n"
         }
-      ]
+      ],
+      "dependencies": []
     }
   },
   "describe": {
@@ -1851,6 +2294,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Batch 3 Prompt Action Patterns ──\n\nexport interface DescribeDetail {\n  id: string;\n  label: string;\n  value: string;\n  type?: \"text\" | \"badge\" | \"code\" | \"json\";\n}\n\nexport interface DescribeProps {\n  output: string;\n  details: DescribeDetail[];\n  inferredPrompt?: string;\n  model?: string;\n  seed?: string;\n  parameters?: Record<string, unknown>;\n  onReuse?: (prompt: string) => void;\n  onCopy?: () => void;\n  title?: string;\n  variant?: \"panel\" | \"popover\" | \"inline\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -1863,6 +2310,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Batch 3 Prompt Action Patterns ──\n\nexport interface DescribeDetail {\n  id: string;\n  label: string;\n  value: string;\n  type?: \"text\" | \"badge\" | \"code\" | \"json\";\n}\n\nexport interface DescribeProps {\n  output: string;\n  details: DescribeDetail[];\n  inferredPrompt?: string;\n  model?: string;\n  seed?: string;\n  parameters?: Record<string, unknown>;\n  onReuse?: (prompt: string) => void;\n  onCopy?: () => void;\n  title?: string;\n  variant?: \"panel\" | \"popover\" | \"inline\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@ant-design/icons@^6",
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1875,6 +2326,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "// ── Batch 3 Prompt Action Patterns ──\n\nexport interface DescribeDetail {\n  id: string;\n  label: string;\n  value: string;\n  type?: \"text\" | \"badge\" | \"code\" | \"json\";\n}\n\nexport interface DescribeProps {\n  output: string;\n  details: DescribeDetail[];\n  inferredPrompt?: string;\n  model?: string;\n  seed?: string;\n  parameters?: Record<string, unknown>;\n  onReuse?: (prompt: string) => void;\n  onCopy?: () => void;\n  title?: string;\n  variant?: \"panel\" | \"popover\" | \"inline\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -1889,6 +2343,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface InpaintingRegion {\n  id: string;\n  label?: string;\n  selected?: boolean;\n}\n\nexport interface InpaintingProps {\n  content: string;\n  regions: InpaintingRegion[];\n  onRegionSelect: (regionId: string) => void;\n  onApply: (regionId: string, prompt: string) => void;\n  selectedRegionId?: string;\n  isProcessing?: boolean;\n  prompt?: string;\n  onPromptChange?: (prompt: string) => void;\n  title?: string;\n  variant?: \"brush\" | \"segment\" | \"inline\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -1901,6 +2359,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface InpaintingRegion {\n  id: string;\n  label?: string;\n  selected?: boolean;\n}\n\nexport interface InpaintingProps {\n  content: string;\n  regions: InpaintingRegion[];\n  onRegionSelect: (regionId: string) => void;\n  onApply: (regionId: string, prompt: string) => void;\n  selectedRegionId?: string;\n  isProcessing?: boolean;\n  prompt?: string;\n  onPromptChange?: (prompt: string) => void;\n  title?: string;\n  variant?: \"brush\" | \"segment\" | \"inline\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@ant-design/icons@^6",
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1913,6 +2375,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface InpaintingRegion {\n  id: string;\n  label?: string;\n  selected?: boolean;\n}\n\nexport interface InpaintingProps {\n  content: string;\n  regions: InpaintingRegion[];\n  onRegionSelect: (regionId: string) => void;\n  onApply: (regionId: string, prompt: string) => void;\n  selectedRegionId?: string;\n  isProcessing?: boolean;\n  prompt?: string;\n  onPromptChange?: (prompt: string) => void;\n  title?: string;\n  variant?: \"brush\" | \"segment\" | \"inline\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -1927,6 +2392,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface MadlibsVariable {\n  id: string;\n  label: string;\n  placeholder?: string;\n  type?: \"text\" | \"select\" | \"number\" | \"textarea\";\n  options?: { label: string; value: string }[];\n  required?: boolean;\n  defaultValue?: string;\n}\n\nexport interface MadlibsProps {\n  template: string;\n  variables: MadlibsVariable[];\n  values?: Record<string, string>;\n  onChange: (variableId: string, value: string) => void;\n  onSubmit: (values: Record<string, string>) => void;\n  title?: string;\n  description?: string;\n  isGenerating?: boolean;\n  showPreview?: boolean;\n  variant?: \"form\" | \"inline\" | \"wizard\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -1939,6 +2408,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface MadlibsVariable {\n  id: string;\n  label: string;\n  placeholder?: string;\n  type?: \"text\" | \"select\" | \"number\" | \"textarea\";\n  options?: { label: string; value: string }[];\n  required?: boolean;\n  defaultValue?: string;\n}\n\nexport interface MadlibsProps {\n  template: string;\n  variables: MadlibsVariable[];\n  values?: Record<string, string>;\n  onChange: (variableId: string, value: string) => void;\n  onSubmit: (values: Record<string, string>) => void;\n  title?: string;\n  description?: string;\n  isGenerating?: boolean;\n  showPreview?: boolean;\n  variant?: \"form\" | \"inline\" | \"wizard\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1951,6 +2423,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface MadlibsVariable {\n  id: string;\n  label: string;\n  placeholder?: string;\n  type?: \"text\" | \"select\" | \"number\" | \"textarea\";\n  options?: { label: string; value: string }[];\n  required?: boolean;\n  defaultValue?: string;\n}\n\nexport interface MadlibsProps {\n  template: string;\n  variables: MadlibsVariable[];\n  values?: Record<string, string>;\n  onChange: (variableId: string, value: string) => void;\n  onSubmit: (values: Record<string, string>) => void;\n  title?: string;\n  description?: string;\n  isGenerating?: boolean;\n  showPreview?: boolean;\n  variant?: \"form\" | \"inline\" | \"wizard\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   },
@@ -1965,6 +2440,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface RestructureOption {\n  id: string;\n  label: string;\n  description?: string;\n  icon?: ReactNode;\n}\n\nexport interface RestructureProps {\n  content: string;\n  options: RestructureOption[];\n  onRestructure: (optionId: string) => void;\n  restructuredContent?: string;\n  isProcessing?: boolean;\n  showDiff?: boolean;\n  title?: string;\n  variant?: \"buttons\" | \"slider\" | \"presets\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
       ]
     },
     "antd": {
@@ -1977,6 +2455,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface RestructureOption {\n  id: string;\n  label: string;\n  description?: string;\n  icon?: ReactNode;\n}\n\nexport interface RestructureProps {\n  content: string;\n  options: RestructureOption[];\n  onRestructure: (optionId: string) => void;\n  restructuredContent?: string;\n  isProcessing?: boolean;\n  showDiff?: boolean;\n  title?: string;\n  variant?: \"buttons\" | \"slider\" | \"presets\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -1989,7 +2470,8 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface RestructureOption {\n  id: string;\n  label: string;\n  description?: string;\n  icon?: ReactNode;\n}\n\nexport interface RestructureProps {\n  content: string;\n  options: RestructureOption[];\n  onRestructure: (optionId: string) => void;\n  restructuredContent?: string;\n  isProcessing?: boolean;\n  showDiff?: boolean;\n  title?: string;\n  variant?: \"buttons\" | \"slider\" | \"presets\";\n}\n"
         }
-      ]
+      ],
+      "dependencies": []
     }
   },
   "restyle": {
@@ -2003,6 +2485,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface RestyleOption {\n  id: string;\n  label: string;\n  description?: string;\n  icon?: ReactNode;\n  preview?: string;\n}\n\nexport interface RestyleProps {\n  content: string;\n  options: RestyleOption[];\n  onRestyle: (optionId: string) => void;\n  restyledContent?: string;\n  isProcessing?: boolean;\n  intensity?: number;\n  onIntensityChange?: (value: number) => void;\n  title?: string;\n  variant?: \"presets\" | \"gallery\" | \"slider\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
       ]
     },
     "antd": {
@@ -2015,6 +2500,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface RestyleOption {\n  id: string;\n  label: string;\n  description?: string;\n  icon?: ReactNode;\n  preview?: string;\n}\n\nexport interface RestyleProps {\n  content: string;\n  options: RestyleOption[];\n  onRestyle: (optionId: string) => void;\n  restyledContent?: string;\n  isProcessing?: boolean;\n  intensity?: number;\n  onIntensityChange?: (value: number) => void;\n  title?: string;\n  variant?: \"presets\" | \"gallery\" | \"slider\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -2027,7 +2515,8 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface RestyleOption {\n  id: string;\n  label: string;\n  description?: string;\n  icon?: ReactNode;\n  preview?: string;\n}\n\nexport interface RestyleProps {\n  content: string;\n  options: RestyleOption[];\n  onRestyle: (optionId: string) => void;\n  restyledContent?: string;\n  isProcessing?: boolean;\n  intensity?: number;\n  onIntensityChange?: (value: number) => void;\n  title?: string;\n  variant?: \"presets\" | \"gallery\" | \"slider\";\n}\n"
         }
-      ]
+      ],
+      "dependencies": []
     }
   },
   "synthesis": {
@@ -2041,6 +2530,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface SynthesisSource {\n  id: string;\n  title: string;\n  content: string;\n  url?: string;\n  relevance?: number;\n}\n\nexport interface SynthesisInsight {\n  id: string;\n  text: string;\n  confidence?: number;\n  sourceIds: string[];\n  type?: \"fact\" | \"inference\" | \"theme\";\n}\n\nexport interface SynthesisProps {\n  sources: SynthesisSource[];\n  insights: SynthesisInsight[];\n  onSourceClick?: (sourceId: string) => void;\n  onRegenerate?: () => void;\n  isProcessing?: boolean;\n  title?: string;\n  showSources?: boolean;\n  showConfidence?: boolean;\n  variant?: \"aggregated\" | \"comparative\" | \"thematic\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@mantine/core@^9",
+        "@tabler/icons-react@^3"
       ]
     },
     "antd": {
@@ -2053,6 +2546,10 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface SynthesisSource {\n  id: string;\n  title: string;\n  content: string;\n  url?: string;\n  relevance?: number;\n}\n\nexport interface SynthesisInsight {\n  id: string;\n  text: string;\n  confidence?: number;\n  sourceIds: string[];\n  type?: \"fact\" | \"inference\" | \"theme\";\n}\n\nexport interface SynthesisProps {\n  sources: SynthesisSource[];\n  insights: SynthesisInsight[];\n  onSourceClick?: (sourceId: string) => void;\n  onRegenerate?: () => void;\n  isProcessing?: boolean;\n  title?: string;\n  showSources?: boolean;\n  showConfidence?: boolean;\n  variant?: \"aggregated\" | \"comparative\" | \"thematic\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "@ant-design/icons@^6",
+        "antd@^6"
       ]
     },
     "shadcn": {
@@ -2065,6 +2562,9 @@ export const registrySources: Record<string, PatternSources> = {
           "name": "types.ts",
           "content": "export interface SynthesisSource {\n  id: string;\n  title: string;\n  content: string;\n  url?: string;\n  relevance?: number;\n}\n\nexport interface SynthesisInsight {\n  id: string;\n  text: string;\n  confidence?: number;\n  sourceIds: string[];\n  type?: \"fact\" | \"inference\" | \"theme\";\n}\n\nexport interface SynthesisProps {\n  sources: SynthesisSource[];\n  insights: SynthesisInsight[];\n  onSourceClick?: (sourceId: string) => void;\n  onRegenerate?: () => void;\n  isProcessing?: boolean;\n  title?: string;\n  showSources?: boolean;\n  showConfidence?: boolean;\n  variant?: \"aggregated\" | \"comparative\" | \"thematic\";\n}\n"
         }
+      ],
+      "dependencies": [
+        "lucide-react@^0.454.0"
       ]
     }
   }

@@ -49,6 +49,8 @@ Generation builds into `public/.r-next` and swaps it over `public/r` only on suc
 
 ## 3. Install smoke test (the end-to-end seam)
 
+For shadcn/ui this is the real user path. For antd and Mantine it is a compile guard: the docs never advertise the shadcn CLI to those users (they install the npm packages and copy the Source tab files, see ADR-0001 addendum), but the universal items it installs are the single source of the Source tab files and dependencies, so they must still install and type-check.
+
 Serves `public/r` locally and, for each fixture app in `fixtures/`, copies it to a temp dir, runs `npm ci`, runs `shadcn add <item urls> -y` as a user would, checks the files landed in `src/components/patternbase/<pattern>/`, then type-checks.
 
 ```sh
@@ -88,7 +90,7 @@ It must exit non-zero with `Missing implementation: mantine/citation (expected .
 
 ## 4. Manual install into your own app
 
-Use this to see exactly what a developer sees, or to test a pattern outside the sample set.
+Use this to see exactly what a developer sees, or to test a pattern outside the sample set. shadcn/ui users really install this way. For antd and Mantine it exercises the guard path only; the advertised path for them is the Install tab (npm install plus copying the Source tab files), so also try that once in a scratch app.
 
 1. Serve `apps/docs/public/r` on any free port with a static server, for example:
 
@@ -123,9 +125,9 @@ pnpm --filter @patternbase/docs start
 
 Always test a production build, not `dev`. Open a pattern page, for example `/patterns/<category>/citation`, and check:
 
-- The Install tab shows a command per UI library; the Copy button works (try over plain `http` too: it should fall back or show "Copy failed", never throw).
-- The Source tab shows the implementation and `types.ts`, matching what `add` installs, with no `@patternbase/` import anywhere on the page.
-- The Updates section shows `--diff` (review) and `--overwrite` (apply) per UI library, and the changelog (or "No changes since release").
+- The Install tab: shadcn/ui shows the `npx shadcn add` command. Mantine and Ant Design show an `npm install` of exactly the item's dependencies and the copy-the-files steps (into `src/components/patternbase/<pattern>/`) with a Copy all files button, and the word "shadcn" appears nowhere. The Copy buttons work (try over plain `http` too: it should fall back or show "Copy failed", never throw).
+- The Source tab shows the implementation and `types.ts`, matching what the registry item contains, with no `@patternbase/` import anywhere on the page.
+- The Updates section shows `--diff` (review) and `--overwrite` (apply) for shadcn/ui only; Mantine and Ant Design show copy-and-compare guidance. The changelog (or "No changes since release") shows for all.
 - The old `?tab=code` links open the Source tab.
 - No page, including about, privacy and the preview pane, mentions npm packages or `@patternbase/*`.
 

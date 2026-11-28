@@ -7,10 +7,10 @@ import type { Framework } from "@/lib/workbench-params";
 export interface UpdateCommandSet {
   uiLibrary: Framework;
   label: string;
-  review: string;
-  apply: string;
-  /** Optional line shown above the commands, e.g. the installer note. */
-  note?: string;
+  /** shadcn only: the CLI commands to review and apply an update. */
+  commands?: { review: string; apply: string };
+  /** Plain-language steps for UI libraries with no CLI (copy-paste). */
+  guidance?: string;
 }
 
 interface UpdateCommandsProps {
@@ -31,14 +31,25 @@ export function UpdateCommands({
           </TabsTrigger>
         ))}
       </TabsList>
-      {commands.map(({ uiLibrary, review, apply, note }) => (
+      {commands.map(({ uiLibrary, commands: cli, guidance }) => (
         <TabsContent key={uiLibrary} value={uiLibrary}>
           <div className="flex flex-col gap-3">
-            {note ? (
-              <p className="text-muted-foreground text-sm">{note}</p>
+            {guidance ? (
+              <p className="text-muted-foreground text-sm">{guidance}</p>
             ) : null}
-            <InstallCommand label="Review" command={review} />
-            <InstallCommand label="Apply" command={apply} />
+            {cli ? (
+              <>
+                <p className="text-muted-foreground text-sm">
+                  Run <code className="font-mono">--diff</code> to review the
+                  differences from your copy, then{" "}
+                  <code className="font-mono">--overwrite</code> to apply them.
+                  Overwriting replaces the files in the installed folder, so
+                  commit your own edits first.
+                </p>
+                <InstallCommand label="Review" command={cli.review} />
+                <InstallCommand label="Apply" command={cli.apply} />
+              </>
+            ) : null}
           </div>
         </TabsContent>
       ))}

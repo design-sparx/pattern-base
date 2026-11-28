@@ -56,6 +56,19 @@ describe("docs Source data", () => {
     }
   });
 
+  it("shows each item's declared npm dependencies, for every pattern and UI library", () => {
+    for (const item of items) {
+      const [, uiLibrary, patternId] = /^registry\/([^/]+)\/([^/]+)\//.exec(
+        item.files[0].path,
+      ) ?? ["", "", ""];
+      const shown =
+        registrySources[patternId]?.[
+          uiLibrary as "mantine" | "antd" | "shadcn"
+        ];
+      expect(shown?.dependencies, item.name).toEqual(item.dependencies ?? []);
+    }
+  });
+
   it("renders a module that exports registrySources", () => {
     expect(renderRegistrySourcesModule(items)).toContain(
       "export const registrySources",

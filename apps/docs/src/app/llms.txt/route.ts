@@ -17,7 +17,7 @@ function buildLlmsTxt(): string {
   lines.push("## Getting started");
   lines.push("");
   lines.push(
-    `- [Installation](https://patternbase.dev#install): copy each pattern into your project with the shadcn CLI`,
+    `- [Installation](https://patternbase.dev#install): copy each pattern into your project (shadcn/ui via its CLI, Mantine and Ant Design by copying the files)`,
   );
   lines.push(
     `- [Browse all patterns](${BASE_URL}/patterns): every pattern with a live workbench`,
