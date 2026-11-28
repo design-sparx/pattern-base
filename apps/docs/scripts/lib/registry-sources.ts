@@ -8,7 +8,7 @@ export interface ShownFile {
 
 export type RegistrySources = Record<
   string,
-  Record<UiLibrary, { files: ShownFile[] }>
+  Record<UiLibrary, { files: ShownFile[]; dependencies: string[] }>
 >;
 
 /** `registry/<ui library>/<pattern>/<file>` is the staged path of an item file. */
@@ -18,7 +18,7 @@ const STAGED_PATH = /^registry\/([^/]+)\/([^/]+)\/([^/]+)$/;
 export function toRegistrySources(items: readonly RegistryItem[]) {
   const sources: Record<
     string,
-    Partial<Record<UiLibrary, { files: ShownFile[] }>>
+    Partial<Record<UiLibrary, { files: ShownFile[]; dependencies: string[] }>>
   > = {};
   for (const item of items) {
     const files: ShownFile[] = [];
@@ -30,7 +30,10 @@ export function toRegistrySources(items: readonly RegistryItem[]) {
       files.push({ name: match[3], content: file.content });
     }
     if (!location) throw new Error(`Item has no files: ${item.name}`);
-    (sources[location.patternId] ??= {})[location.uiLibrary] = { files };
+    (sources[location.patternId] ??= {})[location.uiLibrary] = {
+      files,
+      dependencies: item.dependencies ?? [],
+    };
   }
   return sources as RegistrySources;
 }
@@ -50,10 +53,10 @@ export interface ShownFile {
   content: string;
 }
 
-/** The registry item files of one pattern, per UI library. */
+/** The registry item files and npm dependencies of one pattern, per UI library. */
 export type PatternSources = Record<
   "mantine" | "antd" | "shadcn",
-  { files: ShownFile[] }
+  { files: ShownFile[]; dependencies: string[] }
 >;
 
 export const registrySources: Record<string, PatternSources> = ${JSON.stringify(toRegistrySources(items), null, 2)};
