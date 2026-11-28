@@ -61,9 +61,9 @@ describe("copyPasteInstall for antd and Mantine", () => {
         const shown = registrySources[id][lib];
         const install = copyPasteInstall(id, shown);
         expect(install.folder).toBe(`src/components/patternbase/${id}/`);
-        const packages = [
-          ...(install.dependencyCommand ?? "").matchAll(/"(?<spec>[^"]+)"/g),
-        ].map((m) => m.groups?.spec);
+        const packages = (install.dependencyCommand ?? "")
+          .split('"')
+          .filter((_, index) => index % 2 === 1);
         expect(packages, `${id}-${lib}`).toEqual(shown.dependencies);
         expect(install.copyAll).toBe(copyAllText(shown.files));
       }
