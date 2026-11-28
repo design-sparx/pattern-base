@@ -8,11 +8,13 @@ import {
 } from "./registry-item";
 
 /**
- * Implementations published to the registry. The tracer (#64) ships Citation
- * for shadcn only. #65 and #66 widen this list, nothing else changes.
+ * Implementations published to the registry. #64 shipped Citation for shadcn,
+ * #65 adds antd and Mantine. #66 widens this list, nothing else changes.
  */
 export const REGISTRY_ENTRIES: readonly RegistryItemRequest[] = [
   { patternId: "citation", uiLibrary: "shadcn" },
+  { patternId: "citation", uiLibrary: "antd" },
+  { patternId: "citation", uiLibrary: "mantine" },
 ];
 
 export interface BuiltRegistry {
