@@ -80,6 +80,14 @@ describe("buildRegistry (every implementation)", () => {
     }
   });
 
+  it("declares the Mantine dropzone package for attachments", () => {
+    // Users also need `@mantine/dropzone/styles.css`, like `@mantine/core/styles.css`.
+    const item = items.find((i) => i.name === "attachments-mantine");
+    expect(item?.dependencies).toContainEqual(
+      expect.stringMatching(/^@mantine\/dropzone@/),
+    );
+  });
+
   it("never depends on the unpublished npm package cn", () => {
     for (const item of items) {
       expect(item.dependencies ?? [], item.name).not.toContainEqual(

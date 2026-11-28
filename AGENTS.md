@@ -110,7 +110,8 @@ Canonical repo: `https://github.com/design-sparx/pattern-base` (`origin` points 
 
 1. `packages/core/src/types/patterns.ts` — prop interfaces; export from `packages/core/src/index.ts`.
 2. `packages/{antd,mantine,shadcn}/src/components/<name>/` — implementation + `index.ts` barrel (in shadcn, add any needed primitives to `src/components/ui/` first), then re-export from each package `src/index.ts`.
-3. Docs app: metadata in `apps/docs/src/data/patterns.ts`; demo data in `data/demo-data.ts`; preview catalog entry in each of `src/lib/preview-catalog/{mantine,antd,shadcn}.tsx` (the pattern is dropped from docs unless all three include it); explanation in `data/pattern-explanations.ts`; prop table in `data/props-data.ts`. Snippets are auto-generated from component source files.
+3. Registry: nothing to add. `apps/docs/scripts/lib/registry.ts` derives one `<pattern>-<ui library>` item per pattern in `data/patterns.ts` x {shadcn, antd, mantine}, and generation (and `preview-catalog-parity.test.ts`) fails naming any missing implementation. shadcn patterns must import `cn` from `@/lib/utils` and only primitives/variants that exist upstream in shadcn/ui. Mantine Dropzone items (attachments) need `@mantine/dropzone/styles.css` in the host app.
+4. Docs app: metadata in `apps/docs/src/data/patterns.ts`; demo data in `data/demo-data.ts`; preview catalog entry in each of `src/lib/preview-catalog/{mantine,antd,shadcn}.tsx` (the pattern is dropped from docs unless all three include it); explanation in `data/pattern-explanations.ts`; prop table in `data/props-data.ts`. Snippets are auto-generated from component source files.
 
 ## Plans
 
