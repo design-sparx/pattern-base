@@ -122,3 +122,13 @@ Implementation plans live in `docs/superpowers/plans/` as dated Markdown files.
 - Pre-commit runs lint-staged prettier on staged files, then a full `pnpm lint` — keep commits small.
 - Before a PR at minimum: `pnpm run lint` and `pnpm run type-check`, plus `pnpm build` for docs/runtime verification.
 - Claude Code loads `CLAUDE.md`, which redirects to this file — keep this file (`AGENTS.md`) as the single source of truth.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live in GitHub Issues (`design-sparx/pattern-base`), managed with the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
