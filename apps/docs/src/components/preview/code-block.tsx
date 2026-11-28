@@ -1,10 +1,8 @@
 "use client";
 
-import { IconCheck, IconCopy } from "@tabler/icons-react";
 import { Highlight, themes } from "prism-react-renderer";
-import { useState } from "react";
 
-import { Button } from "@/components/ui/button";
+import { CopyButton } from "@/components/preview/copy-button";
 
 interface CodeBlockProps {
   code: string;
@@ -17,16 +15,6 @@ export function CodeBlock({
   language = "tsx",
   filename,
 }: Readonly<CodeBlockProps>) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    await navigator.clipboard.writeText(code);
-    setCopied(true);
-    setTimeout(() => {
-      setCopied(false);
-    }, 2000);
-  };
-
   return (
     <div className="border-border overflow-hidden rounded-xl border">
       <div
@@ -36,21 +24,11 @@ export function CodeBlock({
         <span className="font-mono text-xs text-gray-400">
           {filename ?? language.toUpperCase()}
         </span>
-        <Button
-          variant="ghost"
-          size="xs"
-          onClick={() => {
-            void handleCopy();
-          }}
+        <CopyButton
+          text={code}
+          label="Copy"
           className="text-gray-400 hover:text-gray-200"
-        >
-          {copied ? (
-            <IconCheck size={14} className="text-green-400" />
-          ) : (
-            <IconCopy size={14} />
-          )}
-          <span className="text-xs">{copied ? "Copied!" : "Copy"}</span>
-        </Button>
+        />
       </div>
       <Highlight theme={themes.vsDark} code={code.trim()} language={language}>
         {({ style, tokens, getLineProps, getTokenProps }) => (
