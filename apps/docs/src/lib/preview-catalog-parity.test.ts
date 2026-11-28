@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { antdRegistry } from "./registry/antd";
-import { mantineRegistry } from "./registry/mantine";
-import { shadcnRegistry } from "./registry/shadcn";
+import { antdPreviewCatalog } from "./preview-catalog/antd";
+import { mantinePreviewCatalog } from "./preview-catalog/mantine";
+import { shadcnPreviewCatalog } from "./preview-catalog/shadcn";
 
-describe("registry framework parity", () => {
-  const mantineKeys = Object.keys(mantineRegistry);
-  const antdKeys = Object.keys(antdRegistry);
-  const shadcnKeys = Object.keys(shadcnRegistry);
+describe("preview catalog framework parity", () => {
+  const mantineKeys = Object.keys(mantinePreviewCatalog);
+  const antdKeys = Object.keys(antdPreviewCatalog);
+  const shadcnKeys = Object.keys(shadcnPreviewCatalog);
 
   it("registers every pattern in all three frameworks", () => {
     expect(mantineKeys).toHaveLength(54);
