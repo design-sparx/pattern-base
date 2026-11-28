@@ -42,10 +42,18 @@ function pick<T extends string>(
   return allowed.find((value) => value === raw) ?? fallback;
 }
 
+/** Old shared links used `?tab=code`; it is now the `source` tab. */
+const LEGACY_TABS: Readonly<Record<string, InspectorTab>> = { code: "source" };
+
 export function parseWorkbenchParams(params: SearchParamsLike): WorkbenchState {
+  const rawTab = params.get("tab");
   return {
     framework: pick(FRAMEWORKS, params.get("fw"), DEFAULT_FRAMEWORK),
-    tab: pick(INSPECTOR_TABS, params.get("tab"), DEFAULT_TAB),
+    tab: pick(
+      INSPECTOR_TABS,
+      rawTab === null ? null : (LEGACY_TABS[rawTab] ?? rawTab),
+      DEFAULT_TAB,
+    ),
     viewport: pick(VIEWPORTS, params.get("vp"), DEFAULT_VIEWPORT),
   };
 }

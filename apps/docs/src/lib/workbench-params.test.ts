@@ -46,6 +46,10 @@ describe("parseWorkbenchParams", () => {
     });
   });
 
+  it("maps the legacy tab=code link to the source tab", () => {
+    expect(parseWorkbenchParams(sp("tab=code")).tab).toBe("source");
+  });
+
   it("falls back per-key when a key is missing", () => {
     const result = parseWorkbenchParams(sp("fw=antd"));
     expect(result.framework).toBe("antd");
