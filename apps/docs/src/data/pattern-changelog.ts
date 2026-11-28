@@ -1,0 +1,43 @@
+import type { Framework } from "@/lib/workbench-params";
+
+/**
+ * Per-pattern changelog: the maintained source behind the "Recent changes"
+ * list on every pattern page (see AGENTS.md, "Pattern changelog").
+ *
+ * One entry per user-visible change to an implementation's installed files
+ * (the `src/components/<id>/` folder in each UI library package). Add the entry in the same PR as the
+ * change. Entries are not derived from git history: commits carry no
+ * per-pattern scope and CI/Netlify clones can be shallow.
+ */
+export interface PatternChangelogEntry {
+  /** A released version heading in CHANGELOG.md, or `unreleased`. */
+  version: string;
+  /** ISO date (YYYY-MM-DD) of the change. */
+  date: string;
+  summary: string;
+  /** UI libraries whose installed files changed. */
+  uiLibraries: readonly Framework[];
+}
+
+/** Keyed by pattern id; each list is newest first. */
+export const patternChangelog: Readonly<
+  Record<string, readonly PatternChangelogEntry[]>
+> = {
+  color: [
+    {
+      version: "unreleased",
+      date: "2026-11-28",
+      summary:
+        "Imports `cn` from `@/lib/utils` so the installed folder compiles in a shadcn app without the workspace-only `cn` package.",
+      uiLibraries: ["shadcn"],
+    },
+  ],
+};
+
+export function getPatternChangelog(
+  patternId: string,
+): readonly PatternChangelogEntry[] {
+  return Object.hasOwn(patternChangelog, patternId)
+    ? (patternChangelog[patternId] ?? [])
+    : [];
+}
