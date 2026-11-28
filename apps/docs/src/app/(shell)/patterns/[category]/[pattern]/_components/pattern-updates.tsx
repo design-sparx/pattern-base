@@ -9,7 +9,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { getPatternChangelog } from "@/data/pattern-changelog";
-import { updateCommands } from "@/lib/install-commands";
+import { installerNote, updateCommands } from "@/lib/install-commands";
 import {
   DEFAULT_FRAMEWORK,
   type Framework,
@@ -31,6 +31,7 @@ export function PatternUpdates({ patternId }: Readonly<PatternUpdatesProps>) {
   const commands = FRAMEWORKS.map((uiLibrary) => ({
     uiLibrary,
     label: UI_LIBRARY_LABELS[uiLibrary],
+    note: installerNote(uiLibrary),
     ...updateCommands(patternId, uiLibrary),
   }));
 

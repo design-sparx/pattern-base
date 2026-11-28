@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   installCommand,
+  installerNote,
   installNotes,
   REGISTRY_BASE_URL,
   updateCommands,
@@ -11,6 +12,29 @@ import { patterns } from "@/data/patterns";
 import { FRAMEWORKS } from "@/lib/workbench-params";
 
 describe("installNotes", () => {
+  it("explains that the shadcn CLI is only the installer for antd and Mantine", () => {
+    for (const lib of ["antd", "mantine"] as const) {
+      const notes = installNotes("citation", lib);
+      expect(notes[0]).toContain("shadcn CLI");
+      expect(notes[0]).toContain("Tailwind");
+      expect(notes[0]).toContain("components.json");
+    }
+  });
+
+  it("does not add the installer note for shadcn, which really uses shadcn", () => {
+    expect(installNotes("citation", "shadcn").join(" ")).not.toContain(
+      "only the installer",
+    );
+  });
+
+  it("exposes the installer note for the updates section", () => {
+    expect(installerNote("mantine")).toBe(
+      installNotes("citation", "mantine")[0],
+    );
+    expect(installerNote("antd")).toBe(installNotes("citation", "antd")[0]);
+    expect(installerNote("shadcn")).toBeUndefined();
+  });
+
   it("says antd and Mantine items land in src/components/patternbase/<pattern>/", () => {
     for (const lib of ["antd", "mantine"] as const) {
       expect(installNotes("citation", lib).join(" ")).toContain(

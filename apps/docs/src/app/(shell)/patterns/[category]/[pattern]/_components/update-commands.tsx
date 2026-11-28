@@ -9,6 +9,8 @@ export interface UpdateCommandSet {
   label: string;
   review: string;
   apply: string;
+  /** Optional line shown above the commands, e.g. the installer note. */
+  note?: string;
 }
 
 interface UpdateCommandsProps {
@@ -29,9 +31,12 @@ export function UpdateCommands({
           </TabsTrigger>
         ))}
       </TabsList>
-      {commands.map(({ uiLibrary, review, apply }) => (
+      {commands.map(({ uiLibrary, review, apply, note }) => (
         <TabsContent key={uiLibrary} value={uiLibrary}>
           <div className="flex flex-col gap-3">
+            {note ? (
+              <p className="text-muted-foreground text-sm">{note}</p>
+            ) : null}
             <InstallCommand label="Review" command={review} />
             <InstallCommand label="Apply" command={apply} />
           </div>

@@ -29,6 +29,17 @@ export function updateCommands(patternId: string, uiLibrary: Framework) {
   };
 }
 
+/**
+ * antd and Mantine items are universal registry items: the shadcn CLI is only
+ * the installer that writes the files and adds the npm dependencies. Say so
+ * where the command is shown, so nobody thinks they need shadcn/ui.
+ */
+export function installerNote(uiLibrary: Framework) {
+  if (uiLibrary === "shadcn") return undefined;
+  const app = uiLibrary === "mantine" ? "Mantine" : "Ant Design";
+  return `The shadcn CLI is only the installer here: your ${app} app does not need shadcn/ui, Tailwind or a components.json.`;
+}
+
 /** Setup notes shown under the command: where files land, and host-app setup. */
 export function installNotes(patternId: string, uiLibrary: Framework) {
   if (uiLibrary === "shadcn") {
@@ -37,6 +48,7 @@ export function installNotes(patternId: string, uiLibrary: Framework) {
     ];
   }
   const notes = [
+    installerNote(uiLibrary) as string,
     `Files land in src/components/patternbase/${patternId}/ and can be moved anywhere in your project.`,
   ];
   if (uiLibrary === "mantine") {
