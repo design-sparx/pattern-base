@@ -1,9 +1,10 @@
 "use client";
 
-import { IconCheck, IconCopy } from "@tabler/icons-react";
+import { IconAlertTriangle, IconCheck, IconCopy } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { copyToClipboard } from "@/lib/copy-to-clipboard";
 
 interface CopyButtonProps {
   text: string;
@@ -17,7 +18,7 @@ export function CopyButton({
   label,
   className,
 }: Readonly<CopyButtonProps>) {
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(
@@ -28,13 +29,16 @@ export function CopyButton({
   );
 
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
+    setStatus((await copyToClipboard(text)) ? "copied" : "failed");
     clearTimeout(timer.current);
     timer.current = setTimeout(() => {
-      setCopied(false);
+      setStatus("idle");
     }, 2000);
   };
+
+  let statusLabel: string | undefined;
+  if (status === "copied") statusLabel = "Copied!";
+  else if (status === "failed") statusLabel = "Copy failed";
 
   return (
     <Button
@@ -43,17 +47,17 @@ export function CopyButton({
       onClick={() => {
         void handleCopy();
       }}
-      aria-label={copied ? "Copied!" : (label ?? "Copy")}
+      aria-label={statusLabel ?? label ?? "Copy"}
       className={className}
     >
-      {copied ? (
+      {status === "copied" ? (
         <IconCheck size={14} className="text-green-500" />
+      ) : status === "failed" ? (
+        <IconAlertTriangle size={14} className="text-destructive" />
       ) : (
         <IconCopy size={14} />
       )}
-      {label ? (
-        <span className="text-xs">{copied ? "Copied!" : label}</span>
-      ) : null}
+      {label ? <span className="text-xs">{statusLabel ?? label}</span> : null}
     </Button>
   );
 }
