@@ -14,6 +14,7 @@ export interface PatternChangelogEntry {
   version: string;
   /** ISO date (YYYY-MM-DD) of the change. */
   date: string;
+  /** One plain-text sentence (no markdown; it renders verbatim). */
   summary: string;
   /** UI libraries whose installed files changed. */
   uiLibraries: readonly Framework[];
@@ -28,7 +29,7 @@ export const patternChangelog: Readonly<
       version: "unreleased",
       date: "2026-11-28",
       summary:
-        "Imports `cn` from `@/lib/utils` so the installed folder compiles in a shadcn app without the workspace-only `cn` package.",
+        "Imports cn from @/lib/utils so the installed folder compiles in a shadcn app without the workspace-only cn package.",
       uiLibraries: ["shadcn"],
     },
   ],
