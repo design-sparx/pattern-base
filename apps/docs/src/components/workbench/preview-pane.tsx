@@ -165,7 +165,11 @@ export function PreviewPane({
 
       {viewer === "install" ? (
         <CardContent className="p-0">
-          <InstallPanel patternId={patternId} framework={framework} />
+          <InstallPanel
+            patternId={patternId}
+            framework={framework}
+            shown={sources[framework]}
+          />
         </CardContent>
       ) : viewer === "source" ? (
         <CardContent className="p-0">

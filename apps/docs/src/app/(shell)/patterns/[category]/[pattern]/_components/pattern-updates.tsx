@@ -9,7 +9,11 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { getPatternChangelog } from "@/data/pattern-changelog";
-import { installerNote, updateCommands } from "@/lib/install-commands";
+import {
+  copyPasteUpdateGuidance,
+  updateCommands,
+  usesShadcnCli,
+} from "@/lib/install-commands";
 import {
   DEFAULT_FRAMEWORK,
   type Framework,
@@ -31,8 +35,9 @@ export function PatternUpdates({ patternId }: Readonly<PatternUpdatesProps>) {
   const commands = FRAMEWORKS.map((uiLibrary) => ({
     uiLibrary,
     label: UI_LIBRARY_LABELS[uiLibrary],
-    note: installerNote(uiLibrary),
-    ...updateCommands(patternId, uiLibrary),
+    ...(usesShadcnCli(uiLibrary)
+      ? { commands: updateCommands(patternId) }
+      : { guidance: copyPasteUpdateGuidance(patternId) }),
   }));
 
   return (
@@ -85,13 +90,6 @@ export function PatternUpdates({ patternId }: Readonly<PatternUpdatesProps>) {
 
         <div className="flex flex-col gap-3">
           <h3 className="text-sm font-medium">Update an installed copy</h3>
-          <p className="text-muted-foreground text-sm">
-            Run <code className="font-mono">--diff</code> to review the
-            differences from your copy, then{" "}
-            <code className="font-mono">--overwrite</code> to apply them.
-            Overwriting replaces the files in the installed folder, so commit
-            your own edits first.
-          </p>
           <UpdateCommands
             commands={commands}
             defaultUiLibrary={DEFAULT_FRAMEWORK}
