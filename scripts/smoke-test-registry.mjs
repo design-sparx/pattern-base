@@ -36,10 +36,12 @@ import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
+import { readShadcnVersion } from "./lib/shadcn-version.mjs";
+
 const ROOT = resolve(import.meta.dirname, "..");
 const FIXTURES_DIR = join(ROOT, "fixtures");
-// Keep in step with the "shadcn" range in apps/docs/package.json.
-const SHADCN_VERSION = "4.23.1";
+// The shadcn version the docs app resolves in pnpm-lock.yaml, single source.
+const SHADCN_VERSION = readShadcnVersion();
 const DEFAULT_ITEMS = ["citation", "disclosure", "follow-up"];
 
 /** fixture directory -> UI library suffix of its registry items */
