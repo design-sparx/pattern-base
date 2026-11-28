@@ -12,7 +12,7 @@
  *
  * Usage: node scripts/smoke-test-registry.mjs [options]
  *   --fixture <a,b>      fixtures to run (default: all)
- *   --items <a,b>        pattern ids to install (default: citation,disclosure,follow-up);
+ *   --items <a,b>        pattern ids to install (default: citation,disclosure,follow-up,attachments,color,action-plan);
  *                        each becomes <id>-<ui library of the fixture>
  *   --registry-dir <dir> registry output to serve (default: apps/docs/public/r)
  *   --port <n>           port to serve on (default: any free port)
@@ -42,7 +42,18 @@ const ROOT = resolve(import.meta.dirname, "..");
 const FIXTURES_DIR = join(ROOT, "fixtures");
 // The shadcn version the docs app resolves in pnpm-lock.yaml, single source.
 const SHADCN_VERSION = readShadcnVersion();
-const DEFAULT_ITEMS = ["citation", "disclosure", "follow-up"];
+// One item per distinct import shape: citation/disclosure/follow-up (core
+// layout), attachments (@mantine/dropzone, antd icons), color (shadcn `cn` via
+// @/lib/utils plus several @/components/ui primitives), action-plan (icon
+// libraries).
+const DEFAULT_ITEMS = [
+  "citation",
+  "disclosure",
+  "follow-up",
+  "attachments",
+  "color",
+  "action-plan",
+];
 
 /** fixture directory -> UI library suffix of its registry items */
 const FIXTURES = {
