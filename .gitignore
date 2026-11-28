@@ -33,6 +33,7 @@ docs/blogs/
 # Generated shadcn registry (apps/docs/scripts/generate-registry.ts)
 apps/docs/.registry-build/
 apps/docs/public/r/
+apps/docs/public/.r-next/
 
 # Install smoke test fixtures (ticket #67): installed with npm in CI, not part of the pnpm workspace
 fixtures/*/node_modules/
