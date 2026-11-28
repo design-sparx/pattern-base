@@ -166,7 +166,11 @@ function packageName(specifier: string): string {
   return specifier.startsWith("@") ? parts.slice(0, 2).join("/") : parts[0];
 }
 
-/** `name@range` using the range the UI library package itself pins. */
+/**
+ * `name@range` from the range the UI library package itself pins. Universal
+ * items install into apps we don't control, so they get the major only
+ * (`antd@^6`): any compatible minor the app already has satisfies it.
+ */
 function npmDependencies(uiLibrary: UiLibrary, packages: string[]): string[] {
   const ranges = readPackageDependencyRanges(uiLibrary);
   return packages.sort().map((name) => {
@@ -176,6 +180,12 @@ function npmDependencies(uiLibrary: UiLibrary, packages: string[]): string[] {
         `${uiLibrary} imports "${name}" but packages/${uiLibrary}/package.json does not declare it`,
       );
     }
-    return `${name}@${range}`;
+    return `${name}@${uiLibrary === "shadcn" ? range : majorRange(name, range)}`;
   });
+}
+
+function majorRange(name: string, range: string): string {
+  const major = /^[\^~]?(\d+)\./.exec(range)?.[1];
+  if (!major) throw new Error(`Cannot pin "${name}@${range}" to a major`);
+  return `^${major}`;
 }

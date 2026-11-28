@@ -23,6 +23,12 @@ describe("buildRegistry", () => {
     expect(index.items.map((i) => i.name)).toContain("citation-shadcn");
   });
 
+  it("lists citation for antd and mantine too", () => {
+    expect(index.items.map((i) => i.name)).toEqual(
+      expect.arrayContaining(["citation-antd", "citation-mantine"]),
+    );
+  });
+
   it("fails the build when an entry has no implementation", () => {
     expect(() =>
       buildRegistry([{ patternId: "ghost", uiLibrary: "mantine" }]),

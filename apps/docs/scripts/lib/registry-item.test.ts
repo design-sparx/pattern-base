@@ -91,22 +91,65 @@ describe("buildRegistryItem dependencies from imports", () => {
   });
 });
 
-describe("buildRegistryItem (citation, antd)", () => {
-  const item = buildRegistryItem({ patternId: "citation", uiLibrary: "antd" });
+describe.each([
+  { uiLibrary: "antd", deps: ["@ant-design/icons@^6", "antd@^6"] },
+  { uiLibrary: "mantine", deps: ["@mantine/core@^9"] },
+] as const)(
+  "buildRegistryItem (citation, $uiLibrary) universal item",
+  ({ uiLibrary, deps }) => {
+    const item = buildRegistryItem({ patternId: "citation", uiLibrary });
+    const dir = `registry/${uiLibrary}/citation`;
 
-  it("is a universal item targeting a movable folder", () => {
-    expect(item.type).toBe("registry:item");
-    expect(item.files.map((f) => [f.type, f.target])).toEqual([
-      ["registry:file", "~/src/components/patternbase/citation/citation.tsx"],
-      ["registry:file", "~/src/components/patternbase/citation/types.ts"],
-    ]);
-  });
+    it("is named <pattern>-<ui library>", () => {
+      expect(item.name).toBe(`citation-${uiLibrary}`);
+    });
 
-  it("never declares shadcn registryDependencies and pins the antd range", () => {
-    expect(item.registryDependencies).toBeUndefined();
-    expect(item.dependencies?.some((d) => d.startsWith("antd@^"))).toBe(true);
-  });
-});
+    it("is a universal item whose files all land in one movable folder", () => {
+      expect(item.type).toBe("registry:item");
+      expect(item.files.map((f) => [f.path, f.type, f.target])).toEqual([
+        [
+          `${dir}/citation.tsx`,
+          "registry:file",
+          "~/src/components/patternbase/citation/citation.tsx",
+        ],
+        [
+          `${dir}/types.ts`,
+          "registry:file",
+          "~/src/components/patternbase/citation/types.ts",
+        ],
+      ]);
+    });
+
+    it("ships sliced prop types and imports them relatively", () => {
+      const types = file(item, "types.ts");
+      expect(types).toContain("export interface CitationProps");
+      expect(types).not.toContain("StarterPrompt");
+      expect(file(item, "citation.tsx")).toContain('from "./types"');
+      for (const f of item.files) {
+        expect(f.content).not.toContain("@patternbase");
+      }
+    });
+
+    it("marks the implementation as a client component", () => {
+      expect(file(item, "citation.tsx").startsWith('"use client";')).toBe(true);
+    });
+
+    it("pins npm dependencies to a major and never uses registryDependencies", () => {
+      expect(item.dependencies).toEqual(deps);
+      expect(item.registryDependencies).toBeUndefined();
+    });
+
+    it("imports only its own files, declared packages and react", () => {
+      const declared = new Set(deps.map((d) => d.slice(0, d.lastIndexOf("@"))));
+      const source = item.files.map((f) => f.content).join("\n");
+      for (const [, spec] of source.matchAll(/from "([^"]+)"/g)) {
+        expect(
+          spec.startsWith("./") || spec === "react" || declared.has(spec),
+        ).toBe(true);
+      }
+    });
+  },
+);
 
 describe("buildRegistryItem failures", () => {
   it("throws when the implementation is missing", () => {
