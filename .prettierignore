@@ -7,3 +7,4 @@ pnpm-lock.yaml
 coverage
 *.min.js
 *.min.css
+apps/docs/src/data/registry-sources.ts

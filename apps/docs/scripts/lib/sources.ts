@@ -46,11 +46,6 @@ export function listImplementedPatternIds(
     .sort();
 }
 
-/** Pattern ids, taken from the Mantine implementations (all libraries have the same set). */
-export function listPatternIds(): string[] {
-  return listImplementedPatternIds("mantine");
-}
-
 /** Reads one implementation's source. Throws when it does not exist. */
 export function readImplementationSource(
   uiLibrary: UiLibrary,

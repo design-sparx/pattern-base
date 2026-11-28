@@ -1,13 +1,19 @@
 export const FRAMEWORKS = ["mantine", "antd", "shadcn"] as const;
 export type Framework = (typeof FRAMEWORKS)[number];
 
-export const INSPECTOR_TABS = ["preview", "code", "props", "docs"] as const;
+export const INSPECTOR_TABS = [
+  "preview",
+  "install",
+  "source",
+  "props",
+  "docs",
+] as const;
 export type InspectorTab = (typeof INSPECTOR_TABS)[number];
 
 export const VIEWPORTS = ["mobile", "tablet", "desktop"] as const;
 export type Viewport = (typeof VIEWPORTS)[number];
 
-export type ViewerMode = "preview" | "code";
+export type ViewerMode = "preview" | "install" | "source";
 
 export const DEFAULT_FRAMEWORK: Framework = "mantine";
 export const DEFAULT_TAB: InspectorTab = "preview";
@@ -19,9 +25,9 @@ export interface WorkbenchState {
   viewport: Viewport;
 }
 
-/** The workbench viewer shows code only while the tab is `code`. */
+/** The workbench viewer shows Install or Source only for those tabs. */
 export function tabToViewer(tab: InspectorTab): ViewerMode {
-  return tab === "code" ? "code" : "preview";
+  return tab === "install" || tab === "source" ? tab : "preview";
 }
 
 interface SearchParamsLike {

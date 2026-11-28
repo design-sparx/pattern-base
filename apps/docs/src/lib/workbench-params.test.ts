@@ -69,10 +69,10 @@ describe("buildWorkbenchQuery", () => {
     expect(
       buildWorkbenchQuery({
         framework: "shadcn",
-        tab: "code",
+        tab: "source",
         viewport: "desktop",
       }),
-    ).toBe("fw=shadcn&tab=code");
+    ).toBe("fw=shadcn&tab=source");
     expect(
       buildWorkbenchQuery({
         framework: "mantine",
@@ -94,8 +94,9 @@ describe("buildWorkbenchQuery", () => {
 });
 
 describe("tabToViewer", () => {
-  it("maps code to code and everything else to preview", () => {
-    expect(tabToViewer("code")).toBe("code");
+  it("maps install and source to themselves and everything else to preview", () => {
+    expect(tabToViewer("install")).toBe("install");
+    expect(tabToViewer("source")).toBe("source");
     expect(tabToViewer("preview")).toBe("preview");
     expect(tabToViewer("props")).toBe("preview");
     expect(tabToViewer("docs")).toBe("preview");
