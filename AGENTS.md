@@ -21,6 +21,7 @@ Canonical repo: `https://github.com/design-sparx/pattern-base` (`origin` points 
 - One package: `pnpm test --filter=@patternbase/core`.
 - One test file (or watch mode), run from inside that package: `pnpm exec vitest run src/utils/confidence.test.ts` / `pnpm exec vitest --watch`.
 - Docs snippets: `cd apps/docs && pnpm generate-snippets`.
+- Registry install smoke test: `pnpm --filter @patternbase/docs generate-registry`, then `node scripts/smoke-test-registry.mjs [--fixture vite-mantine,next-antd,next-shadcn] [--items citation,...]`. It serves `apps/docs/public/r`, copies each app in `fixtures/` to a temp dir, runs `npm ci`, `shadcn add <item urls> -y`, and type-checks. Fixtures are npm projects with their own lockfiles, outside the pnpm workspace, turbo and lint/test globs; keep them sources only (the `next-shadcn` one commits `components.json`, `src/lib/utils.ts`, Tailwind setup and the primitive deps `radix-ui`, `class-variance-authority`, `@tabler/icons-react`, which `shadcn init` would create; upstream style items do not declare all of them). CI runs it in the `registry-install` job after `verify`, plus a negative control (`--poison citation --expect-failure`) proving a leftover `@patternbase/core` import fails it.
 
 ## Architecture
 
