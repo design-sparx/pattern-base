@@ -1,5 +1,5 @@
 /**
- * Shared demo data used by the component registry and previews.
+ * Shared demo data used by the preview catalog and previews.
  */
 
 export const demoSuggestions = [

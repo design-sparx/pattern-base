@@ -3,7 +3,7 @@
 import { ConfigProvider, theme as antdTheme } from "antd";
 import { useTheme } from "next-themes";
 
-import { antdRegistry } from "@/lib/registry/antd";
+import { antdPreviewCatalog } from "@/lib/preview-catalog/antd";
 
 interface SlotProps {
   patternId: string;
@@ -12,7 +12,7 @@ interface SlotProps {
 export function AntdSlot({ patternId }: SlotProps) {
   const { resolvedTheme } = useTheme();
   const colorScheme = resolvedTheme === "dark" ? "dark" : "light";
-  const Component = antdRegistry[patternId];
+  const Component = antdPreviewCatalog[patternId];
   if (!Component) return null;
 
   return (

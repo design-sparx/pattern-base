@@ -126,7 +126,10 @@ const noop = () => {
   /* no-op for demo callbacks */
 };
 
-export const antdRegistry: Record<string, React.ComponentType | undefined> = {
+export const antdPreviewCatalog: Record<
+  string,
+  React.ComponentType | undefined
+> = {
   "open-input": () => (
     <AntOpenInput
       placeholder="Ask me anything..."
