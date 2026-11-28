@@ -85,7 +85,12 @@ function fileKind(
   patternId: string,
   fileName: string,
 ): Pick<RegistryItemFile, "type" | "target"> {
-  if (uiLibrary === "shadcn") return { type: "registry:component" };
+  if (uiLibrary === "shadcn") {
+    return {
+      type: "registry:component",
+      target: `components/patternbase/${patternId}/${fileName}`,
+    };
+  }
   return {
     type: "registry:file",
     target: `~/src/components/patternbase/${patternId}/${fileName}`,

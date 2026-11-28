@@ -26,6 +26,13 @@ describe("buildRegistryItem (citation, shadcn)", () => {
     ]);
   });
 
+  it("installs into one folder per pattern so patterns never collide", () => {
+    expect(item.files.map((f) => f.target)).toEqual([
+      "components/patternbase/citation/citation.tsx",
+      "components/patternbase/citation/types.ts",
+    ]);
+  });
+
   it("slices the pattern's prop types from core into types.ts", () => {
     const types = file(item, "types.ts");
     for (const name of [
