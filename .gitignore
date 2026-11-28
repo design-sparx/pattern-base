@@ -30,3 +30,7 @@ opencode.json
 tsup.config.bundled_*.mjs
 docs/blogs/
 
+
+# Generated shadcn registry (apps/docs/scripts/generate-registry.ts)
+apps/docs/.registry-build/
+apps/docs/public/r/

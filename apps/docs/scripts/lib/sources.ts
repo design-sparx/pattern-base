@@ -43,11 +43,16 @@ export function readImplementationSource(
       `Missing implementation: ${uiLibrary}/${patternId} (expected ${filePath})`,
     );
   }
-  return readFileSync(filePath, "utf-8");
+  return readSource(filePath);
 }
 
 export function readCoreTypesSource(): string {
-  return readFileSync(CORE_TYPES_FILE, "utf-8");
+  return readSource(CORE_TYPES_FILE);
+}
+
+/** Reads a source file with LF endings, whatever the checkout's autocrlf is. */
+function readSource(filePath: string): string {
+  return readFileSync(filePath, "utf-8").replace(/\r\n/g, "\n");
 }
 
 /** Reads `dependencies`/`peerDependencies`/`devDependencies` of a UI library package. */

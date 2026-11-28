@@ -45,6 +45,10 @@ describe("buildRegistryItem (citation, shadcn)", () => {
     for (const f of item.files) expect(f.content).not.toContain("@patternbase");
   });
 
+  it("emits LF line endings regardless of checkout settings", () => {
+    for (const f of item.files) expect(f.content).not.toContain("\r");
+  });
+
   it("marks the implementation as a client component", () => {
     expect(file(item, "citation.tsx").startsWith('"use client";')).toBe(true);
   });
