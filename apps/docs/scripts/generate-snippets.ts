@@ -6,13 +6,15 @@
  * and generates apps/docs/src/data/snippet-templates.ts with embedded implementations.
  */
 
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-type Framework = "mantine" | "antd" | "shadcn";
+import {
+  listPatternIds,
+  readImplementationSource,
+  ROOT_DIR,
+} from "./lib/sources";
 
-const ROOT_DIR = join(import.meta.dirname, "..", "..", "..");
-const PACKAGES_DIR = join(ROOT_DIR, "packages");
 const OUTPUT_FILE = join(
   ROOT_DIR,
   "apps",
@@ -22,52 +24,25 @@ const OUTPUT_FILE = join(
   "snippet-templates.ts",
 );
 
-const FRAMEWORK_DIRS: Record<Framework, string> = {
-  mantine: "mantine",
-  antd: "antd",
-  shadcn: "shadcn",
-};
-
-function getComponentSource(
-  framework: Framework,
-  componentName: string,
-): string {
-  const dir = FRAMEWORK_DIRS[framework];
-  const filePath = join(
-    PACKAGES_DIR,
-    dir,
-    "src",
-    "components",
-    componentName,
-    `${componentName}.tsx`,
-  );
-
-  try {
-    return readFileSync(filePath, "utf-8");
-  } catch {
-    return `// Component not found: ${framework}/${componentName}`;
-  }
-}
-
 function escapeTemplateString(str: string): string {
   return str.replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\$/g, "\\$");
 }
 
 function generateSnippetTemplates(): void {
-  const componentsDir = join(PACKAGES_DIR, "mantine", "src", "components");
-  const patterns = readdirSync(componentsDir, { withFileTypes: true })
-    .filter((d) => d.isDirectory())
-    .map((d) => d.name)
-    .sort();
+  const patterns = listPatternIds();
 
   const entries: string[] = [];
 
   for (const pattern of patterns) {
     const mantine = escapeTemplateString(
-      getComponentSource("mantine", pattern),
+      readImplementationSource("mantine", pattern),
     );
-    const antd = escapeTemplateString(getComponentSource("antd", pattern));
-    const shadcn = escapeTemplateString(getComponentSource("shadcn", pattern));
+    const antd = escapeTemplateString(
+      readImplementationSource("antd", pattern),
+    );
+    const shadcn = escapeTemplateString(
+      readImplementationSource("shadcn", pattern),
+    );
 
     entries.push(`"${pattern}": {
     mantine: \`${mantine}\`,
