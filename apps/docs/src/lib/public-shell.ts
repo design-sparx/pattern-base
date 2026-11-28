@@ -44,7 +44,7 @@ export function getNavResources(): PublicNavResource[] {
     {
       label: "Privacy",
       href: "/privacy",
-      description: "How the site and the npm packages handle data.",
+      description: "How the site and the pattern code handle data.",
     },
   ];
 }
