@@ -1,0 +1,192 @@
+#!/usr/bin/env node
+/**
+ * Registry install smoke test (ticket #67).
+ *
+ * Serves the generated registry (apps/docs/public/r) over HTTP, then for each
+ * fixture app in fixtures/: copies it to a temp dir, installs its locked
+ * dependencies with npm, runs `shadcn add <item urls> -y` the way a consumer
+ * would, checks the files landed under src/components/patternbase/<pattern>/,
+ * and type-checks the app. Any failing step fails the run.
+ *
+ * Prerequisite: `pnpm --filter @patternbase/docs generate-registry`.
+ *
+ * Usage: node scripts/smoke-test-registry.mjs [options]
+ *   --fixture <a,b>      fixtures to run (default: all)
+ *   --items <a,b>        pattern ids to install (default: citation,disclosure,follow-up);
+ *                        each becomes <id>-<ui library of the fixture>
+ *   --registry-dir <dir> registry output to serve (default: apps/docs/public/r)
+ *   --port <n>           port to serve on (default: any free port)
+ *   --keep               keep the temp apps for inspection
+ *   --poison <id>        negative control: serve <id> with a leftover
+ *                        `@patternbase/core` import appended
+ *   --expect-failure     pass only if type-check fails on `@patternbase/core`;
+ *                        use with --poison to prove a broken item is caught
+ */
+
+import { spawn } from "node:child_process";
+import {
+  cpSync,
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+} from "node:fs";
+import { createServer } from "node:http";
+import { tmpdir } from "node:os";
+import { basename, join, resolve } from "node:path";
+import { parseArgs } from "node:util";
+
+const ROOT = resolve(import.meta.dirname, "..");
+const FIXTURES_DIR = join(ROOT, "fixtures");
+// Keep in step with the "shadcn" range in apps/docs/package.json.
+const SHADCN_VERSION = "4.23.1";
+const DEFAULT_ITEMS = ["citation", "disclosure", "follow-up"];
+
+/** fixture directory -> UI library suffix of its registry items */
+const FIXTURES = {
+  "vite-mantine": "mantine",
+  "next-antd": "antd",
+  "next-shadcn": "shadcn",
+};
+
+const { values: opts } = parseArgs({
+  options: {
+    fixture: { type: "string" },
+    items: { type: "string" },
+    "registry-dir": {
+      type: "string",
+      default: join(ROOT, "apps", "docs", "public", "r"),
+    },
+    port: { type: "string", default: "0" },
+    keep: { type: "boolean", default: false },
+    poison: { type: "string" },
+    "expect-failure": { type: "boolean", default: false },
+  },
+});
+
+const fixtures = opts.fixture ? opts.fixture.split(",") : Object.keys(FIXTURES);
+const items = opts.items ? opts.items.split(",") : DEFAULT_ITEMS;
+const registryDir = resolve(opts["registry-dir"]);
+
+for (const fixture of fixtures) {
+  if (!(fixture in FIXTURES)) {
+    fail(`unknown fixture "${fixture}" (known: ${Object.keys(FIXTURES).join(", ")})`);
+  }
+}
+if (!existsSync(join(registryDir, "citation-shadcn.json"))) {
+  fail(`no registry at ${registryDir}; run "pnpm --filter @patternbase/docs generate-registry" first`);
+}
+
+function fail(message) {
+  console.error(`smoke-test-registry: ${message}`);
+  process.exit(1);
+}
+
+/** Runs a command, streaming its output, and resolves with the combined output. */
+function run(label, command, args, cwd) {
+  console.log(`
+> [${label}] ${command} ${args.join(" ")}`);
+  return new Promise((resolveRun) => {
+    const child = spawn(command, args, {
+      cwd,
+      shell: process.platform === "win32",
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    let output = "";
+    const collect = (stream, sink) =>
+      stream.on("data", (chunk) => {
+        output += chunk;
+        sink.write(chunk);
+      });
+    collect(child.stdout, process.stdout);
+    collect(child.stderr, process.stderr);
+    child.on("close", (code) => resolveRun({ ok: code === 0, output }));
+  });
+}
+
+function serve(port) {
+  const server = createServer((req, res) => {
+    const name = basename((req.url ?? "").split("?")[0]);
+    const file = join(registryDir, name);
+    if (!name.endsWith(".json") || !existsSync(file)) {
+      res.writeHead(404).end();
+      return;
+    }
+    let body = readFileSync(file, "utf-8");
+    if (opts.poison && name.startsWith(`${opts.poison}-`)) {
+      const item = JSON.parse(body);
+      item.files[0].content += '\nexport * from "@patternbase/core";\n';
+      body = JSON.stringify(item);
+    }
+    res.writeHead(200, { "content-type": "application/json" }).end(body);
+  });
+  return new Promise((resolveServer) => {
+    server.listen(Number(port), "127.0.0.1", () => resolveServer(server));
+  });
+}
+
+async function smokeFixture(fixture, baseUrl) {
+  const library = FIXTURES[fixture];
+  const dir = mkdtempSync(join(tmpdir(), `pb-smoke-${fixture}-`));
+  const log = (step) => console.log(`\n=== ${fixture}: ${step}`);
+  try {
+    cpSync(join(FIXTURES_DIR, fixture), dir, {
+      recursive: true,
+      filter: (src) => !/[\\/](node_modules|\.next)([\\/]|$)/.test(src),
+    });
+
+    log("npm ci");
+    if (!(await run(fixture, "npm", ["ci", "--no-audit", "--no-fund"], dir)).ok) {
+      return "npm ci failed";
+    }
+
+    log(`shadcn add ${items.join(", ")}`);
+    const urls = items.map((id) => `${baseUrl}/r/${id}-${library}.json`);
+    const add = await run(
+      fixture,
+      "npx",
+      ["--yes", `shadcn@${SHADCN_VERSION}`, "add", ...urls, "-y", "--cwd", "."],
+      dir,
+    );
+    if (!add.ok) return "shadcn add failed";
+
+    for (const id of items) {
+      const installed = join(dir, "src", "components", "patternbase", id);
+      if (!existsSync(installed)) {
+        return `item ${id} did not land in src/components/patternbase/${id}`;
+      }
+    }
+
+    log("type-check");
+    const check = await run(fixture, "npm", ["run", "type-check"], dir);
+    if (!check.ok) {
+      return opts["expect-failure"] && /@patternbase\/core/.test(check.output)
+        ? null
+        : "type-check failed";
+    }
+    return opts["expect-failure"]
+      ? "expected the type-check to fail on @patternbase/core, but it passed"
+      : null;
+  } finally {
+    if (opts.keep) console.log(`kept ${dir}`);
+    else rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+const server = await serve(opts.port);
+const baseUrl = `http://127.0.0.1:${server.address().port}`;
+console.log(`serving ${registryDir} at ${baseUrl}/r/`);
+
+const failures = [];
+try {
+  for (const fixture of fixtures) {
+    const problem = await smokeFixture(fixture, baseUrl);
+    console.log(`\n${problem ? "FAIL" : "PASS"} ${fixture}${problem ? `: ${problem}` : ""}`);
+    if (problem) failures.push(fixture);
+  }
+} finally {
+  server.close();
+}
+
+if (failures.length > 0) fail(`failed: ${failures.join(", ")}`);
+console.log(`\nsmoke-test-registry: ${fixtures.length} fixture(s) passed`);
