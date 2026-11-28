@@ -12,7 +12,7 @@
  *
  * Usage: node scripts/smoke-test-registry.mjs [options]
  *   --fixture <a,b>      fixtures to run (default: all)
- *   --items <a,b>        pattern ids to install (default: citation,disclosure,follow-up);
+ *   --items <a,b>        pattern ids to install (default: citation,disclosure,follow-up,attachments,color,action-plan);
  *                        each becomes <id>-<ui library of the fixture>
  *   --registry-dir <dir> registry output to serve (default: apps/docs/public/r)
  *   --port <n>           port to serve on (default: any free port)
@@ -36,11 +36,24 @@ import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
+import { readShadcnVersion } from "./lib/shadcn-version.mjs";
+
 const ROOT = resolve(import.meta.dirname, "..");
 const FIXTURES_DIR = join(ROOT, "fixtures");
-// Keep in step with the "shadcn" range in apps/docs/package.json.
-const SHADCN_VERSION = "4.23.1";
-const DEFAULT_ITEMS = ["citation", "disclosure", "follow-up"];
+// The shadcn version the docs app resolves in pnpm-lock.yaml, single source.
+const SHADCN_VERSION = readShadcnVersion();
+// One item per distinct import shape: citation/disclosure/follow-up (core
+// layout), attachments (@mantine/dropzone, antd icons), color (shadcn `cn` via
+// @/lib/utils plus several @/components/ui primitives), action-plan (icon
+// libraries).
+const DEFAULT_ITEMS = [
+  "citation",
+  "disclosure",
+  "follow-up",
+  "attachments",
+  "color",
+  "action-plan",
+];
 
 /** fixture directory -> UI library suffix of its registry items */
 const FIXTURES = {

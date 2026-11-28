@@ -7,11 +7,11 @@ function buildLlmsTxt(): string {
   lines.push("# PatternBase");
   lines.push("");
   lines.push(
-    "> PatternBase is an open-source React component library codifying 54 AI UX patterns from shapeof.ai into production-ready components for four UI libraries: Bootstrap, Ant Design, Mantine, and shadcn/ui.",
+    "> PatternBase is an open-source React component library codifying 54 AI UX patterns from shapeof.ai into production-ready components for three UI libraries: Mantine, Ant Design, and shadcn/ui.",
   );
   lines.push("");
   lines.push(
-    "Every pattern is a self-contained, fully typed React component with an identical prop interface across all four libraries. The docs site provides live previews and copy-paste snippets for each pattern.",
+    "Every pattern is a self-contained, fully typed React component with an identical prop interface across all three libraries. The docs site provides live previews and copy-paste snippets for each pattern.",
   );
   lines.push("");
   lines.push("## Getting started");

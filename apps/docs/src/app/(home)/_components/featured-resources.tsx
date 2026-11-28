@@ -36,7 +36,7 @@ const DEFAULT_RESOURCES: Resource[] = [
     id: "source",
     type: "SOURCE",
     title: "Open source",
-    excerpt: "MIT-licensed code across four framework packages.",
+    excerpt: "MIT-licensed code across three framework packages.",
     meta: "github.com/kelvink96/pattern-base",
     href: "https://github.com/kelvink96/pattern-base",
     external: true,
