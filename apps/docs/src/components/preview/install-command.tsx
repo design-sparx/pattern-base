@@ -1,48 +1,26 @@
 "use client";
 
-import { IconCheck, IconCopy } from "@tabler/icons-react";
-import { useState } from "react";
-
-import { Button } from "@/components/ui/button";
+import { CopyButton } from "@/components/preview/copy-button";
+import { Card, CardContent } from "@/components/ui/card";
 
 interface InstallCommandProps {
   command: string;
 }
 
-export function InstallCommand({ command }: InstallCommandProps) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    await navigator.clipboard.writeText(command);
-    setCopied(true);
-    setTimeout(() => {
-      setCopied(false);
-    }, 2000);
-  };
-
+export function InstallCommand({ command }: Readonly<InstallCommandProps>) {
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-3 shadow-sm dark:border-gray-700 dark:bg-gray-800">
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+    <Card variant="solid" size="sm">
+      <CardContent className="flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="text-muted-foreground text-xs font-semibold uppercase tracking-wider">
             Install
           </span>
-          <code className="text-sm">{command}</code>
+          <code className="overflow-x-auto whitespace-nowrap font-mono text-sm">
+            {command}
+          </code>
         </div>
-        <Button
-          variant="ghost"
-          size="icon-xs"
-          onClick={handleCopy}
-          aria-label={copied ? "Copied!" : "Copy install command"}
-          title={copied ? "Copied!" : "Copy"}
-        >
-          {copied ? (
-            <IconCheck size={14} className="text-green-600" />
-          ) : (
-            <IconCopy size={14} />
-          )}
-        </Button>
-      </div>
-    </div>
+        <CopyButton text={command} />
+      </CardContent>
+    </Card>
   );
 }

@@ -2,27 +2,24 @@
 
 import { Suspense } from "react";
 
+import type { PatternSources } from "@/data/registry-sources";
 import { PreviewPane } from "@/components/workbench/preview-pane";
 import { PreviewSkeleton } from "@/components/workbench/preview-skeleton";
 import { WorkbenchProvider } from "@/components/workbench/workbench-context";
 
 interface PreviewSectionProps {
   patternId: string;
-  snippets: {
-    mantine: string;
-    antd: string;
-    shadcn: string;
-  };
+  sources: PatternSources;
 }
 
 export function PreviewSection({
   patternId,
-  snippets,
+  sources,
 }: Readonly<PreviewSectionProps>) {
   return (
     <Suspense fallback={<PreviewSkeleton />}>
       <WorkbenchProvider>
-        <PreviewPane patternId={patternId} snippets={snippets} />
+        <PreviewPane patternId={patternId} sources={sources} />
       </WorkbenchProvider>
     </Suspense>
   );

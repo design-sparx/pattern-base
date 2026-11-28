@@ -1,6 +1,7 @@
 import { registrySchema } from "shadcn/schema";
 
 import { patterns } from "../../src/data/patterns";
+import { REGISTRY_BASE_URL } from "../../src/lib/install-commands";
 import {
   buildRegistryItem,
   type RegistryItem,
@@ -81,7 +82,7 @@ export function buildRegistry(
   const index = {
     $schema: "https://ui.shadcn.com/schema/registry.json" as const,
     name: "patternbase",
-    homepage: "https://pattern-base.netlify.app",
+    homepage: REGISTRY_BASE_URL,
     items: items.map((item) => ({
       ...item,
       files: item.files.map(({ path, type, target }) => ({

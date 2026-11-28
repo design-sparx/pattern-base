@@ -10,7 +10,6 @@ dist/
 .env.*.local
 .DS_Store
 coverage/
-apps/docs/src/data/snippet-templates.ts
 apps/docs/next-env.d.ts
 
 .claude
