@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 
+import { patterns } from "../../src/data/patterns";
 import { registrySources } from "../../src/data/registry-sources";
 import { buildRegistry } from "./registry";
 import {
   renderRegistrySourcesModule,
   toRegistrySources,
 } from "./registry-sources";
+import { UI_LIBRARIES } from "./sources";
 
 const { items } = buildRegistry();
 
@@ -33,10 +35,11 @@ describe("docs Source data", () => {
     expect(registrySources).toEqual(toRegistrySources(items));
   });
 
-  it("covers all 162 items and the self-contained types file", () => {
+  it("covers every pattern in every UI library and the self-contained types file", () => {
     const files = Object.values(registrySources).flatMap((byLib) =>
       Object.values(byLib),
     );
+    expect(files).toHaveLength(patterns.length * UI_LIBRARIES.length);
     expect(files).toHaveLength(items.length);
     for (const { files: shown } of files) {
       expect(shown.map((f) => f.name)).toContain("types.ts");

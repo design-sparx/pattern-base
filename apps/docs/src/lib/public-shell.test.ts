@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { patterns } from "@/data/patterns";
 import {
   getNavCategories,
   isHomePath,
@@ -17,7 +18,7 @@ describe("public shell nav helpers", () => {
       expect(cat.description.length).toBeGreaterThan(0);
     }
     const total = cats.reduce((sum, cat) => sum + cat.count, 0);
-    expect(total).toBe(54);
+    expect(total).toBe(patterns.length);
     expect(cats[0]).toMatchObject({
       id: "prompt-actions",
       name: "Prompt Actions",
