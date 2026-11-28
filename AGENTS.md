@@ -114,6 +114,15 @@ Canonical repo: `https://github.com/design-sparx/pattern-base` (`origin` points 
 3. Registry: nothing to add. `apps/docs/scripts/lib/registry.ts` derives one `<pattern>-<ui library>` item per pattern in `data/patterns.ts` x {shadcn, antd, mantine}, and generation (and `preview-catalog-parity.test.ts`) fails naming any missing implementation. shadcn patterns must import `cn` from `@/lib/utils` and only primitives/variants that exist upstream in shadcn/ui. Mantine Dropzone items (attachments) need `@mantine/dropzone/styles.css` in the host app.
 4. Docs app: metadata in `apps/docs/src/data/patterns.ts`; demo data in `data/demo-data.ts`; preview catalog entry in each of `src/lib/preview-catalog/{mantine,antd,shadcn}.tsx` (the pattern is dropped from docs unless all three include it); explanation in `data/pattern-explanations.ts`; prop table in `data/props-data.ts`. Install/Source tabs are generated (run `pnpm generate-registry`).
 
+## Pattern changelog
+
+The "Updates" section on each pattern page lists recent changes from one maintained source, `apps/docs/src/data/pattern-changelog.ts` (keyed by pattern id, newest first). It is not derived from git history: commits carry no per-pattern scope and Netlify shallow clones can truncate history. Patterns without entries show "No changes since release".
+
+- **When:** add an entry in the same PR whenever you change the installed files of a pattern (`packages/*/src/components/<id>/`) in a way a user who already installed it would want to pull in (bug fix, behaviour or prop change, new dependency). Skip pure refactors and docs-only changes.
+- **How:** prepend `{ version, date, summary, uiLibraries }` to that pattern's list. `version` is `"unreleased"` until the release that ships it, then replace it with the version heading from `CHANGELOG.md` (e.g. `"0.4.0"`) when you cut the release. `date` is `YYYY-MM-DD`; `uiLibraries` are the UI libraries whose files changed.
+- `pattern-changelog.test.ts` fails on unknown pattern ids, malformed or unsorted entries, and versions missing from `CHANGELOG.md`.
+- The update commands (`add <item> --diff` to review, `--overwrite` to apply) come from `updateCommands()` in `apps/docs/src/lib/install-commands.ts`, so they follow any change of the install command form.
+
 ## Plans
 
 Implementation plans live in `docs/superpowers/plans/` as dated Markdown files.

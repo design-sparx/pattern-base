@@ -13,12 +13,12 @@ const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "../../../..",
 );
+/** Version headings look like `## <small>0.3.4 (2026-09-15)</small>`. */
 const releasedVersions = new Set(
-  [
-    ...readFileSync(path.join(repoRoot, "CHANGELOG.md"), "utf-8").matchAll(
-      /^##\s+(?:<small>)?([^(\s]+)\s*\(/gm,
-    ),
-  ].map((match) => match[1]),
+  readFileSync(path.join(repoRoot, "CHANGELOG.md"), "utf-8")
+    .split("\n")
+    .filter((line) => line.startsWith("## "))
+    .map((line) => line.replace(/^##\s+(?:<small>)?/, "").split(/[\s(]/)[0]),
 );
 
 const entries = Object.entries(patternChangelog);
@@ -66,11 +66,11 @@ describe("pattern changelog source", () => {
   it("lists entries newest first", () => {
     for (const [id, list] of entries) {
       for (let i = 1; i < list.length; i++) {
-        const prev = list[i - 1];
-        const cur = list[i];
+        const newer = list[i - 1]?.date ?? "";
+        const older = list[i]?.date ?? "";
         expect(
-          prev !== undefined && cur !== undefined && prev.date >= cur.date,
-          `${id} is not sorted newest-first at index ${i}`,
+          newer >= older,
+          `${id} is not newest-first at index ${String(i)}`,
         ).toBe(true);
       }
     }
@@ -79,9 +79,9 @@ describe("pattern changelog source", () => {
 
 describe("getPatternChangelog", () => {
   it("returns the entries recorded for a pattern", () => {
-    const [first] = entries;
-    expect(first).toBeDefined();
-    expect(getPatternChangelog(first![0])).toBe(first![1]);
+    for (const [id, list] of entries) {
+      expect(getPatternChangelog(id)).toBe(list);
+    }
   });
 
   it("returns an empty list for a pattern with no changes since release", () => {
