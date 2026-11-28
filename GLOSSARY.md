@@ -1,0 +1,43 @@
+# PatternBase
+
+A library of AI user-experience patterns, each implemented in several React UI libraries with identical props, that developers copy into their own apps.
+
+## Language
+
+### Patterns
+
+**Pattern**:
+A reusable solution to a recurring AI interface problem, such as Citation or Stream of Thought, taken from the shapeof.ai catalogue.
+_Avoid_: Component (for the abstract idea), widget
+
+**Category**:
+One of the five groups that every pattern belongs to: Prompt Actions, Wayfinders, Tuners, Governors, Trust Builders.
+_Avoid_: Group, section
+
+### UI libraries and implementations
+
+**UI library**:
+A React component library that PatternBase targets: Ant Design, Mantine, or shadcn/ui.
+_Avoid_: Framework (React and Next.js are the frameworks), design system
+
+**Implementation**:
+One pattern built in one UI library, e.g. the Mantine implementation of Citation.
+_Avoid_: Variant, flavour, version
+
+**Prop parity**:
+The rule that every implementation of a pattern accepts the same props, so switching UI libraries needs no prop changes. Every pattern has an implementation in every UI library.
+_Avoid_: API compatibility
+
+### Distribution
+
+**Registry**:
+The published set of installable items through which developers copy implementations into their own projects.
+_Avoid_: Package, catalog
+
+**Registry item**:
+One installable unit in the registry. Each implementation is exactly one registry item, named `<pattern>-<ui library>`, e.g. `citation-mantine`.
+_Avoid_: Package, component (for the installable unit)
+
+**Preview catalog**:
+The docs site's lookup from each pattern to its live preview in every UI library. It is unrelated to the registry.
+_Avoid_: Registry (for this concept), component map
