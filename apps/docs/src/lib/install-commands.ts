@@ -16,6 +16,19 @@ export function installCommand(patternId: string, uiLibrary: Framework) {
   return `npx shadcn@latest add ${REGISTRY_BASE_URL}/r/${registryItemName(patternId, uiLibrary)}.json`;
 }
 
+/**
+ * Installed code never updates itself (ADR-0001). To pick up a change, re-run
+ * the install command with `--diff` to review it, then `--overwrite` to apply.
+ * Both flags are `shadcn add` options and extend `installCommand`.
+ */
+export function updateCommands(patternId: string, uiLibrary: Framework) {
+  const command = installCommand(patternId, uiLibrary);
+  return {
+    review: `${command} --diff`,
+    apply: `${command} --overwrite`,
+  };
+}
+
 /** Setup notes shown under the command: where files land, and host-app setup. */
 export function installNotes(patternId: string, uiLibrary: Framework) {
   if (uiLibrary === "shadcn") {

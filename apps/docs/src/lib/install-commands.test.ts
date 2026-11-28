@@ -4,6 +4,7 @@ import {
   installCommand,
   installNotes,
   REGISTRY_BASE_URL,
+  updateCommands,
 } from "./install-commands";
 
 import { patterns } from "@/data/patterns";
@@ -37,6 +38,27 @@ describe("installNotes", () => {
     expect(installNotes("attachments", "antd").join(" ")).not.toContain(
       "dropzone",
     );
+  });
+});
+
+describe("updateCommands", () => {
+  it("reviews with --diff and applies with --overwrite, per UI library", () => {
+    expect(updateCommands("citation", "mantine")).toEqual({
+      review:
+        "npx shadcn@latest add https://pattern-base.netlify.app/r/citation-mantine.json --diff",
+      apply:
+        "npx shadcn@latest add https://pattern-base.netlify.app/r/citation-mantine.json --overwrite",
+    });
+  });
+
+  it("extends the install command, so a change of form follows automatically", () => {
+    for (const { id } of patterns) {
+      for (const uiLibrary of FRAMEWORKS) {
+        const { review, apply } = updateCommands(id, uiLibrary);
+        expect(review).toBe(`${installCommand(id, uiLibrary)} --diff`);
+        expect(apply).toBe(`${installCommand(id, uiLibrary)} --overwrite`);
+      }
+    }
   });
 });
 

@@ -8,6 +8,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { PatternUpdates } from "./_components/pattern-updates";
+
 import type { RelatedPatternLink } from "@/components/preview/docs-card";
 import { DocsCard } from "@/components/preview/docs-card";
 import { PropsTable } from "@/components/preview/props-table";
@@ -97,6 +99,7 @@ export default async function PatternPage({
   const tocItems = [
     { id: "overview", label: "Overview" },
     { id: "demo", label: "Interactive Demo" },
+    { id: "updates", label: "Updates" },
     ...(propDefinitions?.length ? [{ id: "props", label: "Props" }] : []),
     ...(explanation ? [{ id: "docs", label: "Docs" }] : []),
   ];
@@ -168,6 +171,11 @@ export default async function PatternPage({
               <PreviewSection patternId={pattern.id} sources={sources} />
             </section>
           )}
+
+          {/* Changelog and update guidance, beneath the Install/Source tabs */}
+          <section id="updates" className="scroll-mt-24">
+            <PatternUpdates patternId={pattern.id} />
+          </section>
 
           {/* Props */}
           {propDefinitions?.length ? (
