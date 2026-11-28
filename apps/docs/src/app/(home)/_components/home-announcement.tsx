@@ -10,7 +10,7 @@ interface HomeAnnouncementProps {
 }
 
 export function HomeAnnouncement({
-  text = `All ${totalPatterns} patterns now ship for Bootstrap, Ant Design, Mantine & shadcn/ui`,
+  text = `All ${totalPatterns} patterns now ship for Mantine, Ant Design & shadcn/ui`,
   linkHref = "/patterns",
 }: HomeAnnouncementProps) {
   return (

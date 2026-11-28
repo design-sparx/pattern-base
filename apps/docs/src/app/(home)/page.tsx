@@ -13,7 +13,7 @@ import { patterns } from "@/data/patterns";
 
 const totalPatterns = patterns.length || 0;
 
-const siteDescription = `Copy-paste React components for ${totalPatterns.toString()} AI UX patterns from shapeof.ai — built on Bootstrap, Ant Design, Mantine, and shadcn/ui.`;
+const siteDescription = `Copy-paste React components for ${totalPatterns.toString()} AI UX patterns from shapeof.ai — built on Mantine, Ant Design, and shadcn/ui.`;
 
 export const metadata: Metadata = {
   title: "PatternBase — AI UX Pattern Library",
