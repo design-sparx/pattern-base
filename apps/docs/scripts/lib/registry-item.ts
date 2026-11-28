@@ -1,4 +1,4 @@
-import ts from "typescript";
+import * as ts from "typescript";
 
 import {
   readCoreTypesSource,
@@ -126,6 +126,7 @@ function analyzeImports(source: string): ImportAnalysis {
   for (const statement of sf.statements) {
     if (!ts.isImportDeclaration(statement)) continue;
     const specifier = (statement.moduleSpecifier as ts.StringLiteral).text;
+    let primitive: RegExpExecArray | null;
 
     if (specifier === CORE_MODULE) {
       const bindings = statement.importClause?.namedBindings;
@@ -138,8 +139,8 @@ function analyzeImports(source: string): ImportAnalysis {
         start: statement.moduleSpecifier.getStart(sf),
         end: statement.moduleSpecifier.end,
       });
-    } else if (SHADCN_PRIMITIVE.test(specifier)) {
-      addUnique(analysis.primitives, SHADCN_PRIMITIVE.exec(specifier)![1]);
+    } else if ((primitive = SHADCN_PRIMITIVE.exec(specifier))) {
+      addUnique(analysis.primitives, primitive[1]);
     } else if (!specifier.startsWith(".") && !PROVIDED_MODULES.has(specifier)) {
       if (specifier.startsWith("@/")) {
         throw new Error(`Unsupported app alias import: ${specifier}`);
