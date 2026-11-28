@@ -50,22 +50,15 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 ## Usage
 
-PatternBase ships no npm packages. Patterns are installed into your app as source through a [shadcn registry](docs/adr/0001-distribute-via-shadcn-registry.md), so you own the code. Every pattern is available for every UI library, with items named `<pattern>-<ui library>`:
+PatternBase ships no npm packages. Patterns are copied into your app as source, so you own the code. Every pattern is available for every UI library, and each one is a self-contained folder with the implementation and its prop types. Every implementation of a pattern accepts the same props, so switching UI library only changes the import.
+
+**Mantine and Ant Design:** open the pattern page, run the `npm install` shown in its Install tab (it lists exactly the packages that pattern needs, for example `npm install "@mantine/core@^9" "@mantine/hooks@^9" "@tabler/icons-react@^3"`), then copy the files from the Source tab into `src/components/patternbase/<pattern>/` (a Copy all files button does it in one go). No Tailwind, `components.json` or CLI is needed, and the folder can be moved anywhere. To update, read the pattern's Recent changes, compare the Source tab with your copy and re-copy the files that changed.
+
+**shadcn/ui:** installs through a [shadcn registry](docs/adr/0001-distribute-via-shadcn-registry.md), with items named `<pattern>-shadcn`. Use `--diff` to review an update and `--overwrite` to apply it:
 
 ```bash
-# Mantine
-npx shadcn@latest add https://pattern-base.netlify.app/r/citation-mantine.json
-
-# Ant Design
-npx shadcn@latest add https://pattern-base.netlify.app/r/citation-antd.json
-
-# shadcn/ui
 npx shadcn@latest add https://pattern-base.netlify.app/r/citation-shadcn.json
 ```
-
-The shadcn CLI is only the installer here. Your Mantine or Ant Design app does not need shadcn/ui, Tailwind or a `components.json`; the CLI writes the files and adds the npm dependencies the item declares.
-
-Each install creates one self-contained folder with the implementation and its prop types, and installs the npm dependencies it needs. Ant Design and Mantine items land in `src/components/patternbase/<pattern>/` and work without Tailwind or `components.json`; the folder can be moved. Every implementation of a pattern accepts the same props, so switching UI library only changes the import. Each pattern page on the docs site shows the exact command, the files installed, and how to update an installed copy (`add --diff`, `add --overwrite`).
 
 To check the registry yourself, see the [testing runbook](docs/runbooks/test-the-registry.md).
 
