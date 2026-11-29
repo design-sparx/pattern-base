@@ -17,7 +17,7 @@ export {
 export { Controls } from "./components/controls";
 export { CostEstimate } from "./components/cost-estimate";
 export { DataOwnership } from "./components/data-ownership";
-export { Describe } from "./components/describe";
+export { Describe, DescribeInline, DescribePanel } from "./components/describe";
 export {
   Disclosure,
   DisclosureBadge,
@@ -25,7 +25,12 @@ export {
   DisclosureInline,
 } from "./components/disclosure";
 export { DraftMode } from "./components/draft-mode";
-export { Expand } from "./components/expand";
+export {
+  Expand,
+  ExpandAccordion,
+  ExpandButton,
+  ExpandInline,
+} from "./components/expand";
 export { Filters } from "./components/filters";
 export { FollowUp } from "./components/follow-up";
 export { Footprints } from "./components/footprints";
@@ -53,13 +58,23 @@ export {
   RegenerateIcon,
 } from "./components/regenerate";
 export { Restructure } from "./components/restructure";
-export { Restyle } from "./components/restyle";
+export {
+  Restyle,
+  RestyleGallery,
+  RestylePresets,
+  RestyleSlider,
+} from "./components/restyle";
 export { SampleResponse } from "./components/sample-response";
 export { SavedStyles } from "./components/saved-styles";
 export { SharedVision } from "./components/shared-vision";
 export { StreamOfThought } from "./components/stream-of-thought";
 export { Suggestions } from "./components/suggestions";
-export { Summary } from "./components/summary";
+export {
+  Summary,
+  SummaryCard,
+  SummaryCollapsible,
+  SummaryInline,
+} from "./components/summary";
 export { Synthesis } from "./components/synthesis";
 export { Templates } from "./components/templates";
 export { Transform } from "./components/transform";

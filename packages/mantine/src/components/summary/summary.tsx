@@ -19,7 +19,9 @@ import { useState } from "react";
 
 import type { SummaryProps } from "@patternbase/core";
 
-export function Summary({
+type SummaryPartProps = Omit<SummaryProps, "variant">;
+
+function SummaryBody({
   content,
   originalLength,
   summaryLength,
@@ -28,11 +30,11 @@ export function Summary({
   onExpand,
   isGenerating = false,
   title = "Summary",
-  variant = "card",
-}: SummaryProps) {
+  collapsible = false,
+}: SummaryPartProps & { collapsible?: boolean }) {
   const [collapsed, setCollapsed] = useState(true);
 
-  const inner = (
+  return (
     <Stack gap="xs">
       <Group justify="space-between" align="center">
         <Group gap="xs">
@@ -82,7 +84,7 @@ export function Summary({
               </ActionIcon>
             </Tooltip>
           ) : null}
-          {variant === "collapsible" && (
+          {collapsible && (
             <ActionIcon
               variant="subtle"
               size="sm"
@@ -100,7 +102,7 @@ export function Summary({
           )}
         </Group>
       </Group>
-      {variant === "collapsible" ? (
+      {collapsible ? (
         <Collapse expanded={!collapsed}>
           <Text size="sm">{content}</Text>
         </Collapse>
@@ -109,14 +111,34 @@ export function Summary({
       )}
     </Stack>
   );
+}
 
-  if (variant === "inline") {
-    return <Stack gap="xs">{inner}</Stack>;
-  }
-
+export function SummaryCard(props: SummaryPartProps) {
   return (
     <Card withBorder padding="md">
-      {inner}
+      <SummaryBody {...props} />
     </Card>
   );
+}
+
+export function SummaryInline(props: SummaryPartProps) {
+  return (
+    <Stack gap="xs">
+      <SummaryBody {...props} />
+    </Stack>
+  );
+}
+
+export function SummaryCollapsible(props: SummaryPartProps) {
+  return (
+    <Card withBorder padding="md">
+      <SummaryBody {...props} collapsible />
+    </Card>
+  );
+}
+
+export function Summary({ variant = "card", ...props }: SummaryProps) {
+  if (variant === "inline") return <SummaryInline {...props} />;
+  if (variant === "collapsible") return <SummaryCollapsible {...props} />;
+  return <SummaryCard {...props} />;
 }

@@ -26,7 +26,9 @@ function renderDetailValue(detail: DescribeDetail) {
   return <Text size="xs">{detail.value}</Text>;
 }
 
-export function Describe({
+type DescribePartProps = Omit<DescribeProps, "variant">;
+
+function DescribeBody({
   output,
   details,
   inferredPrompt,
@@ -35,9 +37,8 @@ export function Describe({
   onReuse,
   onCopy,
   title = "Description",
-  variant = "panel",
-}: DescribeProps) {
-  const inner = (
+}: DescribePartProps) {
+  return (
     <Stack gap="sm">
       <Group justify="space-between" align="center">
         <Text fw={600} size="sm">
@@ -113,14 +114,25 @@ export function Describe({
       )}
     </Stack>
   );
+}
 
-  if (variant === "inline") {
-    return <Stack gap="sm">{inner}</Stack>;
-  }
-
+export function DescribePanel(props: DescribePartProps) {
   return (
     <Card withBorder padding="md">
-      {inner}
+      <DescribeBody {...props} />
     </Card>
   );
+}
+
+export function DescribeInline(props: DescribePartProps) {
+  return (
+    <Stack gap="sm">
+      <DescribeBody {...props} />
+    </Stack>
+  );
+}
+
+export function Describe({ variant = "panel", ...props }: DescribeProps) {
+  if (variant === "inline") return <DescribeInline {...props} />;
+  return <DescribePanel {...props} />;
 }
