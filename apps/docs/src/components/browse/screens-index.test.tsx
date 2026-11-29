@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { ScreensIndex } from "./screens-index";
 
-import { getUseCaseById, screens } from "@/data/blocks";
+import { getUseCaseById, screens, useCases } from "@/data/blocks";
 
 describe("ScreensIndex", () => {
   it("shows a card per use case that has screens, linking to each screen", () => {
@@ -25,6 +25,11 @@ describe("ScreensIndex", () => {
 
   it("hides use cases without screens", () => {
     const html = renderToStaticMarkup(<ScreensIndex />);
-    expect(html).not.toContain("Research");
+    for (const useCase of useCases) {
+      const hasScreens = screens.some((s) => s.useCase === useCase.id);
+      if (!hasScreens) {
+        expect(html).not.toContain(useCase.description);
+      }
+    }
   });
 });
