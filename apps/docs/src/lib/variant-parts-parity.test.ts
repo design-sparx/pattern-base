@@ -1,10 +1,11 @@
 // @vitest-environment node
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
   implementationFile,
+  listImplementedPatternIds,
   PACKAGES_DIR,
   readImplementationSource,
   UI_LIBRARIES,
@@ -247,9 +248,7 @@ describe("part export parity across UI libraries", () => {
 
   describe("completeness", () => {
     const splitIds = SPLIT_PATTERNS.map((p) => p.id);
-    const patternDirs = readdirSync(
-      join(PACKAGES_DIR, "shadcn", "src", "components"),
-    ).filter((d) => d !== "ui");
+    const patternDirs = listImplementedPatternIds("shadcn");
 
     it("registers every shadcn pattern that exports parts", () => {
       const unregistered = patternDirs.filter((id) => {
