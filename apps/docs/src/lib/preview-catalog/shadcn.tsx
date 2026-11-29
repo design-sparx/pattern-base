@@ -65,6 +65,10 @@ import {
   Verification as ShVerification,
   VoiceAndTone as ShVoiceAndTone,
   Watermark as ShWatermark,
+  ResearchAnswer as ShResearchAnswer,
+  ResearchAssistant as ShResearchAssistant,
+  ResearchQueryBar as ShResearchQueryBar,
+  ResearchSources as ShResearchSources,
   WritingDraftCompare as ShWritingDraftCompare,
   WritingEditor as ShWritingEditor,
   WritingInlineToolbar as ShWritingInlineToolbar,
@@ -79,6 +83,10 @@ import { useChatAssistantDemo } from "./chat-assistant-demo";
 import { useChatComposerDemo } from "./chat-composer-demo";
 import { useChatResponseDemo } from "./chat-response-demo";
 import { useChatWelcomeDemo } from "./chat-welcome-demo";
+import { useResearchAnswerDemo } from "./research-answer-demo";
+import { useResearchAssistantDemo } from "./research-assistant-demo";
+import { useResearchQueryBarDemo } from "./research-query-bar-demo";
+import { useResearchSourcesDemo } from "./research-sources-demo";
 import { useWritingDraftCompareDemo } from "./writing-draft-compare-demo";
 import { useWritingEditorDemo } from "./writing-editor-demo";
 import { useWritingInlineToolbarDemo } from "./writing-inline-toolbar-demo";
@@ -164,6 +172,27 @@ function AgentWorkspacePreview() {
   return (
     <div style={{ height: "min(40rem, 75svh)" }}>
       <ShAgentWorkspace {...useAgentWorkspaceDemo()} />
+    </div>
+  );
+}
+
+function ResearchQueryBarPreview() {
+  return <ShResearchQueryBar {...useResearchQueryBarDemo()} />;
+}
+
+function ResearchAnswerPreview() {
+  return <ShResearchAnswer {...useResearchAnswerDemo()} />;
+}
+
+function ResearchSourcesPreview() {
+  return <ShResearchSources {...useResearchSourcesDemo()} />;
+}
+
+/** Fills a preview frame the way an app's page would. */
+function ResearchAssistantPreview() {
+  return (
+    <div style={{ height: "min(40rem, 75svh)" }}>
+      <ShResearchAssistant {...useResearchAssistantDemo()} />
     </div>
   );
 }
@@ -777,6 +806,10 @@ export const shadcnPreviewCatalog: Record<
   "agent-run-progress": AgentRunProgressPreview,
   "agent-memory-panel": AgentMemoryPanelPreview,
   "agent-workspace": AgentWorkspacePreview,
+  "research-query-bar": ResearchQueryBarPreview,
+  "research-answer": ResearchAnswerPreview,
+  "research-sources": ResearchSourcesPreview,
+  "research-assistant": ResearchAssistantPreview,
   "writing-inline-toolbar": WritingInlineToolbarPreview,
   "writing-style-panel": WritingStylePanelPreview,
   "writing-draft-compare": WritingDraftComparePreview,

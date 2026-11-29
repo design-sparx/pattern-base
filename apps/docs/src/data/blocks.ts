@@ -236,6 +236,71 @@ export const blocks: BlockMeta[] = [
       },
     ],
   },
+  {
+    slug: "research-query-bar",
+    name: "Research query bar",
+    job: "Ask a research question and set its scope: depth, filters and where to search",
+    useCase: "research",
+    patterns: [
+      { id: "open-input", role: "The question field and search button" },
+      {
+        id: "filters",
+        role: "Narrows the search by date, source type or topic",
+      },
+      {
+        id: "connectors",
+        role: "Connects and syncs the places the research can search",
+      },
+      {
+        id: "modes",
+        role: "Switches between a quick answer and deeper research",
+      },
+    ],
+  },
+  {
+    slug: "research-answer",
+    name: "Research answer",
+    job: "Read a sourced answer, see what backs it and dig further",
+    useCase: "research",
+    patterns: [
+      {
+        id: "synthesis",
+        role: "Combines the sources into findings, each linked to its sources",
+      },
+      {
+        id: "citation",
+        role: "Quotes the passages the answer relies on",
+      },
+      {
+        id: "caveat",
+        role: "Warns about gaps, bias or low confidence in the answer",
+      },
+      {
+        id: "follow-up",
+        role: "Suggests questions that go deeper into the answer",
+      },
+    ],
+  },
+  {
+    slug: "research-sources",
+    name: "Research sources",
+    job: "Inspect the sources, check the claims and see how the answer was found",
+    useCase: "research",
+    patterns: [
+      {
+        id: "references",
+        role: "Lists the sources to open, select or drop",
+      },
+      {
+        id: "verification",
+        role: "Shows how well each claim is backed, and re-checks on request",
+      },
+      {
+        id: "footprints",
+        role: "Records the searches and lookups behind the answer",
+      },
+    ],
+  },
 ];
 
 export const screens: ScreenMeta[] = [
@@ -266,6 +331,14 @@ export const screens: ScreenMeta[] = [
       "writing-draft-compare",
       "writing-style-panel",
     ],
+  },
+  {
+    slug: "research-assistant",
+    name: "Research assistant",
+    description:
+      "Ask a question, read a sourced answer and check the sources in one responsive screen",
+    useCase: "research",
+    blocks: ["research-query-bar", "research-answer", "research-sources"],
   },
 ];
 

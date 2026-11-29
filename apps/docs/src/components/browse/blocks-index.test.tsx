@@ -16,9 +16,17 @@ describe("BlocksIndex", () => {
 
   it("omits the link when a filter hides every block of the use case", () => {
     const html = renderToStaticMarkup(
-      <BlocksIndex initialUseCase="research" />,
+      <BlocksIndex initialUseCase="no-such-use-case" />,
     );
     expect(html).not.toContain("/screens/");
+  });
+
+  it("shows only the research assistant link when filtered to the Research use case", () => {
+    const html = renderToStaticMarkup(
+      <BlocksIndex initialUseCase="research" />,
+    );
+    expect(html).toContain('href="/screens/research-assistant"');
+    expect(html).not.toContain('href="/screens/writing-editor"');
   });
 
   it("shows only the agent workspace link when filtered to the Agent use case", () => {

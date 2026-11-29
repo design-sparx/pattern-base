@@ -65,6 +65,10 @@ import {
   Verification as AntVerification,
   VoiceAndTone as AntVoiceAndTone,
   Watermark as AntWatermark,
+  ResearchAnswer as AntResearchAnswer,
+  ResearchAssistant as AntResearchAssistant,
+  ResearchQueryBar as AntResearchQueryBar,
+  ResearchSources as AntResearchSources,
   WritingDraftCompare as AntWritingDraftCompare,
   WritingEditor as AntWritingEditor,
   WritingInlineToolbar as AntWritingInlineToolbar,
@@ -79,6 +83,10 @@ import { useChatAssistantDemo } from "./chat-assistant-demo";
 import { useChatComposerDemo } from "./chat-composer-demo";
 import { useChatResponseDemo } from "./chat-response-demo";
 import { useChatWelcomeDemo } from "./chat-welcome-demo";
+import { useResearchAnswerDemo } from "./research-answer-demo";
+import { useResearchAssistantDemo } from "./research-assistant-demo";
+import { useResearchQueryBarDemo } from "./research-query-bar-demo";
+import { useResearchSourcesDemo } from "./research-sources-demo";
 import { useWritingDraftCompareDemo } from "./writing-draft-compare-demo";
 import { useWritingEditorDemo } from "./writing-editor-demo";
 import { useWritingInlineToolbarDemo } from "./writing-inline-toolbar-demo";
@@ -164,6 +172,27 @@ function AgentWorkspacePreview() {
   return (
     <div style={{ height: "min(40rem, 75svh)" }}>
       <AntAgentWorkspace {...useAgentWorkspaceDemo()} />
+    </div>
+  );
+}
+
+function ResearchQueryBarPreview() {
+  return <AntResearchQueryBar {...useResearchQueryBarDemo()} />;
+}
+
+function ResearchAnswerPreview() {
+  return <AntResearchAnswer {...useResearchAnswerDemo()} />;
+}
+
+function ResearchSourcesPreview() {
+  return <AntResearchSources {...useResearchSourcesDemo()} />;
+}
+
+/** Fills a preview frame the way an app's page would. */
+function ResearchAssistantPreview() {
+  return (
+    <div style={{ height: "min(40rem, 75svh)" }}>
+      <AntResearchAssistant {...useResearchAssistantDemo()} />
     </div>
   );
 }
@@ -781,6 +810,10 @@ export const antdPreviewCatalog: Record<
   "agent-run-progress": AgentRunProgressPreview,
   "agent-memory-panel": AgentMemoryPanelPreview,
   "agent-workspace": AgentWorkspacePreview,
+  "research-query-bar": ResearchQueryBarPreview,
+  "research-answer": ResearchAnswerPreview,
+  "research-sources": ResearchSourcesPreview,
+  "research-assistant": ResearchAssistantPreview,
   "writing-inline-toolbar": WritingInlineToolbarPreview,
   "writing-style-panel": WritingStylePanelPreview,
   "writing-draft-compare": WritingDraftComparePreview,

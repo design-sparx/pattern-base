@@ -1742,4 +1742,219 @@ export const propsData: Record<string, PropDefinition[]> = {
         "Props for the Writing draft compare block: variations, drafts and branches",
     },
   ],
+  "research-query-bar": [
+    {
+      name: "placeholder",
+      type: "string",
+      default: "undefined",
+      description: "Hint text for the question field",
+    },
+    {
+      name: "query",
+      type: "string",
+      default: "undefined",
+      description:
+        "The question being typed. Leave unset for the field to keep its own text",
+    },
+    {
+      name: "onQueryChange",
+      type: "(query: string) => void",
+      default: "undefined",
+      description: "Called with the new text on every edit",
+    },
+    {
+      name: "onSubmit",
+      type: "(query: string) => void",
+      description: "Called with the question when the user searches",
+    },
+    {
+      name: "isSearching",
+      type: "boolean",
+      default: "undefined",
+      description: "Shows that a search is running",
+    },
+    {
+      name: "filterGroups",
+      type: "FilterGroup[]",
+      description:
+        "Ways to narrow the search, such as date range or source type",
+    },
+    {
+      name: "filterValues",
+      type: "Record<string, unknown>",
+      description: "The current value of each filter group, keyed by group id",
+    },
+    {
+      name: "onChangeFilter",
+      type: "(groupId: string, value: unknown) => void",
+      description: "Called when the user changes a filter",
+    },
+    {
+      name: "onClearFilters",
+      type: "() => void",
+      default: "undefined",
+      description: "Called when the user clears every filter",
+    },
+    {
+      name: "connectors",
+      type: "ConnectorSource[]",
+      description: "The places the research can search",
+    },
+    {
+      name: "onConnect",
+      type: "(sourceId: string) => void",
+      description: "Called when the user connects a source",
+    },
+    {
+      name: "onDisconnect",
+      type: "(sourceId: string) => void",
+      description: "Called when the user disconnects a source",
+    },
+    {
+      name: "onSyncConnector",
+      type: "(sourceId: string) => void",
+      default: "undefined",
+      description: "Called when the user asks a source to sync",
+    },
+    {
+      name: "modes",
+      type: "ModeOption[]",
+      description: "How deep to go, such as quick answer or deep research",
+    },
+    {
+      name: "selectedModeId",
+      type: "string",
+      description: "The id of the mode in use",
+    },
+    {
+      name: "onModeChange",
+      type: "(modeId: string) => void",
+      description: "Called when the user switches mode",
+    },
+  ],
+  "research-answer": [
+    {
+      name: "sources",
+      type: "SynthesisSource[]",
+      description: "The material the answer was drawn from",
+    },
+    {
+      name: "insights",
+      type: "SynthesisInsight[]",
+      description: "The findings, each linked to the sources behind it",
+    },
+    {
+      name: "onSourceClick",
+      type: "(sourceId: string) => void",
+      default: "undefined",
+      description: "Called when the user clicks a source",
+    },
+    {
+      name: "onRegenerate",
+      type: "() => void",
+      default: "undefined",
+      description: "Called when the user asks for a new answer",
+    },
+    {
+      name: "isProcessing",
+      type: "boolean",
+      default: "undefined",
+      description: "Shows that the answer is being written",
+    },
+    {
+      name: "citations",
+      type: "CitationItem[]",
+      description: "The passages quoted in the answer",
+    },
+    {
+      name: "caveat",
+      type: "string",
+      description:
+        "What the reader should keep in mind, such as gaps or low confidence",
+    },
+    {
+      name: "followUps",
+      type: "FollowUpItem[]",
+      description: "Questions that dig further into the answer",
+    },
+    {
+      name: "onSelectFollowUp",
+      type: "(followUp: FollowUpItem) => void",
+      description: "Called with the follow-up the user picks",
+    },
+  ],
+  "research-sources": [
+    {
+      name: "references",
+      type: "ReferenceItem[]",
+      description: "The sources behind the answer",
+    },
+    {
+      name: "onSelectReference",
+      type: "(referenceId: string) => void",
+      default: "undefined",
+      description: "Called when the user selects a reference",
+    },
+    {
+      name: "onRemoveReference",
+      type: "(referenceId: string) => void",
+      default: "undefined",
+      description: "Called when the user removes a reference",
+    },
+    {
+      name: "claims",
+      type: "VerificationClaim[]",
+      description:
+        "Claims from the answer, each with how well its source backs it",
+    },
+    {
+      name: "onRunVerification",
+      type: "() => void",
+      default: "undefined",
+      description: "Called when the user asks to check the claims again",
+    },
+    {
+      name: "onSelectClaim",
+      type: "(claimId: string) => void",
+      default: "undefined",
+      description: "Called when the user selects a claim",
+    },
+    {
+      name: "footprints",
+      type: "FootprintEntry[]",
+      description: "The searches and lookups behind the answer",
+    },
+    {
+      name: "onFootprintClick",
+      type: "(entryId: string) => void",
+      default: "undefined",
+      description: "Called when the user opens an entry in the search trail",
+    },
+    {
+      name: "onClearFootprints",
+      type: "() => void",
+      default: "undefined",
+      description: "Called when the user clears the search trail",
+    },
+  ],
+  "research-assistant": [
+    {
+      name: "queryBar",
+      type: "ResearchQueryBarProps",
+      description:
+        "Props for the Research query bar block: question, filters, connectors and modes",
+    },
+    {
+      name: "answer",
+      type: "ResearchAnswerProps",
+      description:
+        "Props for the Research answer block: findings, citations, caveat and follow-ups",
+    },
+    {
+      name: "sources",
+      type: "ResearchSourcesProps",
+      description:
+        "Props for the Research sources block: references, verification and search trail",
+    },
+  ],
 };

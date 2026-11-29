@@ -104,6 +104,23 @@ describe("blocks", () => {
     ]);
   });
 
+  it("declares the three research blocks with their patterns in order", () => {
+    expect(
+      getBlockBySlug("research-query-bar")?.patterns.map((p) => p.id),
+    ).toEqual(["open-input", "filters", "connectors", "modes"]);
+    expect(
+      getBlockBySlug("research-answer")?.patterns.map((p) => p.id),
+    ).toEqual(["synthesis", "citation", "caveat", "follow-up"]);
+    expect(
+      getBlockBySlug("research-sources")?.patterns.map((p) => p.id),
+    ).toEqual(["references", "verification", "footprints"]);
+    expect(getBlocksByUseCase("research").map((b) => b.slug)).toEqual([
+      "research-query-bar",
+      "research-answer",
+      "research-sources",
+    ]);
+  });
+
   it("returns undefined for an unknown slug", () => {
     expect(getBlockBySlug("nope")).toBeUndefined();
   });
@@ -112,12 +129,13 @@ describe("blocks", () => {
     expect(getBlocksByUseCase("chat-assistant").map((b) => b.slug)).toContain(
       "chat-composer",
     );
-    expect(getBlocksByUseCase("research")).toEqual([]);
+    expect(getBlocksByUseCase("no-such-use-case")).toEqual([]);
   });
 
   it("lists the blocks that use a pattern, and none for an unused one", () => {
     expect(getBlocksUsingPattern("modes").map((b) => b.slug)).toEqual([
       "chat-composer",
+      "research-query-bar",
     ]);
     expect(getBlocksUsingPattern("watermark")).toEqual([]);
   });
@@ -185,6 +203,21 @@ describe("screens", () => {
     ]);
   });
 
+  it("declares the research assistant screen, built from the three research blocks", () => {
+    const screen = getScreenBySlug("research-assistant");
+    expect(screen?.name).toBe("Research assistant");
+    expect(screen?.useCase).toBe("research");
+    expect(screen?.description).toBeTruthy();
+    expect(screen?.blocks).toEqual([
+      "research-query-bar",
+      "research-answer",
+      "research-sources",
+    ]);
+    expect(getScreensByUseCase("research").map((s) => s.slug)).toEqual([
+      "research-assistant",
+    ]);
+  });
+
   it("returns undefined for an unknown slug", () => {
     expect(getScreenBySlug("nope")).toBeUndefined();
   });
@@ -193,7 +226,7 @@ describe("screens", () => {
     expect(getScreensByUseCase("chat-assistant").map((s) => s.slug)).toEqual([
       "chat-assistant",
     ]);
-    expect(getScreensByUseCase("research")).toEqual([]);
+    expect(getScreensByUseCase("no-such-use-case")).toEqual([]);
   });
 
   it("lists the screens that contain a block, and none for an unused one", () => {
@@ -301,6 +334,7 @@ describe("browsing blocks", () => {
       "chat-assistant",
       "agent",
       "writing-tool",
+      "research",
     ]);
   });
 
@@ -331,7 +365,9 @@ describe("used in", () => {
       "model-management",
       "prompt-enhancer",
     ]) {
-      const entries = getUsedIn(id).filter((e) => e.kind === "block");
+      const entries = getUsedIn(id).filter(
+        (e) => e.kind === "block" && e.slug === "chat-composer",
+      );
       expect(entries, id).toHaveLength(1);
       expect(entries[0]).toMatchObject({
         kind: "block",
@@ -355,9 +391,11 @@ describe("used in", () => {
     const entries = getUsedIn("citation");
     expect(entries.map((e) => `${e.kind}:${e.slug}`)).toEqual([
       "block:chat-response",
+      "block:research-answer",
       "screen:chat-assistant",
+      "screen:research-assistant",
     ]);
-    const screen = entries.find((e) => e.kind === "screen");
+    const screen = entries.find((e) => e.slug === "chat-assistant");
     expect(screen?.combinedWith).toContain("open-input");
     expect(screen?.combinedWith).not.toContain("citation");
   });
@@ -374,6 +412,13 @@ describe("used in", () => {
     expect(getUsedIn("variations").map((e) => `${e.kind}:${e.slug}`)).toEqual([
       "block:writing-draft-compare",
       "screen:writing-editor",
+    ]);
+  });
+
+  it("lists the answer block and the research screen for Synthesis", () => {
+    expect(getUsedIn("synthesis").map((e) => `${e.kind}:${e.slug}`)).toEqual([
+      "block:research-answer",
+      "screen:research-assistant",
     ]);
   });
 
