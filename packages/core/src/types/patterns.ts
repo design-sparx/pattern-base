@@ -1030,6 +1030,71 @@ export interface ChatResponseProps {
   onSelectFollowUp: (followUp: FollowUpItem) => void;
 }
 
+/**
+ * Agent plan review block: approve what the agent will do. Action Plan, Cost
+ * Estimate, Consent and Controls. Presentational and controlled.
+ */
+export interface AgentPlanReviewProps {
+  title?: string;
+  /** The steps the agent proposes to take. */
+  steps: ActionPlanStep[];
+  onStepClick?: (stepId: string) => void;
+  /** What running the plan is expected to cost. */
+  breakdown: CostBreakdown;
+  currency?: string;
+  /** What the user is asked to allow before the agent starts. */
+  consentItems: ConsentItem[];
+  /** Called with the ids of the allowed consent items when the user approves. */
+  onApprove: (acceptedIds: string[]) => void;
+  onReject: () => void;
+  /** What the agent may do while it runs. */
+  controls: ControlCapability[];
+  onToggleControl: (controlId: string, enabled: boolean) => void;
+}
+
+/**
+ * Agent run progress block: watch and steer a running task. Stream of Thought,
+ * Verification, Controls and Footprints. Presentational and controlled.
+ */
+export interface AgentRunProgressProps {
+  /** What the agent is thinking and doing right now. */
+  steps: ThoughtStep[];
+  isStreaming?: boolean;
+  /** Claims the agent made, with how far each is verified. */
+  claims: VerificationClaim[];
+  onRunVerification?: () => void;
+  onSelectClaim?: (claimId: string) => void;
+  /** What the agent may do; the user can change it mid-run. */
+  controls: ControlCapability[];
+  onToggleControl: (controlId: string, enabled: boolean) => void;
+  /** The actions the agent has taken so far. */
+  entries: FootprintEntry[];
+  onEntryClick?: (entryId: string) => void;
+  onClearEntries?: () => void;
+}
+
+/**
+ * Agent memory panel block: what the agent knows and keeps. Memory, Data
+ * Ownership and Incognito Mode. Presentational and controlled.
+ */
+export interface AgentMemoryPanelProps {
+  memories: MemoryEntry[];
+  onEditMemory: (memoryId: string, value: string) => void;
+  onDeleteMemory: (memoryId: string) => void;
+  /** The kinds of data the agent stores about the user. */
+  dataItems: DataOwnershipItem[];
+  onDeleteData: (dataId: string) => void;
+  onExportData: () => void;
+  onDeleteAllData: () => void;
+  /** Whether the agent is working without saving anything. */
+  incognito: boolean;
+  onToggleIncognito: (enabled: boolean) => void;
+  onEndIncognitoSession?: () => void;
+  incognitoDescription?: string;
+  /** What happens to data when the incognito session ends. */
+  retentionNotice?: string;
+}
+
 // ── Screens ──
 
 /** One conversation in the Chat assistant screen's sidebar. */
@@ -1071,4 +1136,18 @@ export interface ChatAssistantProps {
   composer: ChatComposerProps;
   onRegenerate: (messageId: string) => void;
   onSelectFollowUp: (messageId: string, followUp: FollowUpItem) => void;
+}
+
+/**
+ * Agent workspace screen: review a plan, watch the run and manage what the
+ * agent remembers, built from the Agent plan review, Agent run progress and
+ * Agent memory panel blocks. One component that fills its container, with no
+ * routing. Presentational and controlled.
+ */
+export interface AgentWorkspaceProps {
+  /** The task the agent is working on, shown above the blocks. */
+  taskTitle: string;
+  planReview: AgentPlanReviewProps;
+  runProgress: AgentRunProgressProps;
+  memoryPanel: AgentMemoryPanelProps;
 }

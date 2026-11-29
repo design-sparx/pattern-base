@@ -143,7 +143,11 @@ export {
 } from "./components/watermark";
 
 // Blocks
+export { AgentMemoryPanel } from "./components/blocks/agent-memory-panel";
+export { AgentPlanReview } from "./components/blocks/agent-plan-review";
+export { AgentRunProgress } from "./components/blocks/agent-run-progress";
 export { ChatComposer } from "./components/blocks/chat-composer";
 export { ChatResponse } from "./components/blocks/chat-response";
 export { ChatWelcome } from "./components/blocks/chat-welcome";
+export { AgentWorkspace } from "./components/screens/agent-workspace";
 export { ChatAssistant } from "./components/screens/chat-assistant";
