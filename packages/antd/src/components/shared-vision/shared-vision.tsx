@@ -12,15 +12,18 @@ const priorityColorMap = {
   low: "blue",
 } as const;
 
-export function SharedVision({
+type SharedVisionPartProps = Readonly<Omit<SharedVisionProps, "variant">>;
+
+/** Shared by both parts; the Variants differ only in the context card title. */
+function SharedVisionBody({
   participants,
   goals,
   context,
   onAddGoal,
   onSelectParticipant,
   title = "Shared Vision",
-  variant = "board",
-}: Readonly<SharedVisionProps>) {
+  contextTitle,
+}: SharedVisionPartProps & { contextTitle: string }) {
   const [goalDraft, setGoalDraft] = useState("");
 
   return (
@@ -90,11 +93,7 @@ export function SharedVision({
           ) : null}
         </Card>
 
-        <Card
-          size="small"
-          type="inner"
-          title={variant === "compact" ? "Context" : "Shared Context"}
-        >
+        <Card size="small" type="inner" title={contextTitle}>
           <List
             size="small"
             dataSource={context}
@@ -115,4 +114,20 @@ export function SharedVision({
       </Space>
     </Card>
   );
+}
+
+export function SharedVisionBoard(props: SharedVisionPartProps) {
+  return <SharedVisionBody {...props} contextTitle="Shared Context" />;
+}
+
+export function SharedVisionCompact(props: SharedVisionPartProps) {
+  return <SharedVisionBody {...props} contextTitle="Context" />;
+}
+
+export function SharedVision({
+  variant = "board",
+  ...props
+}: Readonly<SharedVisionProps>) {
+  if (variant === "compact") return <SharedVisionCompact {...props} />;
+  return <SharedVisionBoard {...props} />;
 }

@@ -6,7 +6,33 @@ import type { SampleResponseProps } from "@patternbase/core";
 
 const { Text, Paragraph } = Typography;
 
-export function SampleResponse({
+type SampleResponsePartProps = Readonly<Omit<SampleResponseProps, "variant">>;
+
+export function SampleResponseInline({
+  sample,
+  onGenerateSample,
+  isGenerating = false,
+  title = "Sample Response",
+}: SampleResponsePartProps) {
+  return (
+    <Space direction="vertical" size={6} style={{ width: "100%" }}>
+      <Space>
+        <Text strong>{title}</Text>
+        <Button
+          size="small"
+          icon={<EyeOutlined aria-hidden="true" />}
+          loading={isGenerating}
+          onClick={onGenerateSample}
+        >
+          Sample
+        </Button>
+      </Space>
+      {sample ? <Text type="secondary">{sample}</Text> : null}
+    </Space>
+  );
+}
+
+export function SampleResponseCard({
   sample,
   prompt,
   onGenerateSample,
@@ -14,27 +40,7 @@ export function SampleResponse({
   onAcceptSample,
   isGenerating = false,
   title = "Sample Response",
-  variant = "card",
-}: Readonly<SampleResponseProps>) {
-  if (variant === "inline") {
-    return (
-      <Space direction="vertical" size={6} style={{ width: "100%" }}>
-        <Space>
-          <Text strong>{title}</Text>
-          <Button
-            size="small"
-            icon={<EyeOutlined aria-hidden="true" />}
-            loading={isGenerating}
-            onClick={onGenerateSample}
-          >
-            Sample
-          </Button>
-        </Space>
-        {sample ? <Text type="secondary">{sample}</Text> : null}
-      </Space>
-    );
-  }
-
+}: SampleResponsePartProps) {
   let body: ReactNode;
   if (isGenerating) {
     body = (
@@ -99,4 +105,12 @@ export function SampleResponse({
       {body}
     </Card>
   );
+}
+
+export function SampleResponse({
+  variant = "card",
+  ...props
+}: Readonly<SampleResponseProps>) {
+  if (variant === "inline") return <SampleResponseInline {...props} />;
+  return <SampleResponseCard {...props} />;
 }

@@ -4,14 +4,17 @@ import type { BranchesProps } from "@patternbase/core";
 
 const { Text } = Typography;
 
-export function Branches({
+type BranchesPartProps = Readonly<Omit<BranchesProps, "variant">>;
+
+/** Shared by both parts; the Variants differ only in each row's left offset. */
+function BranchesBody({
   branches,
   activeBranchId,
   onSelectBranch,
   onCreateBranch,
   title = "Branches",
-  variant = "tree",
-}: Readonly<BranchesProps>) {
+  offset,
+}: BranchesPartProps & { offset: (depth?: number) => number }) {
   return (
     <Card size="small" title={title}>
       <List
@@ -27,7 +30,7 @@ export function Branches({
                   : "transparent",
               borderRadius: 6,
               paddingInline: 8,
-              marginLeft: variant === "tree" ? (branch.depth ?? 0) * 16 : 0,
+              marginLeft: offset(branch.depth),
             }}
             onClick={() => {
               onSelectBranch(branch.id);
@@ -64,4 +67,20 @@ export function Branches({
       />
     </Card>
   );
+}
+
+export function BranchesTree(props: BranchesPartProps) {
+  return <BranchesBody {...props} offset={(depth) => (depth ?? 0) * 16} />;
+}
+
+export function BranchesList(props: BranchesPartProps) {
+  return <BranchesBody {...props} offset={() => 0} />;
+}
+
+export function Branches({
+  variant = "tree",
+  ...props
+}: Readonly<BranchesProps>) {
+  if (variant === "list") return <BranchesList {...props} />;
+  return <BranchesTree {...props} />;
 }
