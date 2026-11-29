@@ -959,3 +959,33 @@ export interface SynthesisProps {
   showConfidence?: boolean;
   variant?: "aggregated" | "comparative" | "thematic";
 }
+
+// ── Blocks ──
+
+/**
+ * Chat composer block: Open Input, Attachments, Modes, Model Management and
+ * Prompt Enhancer. Presentational and controlled: it renders what it is given
+ * and reports user actions through callbacks.
+ */
+export interface ChatComposerProps {
+  /** The prompt text. */
+  value: string;
+  onChange: (value: string) => void;
+  onSend: (prompt: string) => void;
+  isLoading?: boolean;
+  placeholder?: string;
+  attachments: AttachmentItem[];
+  onAddFiles: (files: File[]) => void;
+  onRemoveFile: (id: string) => void;
+  modes: ModeOption[];
+  selectedModeId: string;
+  onModeChange: (modeId: string) => void;
+  models: ModelInfo[];
+  selectedModelId: string;
+  onSelectModel: (modelId: string) => void;
+  /** The suggested rewrite of `value`, once the parent has produced one. */
+  enhancedPrompt?: string;
+  isEnhancing?: boolean;
+  /** Asks the parent to rewrite the prompt; the result comes back as `enhancedPrompt`. */
+  onEnhance: (prompt: string) => void;
+}

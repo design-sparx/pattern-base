@@ -141,3 +141,6 @@ export {
   WatermarkBanner,
   WatermarkInline,
 } from "./components/watermark";
+
+// Blocks
+export { ChatComposer } from "./components/blocks/chat-composer";

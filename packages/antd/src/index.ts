@@ -142,3 +142,6 @@ export {
   WatermarkInline,
 } from "./components/watermark";
 export { getAntdTheme } from "./lib/theme";
+
+// Blocks
+export { ChatComposer } from "./components/blocks/chat-composer";
