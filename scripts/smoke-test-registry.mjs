@@ -59,7 +59,6 @@ const DEFAULT_ITEMS = [
   "chat-composer",
   "chat-assistant",
 ];
-const PUBLISHED_BASE_URL = "https://pattern-base.netlify.app";
 
 /** fixture directory -> UI library suffix of its registry items */
 const FIXTURES = {
@@ -99,6 +98,18 @@ if (!existsSync(join(registryDir, "citation-shadcn.json"))) {
 function fail(message) {
   console.error(`smoke-test-registry: ${message}`);
   process.exit(1);
+}
+
+// Items name their dependencies by the URL the registry was generated for: it
+// is the generated registry's `homepage`, so there is one source for it.
+const PUBLISHED_BASE_URL = readPublishedBaseUrl();
+
+function readPublishedBaseUrl() {
+  const { homepage } = JSON.parse(
+    readFileSync(join(registryDir, "registry.json"), "utf-8"),
+  );
+  if (!homepage) fail(`${registryDir}/registry.json has no homepage`);
+  return homepage;
 }
 
 /** Runs a command, streaming its output, and resolves with the combined output. */
