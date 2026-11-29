@@ -2,7 +2,6 @@ import type { ChatResponseProps } from "@patternbase/core";
 
 import { Caveat } from "../../caveat/caveat";
 import { CitationsList } from "../../citation/citation";
-import { Controls } from "../../controls/controls";
 import { FollowUp } from "../../follow-up/follow-up";
 import { Regenerate } from "../../regenerate/regenerate";
 import { StreamOfThought } from "../../stream-of-thought/stream-of-thought";
@@ -14,8 +13,6 @@ export function ChatResponse({
   citations,
   onRegenerate,
   isRegenerating = false,
-  controls,
-  onToggleControl,
   caveat,
   followUps,
   onSelectFollowUp,
@@ -32,7 +29,6 @@ export function ChatResponse({
           isRegenerating={isRegenerating}
         />
       </div>
-      <Controls controls={controls} onToggleControl={onToggleControl} />
       <FollowUp followUps={followUps} onSelect={onSelectFollowUp} />
     </div>
   );

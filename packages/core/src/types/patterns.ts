@@ -1013,7 +1013,7 @@ export interface ChatWelcomeProps {
 
 /**
  * Chat response block: one assistant message. Stream of Thought, Citation,
- * Regenerate, Controls, Caveat and Follow-up. Presentational and controlled.
+ * Regenerate, Caveat and Follow-up. Presentational and controlled.
  */
 export interface ChatResponseProps {
   /** The answer text. */
@@ -1024,8 +1024,6 @@ export interface ChatResponseProps {
   citations: CitationItem[];
   onRegenerate: () => void;
   isRegenerating?: boolean;
-  controls: ControlCapability[];
-  onToggleControl: (controlId: string, enabled: boolean) => void;
   /** A warning about the answer, such as its limits. Hidden when unset. */
   caveat?: string;
   followUps: FollowUpItem[];

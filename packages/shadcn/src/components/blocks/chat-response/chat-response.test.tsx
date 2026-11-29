@@ -23,8 +23,6 @@ const baseProps: ChatResponseProps = {
     },
   ],
   onRegenerate: vi.fn(),
-  controls: [{ id: "web", label: "Web search", enabled: true }],
-  onToggleControl: vi.fn(),
   caveat: "Check important facts",
   followUps: [{ id: "f1", text: "What about Spain?" }],
   onSelectFollowUp: vi.fn(),
@@ -41,7 +39,6 @@ describe("ChatResponse", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("Atlas of Europe")).toBeInTheDocument();
     expect(screen.getByText("Check important facts")).toBeInTheDocument();
-    expect(screen.getByText("Web search")).toBeInTheDocument();
     expect(screen.getByText("What about Spain?")).toBeInTheDocument();
   });
 
@@ -55,13 +52,6 @@ describe("ChatResponse", () => {
     render(<ChatResponse {...baseProps} onRegenerate={onRegenerate} />);
     await userEvent.click(screen.getByRole("button", { name: /regenerate/i }));
     expect(onRegenerate).toHaveBeenCalledTimes(1);
-  });
-
-  it("reports a toggled control through onToggleControl", async () => {
-    const onToggleControl = vi.fn();
-    render(<ChatResponse {...baseProps} onToggleControl={onToggleControl} />);
-    await userEvent.click(screen.getByRole("switch"));
-    expect(onToggleControl).toHaveBeenCalledWith("web", false);
   });
 
   it("reports a picked follow-up through onSelectFollowUp", async () => {
