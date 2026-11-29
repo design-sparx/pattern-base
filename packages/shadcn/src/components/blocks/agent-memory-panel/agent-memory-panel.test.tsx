@@ -26,6 +26,13 @@ const baseProps: AgentMemoryPanelProps = {
   retentionNotice: "Deleted when the session ends",
 };
 
+/** A Delete button by position: the memory's comes first, the stored data's last. */
+function deleteButton(index: number): HTMLElement {
+  const button = screen.getAllByRole("button", { name: "Delete" }).at(index);
+  if (!button) throw new Error("No Delete button at that position");
+  return button;
+}
+
 describe("AgentMemoryPanel", () => {
   it("renders the memories, the stored data and the incognito state", () => {
     render(<AgentMemoryPanel {...baseProps} />);
@@ -49,8 +56,7 @@ describe("AgentMemoryPanel", () => {
     );
     await userEvent.click(screen.getByRole("button", { name: "Edit" }));
     expect(onEditMemory).toHaveBeenCalledWith("m1", "Direct and brief");
-    const [deleteMemory] = screen.getAllByRole("button", { name: "Delete" });
-    await userEvent.click(deleteMemory as HTMLElement);
+    await userEvent.click(deleteButton(0));
     expect(onDeleteMemory).toHaveBeenCalledWith("m1");
   });
 
@@ -70,8 +76,7 @@ describe("AgentMemoryPanel", () => {
     expect(onExportData).toHaveBeenCalledTimes(1);
     await userEvent.click(screen.getByRole("button", { name: /delete all/i }));
     expect(onDeleteAllData).toHaveBeenCalledTimes(1);
-    const deleteButtons = screen.getAllByRole("button", { name: "Delete" });
-    await userEvent.click(deleteButtons.at(-1) as HTMLElement);
+    await userEvent.click(deleteButton(-1));
     expect(onDeleteData).toHaveBeenCalledWith("d1");
   });
 
