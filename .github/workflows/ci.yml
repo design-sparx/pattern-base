@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   verify:
-    name: Lint, type-check, test, build
+    name: Lint, type-check, build
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -49,11 +49,46 @@ jobs:
       - name: Type-check
         run: pnpm type-check
 
-      - name: Test
-        run: pnpm test
-
       - name: Build
         run: pnpm build
+
+  # Vitest splits each package's test files across the matrix (--shard), so the
+  # slowest suite (shadcn component tests) runs in parallel instead of in series.
+  test:
+    name: Test (shard ${{ matrix.shard }}/${{ strategy.job-total }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    env:
+      TURBO_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Cache Turborepo
+        uses: actions/cache@v4
+        with:
+          path: .turbo/cache
+          key: turbo-${{ runner.os }}-${{ github.sha }}
+          restore-keys: |
+            turbo-${{ runner.os }}-
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # Args after `--` go to every package's `vitest run`. Packages with fewer
+      # files than shards pass on the empty ones (passWithNoTests).
+      - name: Test
+        run: pnpm exec turbo run test -- --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
   # Installs the generated registry into real apps the way a consumer would:
   # serve apps/docs/public/r, `shadcn add` into each fixture, type-check it.
