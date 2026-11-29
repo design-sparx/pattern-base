@@ -37,9 +37,19 @@ export {
 } from "./components/expand";
 export { Filters } from "./components/filters";
 export { FollowUp } from "./components/follow-up";
-export { Footprints } from "./components/footprints";
+export {
+  Footprints,
+  FootprintsCompact,
+  FootprintsList,
+  FootprintsTimeline,
+} from "./components/footprints";
 export { Gallery } from "./components/gallery";
-export { IncognitoMode } from "./components/incognito-mode";
+export {
+  IncognitoMode,
+  IncognitoModeBanner,
+  IncognitoModeCard,
+  IncognitoModeInline,
+} from "./components/incognito-mode";
 export {
   InitialCta,
   InitialCtaCards,
@@ -111,4 +121,9 @@ export { Transform } from "./components/transform";
 export { Variations } from "./components/variations";
 export { Verification } from "./components/verification";
 export { VoiceAndTone } from "./components/voice-and-tone";
-export { Watermark } from "./components/watermark";
+export {
+  Watermark,
+  WatermarkBadge,
+  WatermarkBanner,
+  WatermarkInline,
+} from "./components/watermark";

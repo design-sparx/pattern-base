@@ -100,6 +100,21 @@ const SPLIT_PATTERNS: readonly {
     component: "Branches",
     parts: ["Tree", "List"],
   },
+  {
+    id: "watermark",
+    component: "Watermark",
+    parts: ["Badge", "Inline", "Banner"],
+  },
+  {
+    id: "incognito-mode",
+    component: "IncognitoMode",
+    parts: ["Card", "Banner", "Inline"],
+  },
+  {
+    id: "footprints",
+    component: "Footprints",
+    parts: ["Timeline", "List", "Compact"],
+  },
 ];
 
 /** Names exported as values (functions, consts, classes) by a source file. */
