@@ -3,6 +3,9 @@ import { useState } from "react";
 
 import { demoAttachments, demoModels, demoModes } from "@/data/demo-data";
 
+// Module-level so an id is never reused after a remove.
+let nextAttachmentId = 0;
+
 /**
  * Local state behind the chat composer preview in every UI library: the same
  * controlled props a real app would wire to its backend.
@@ -28,16 +31,14 @@ export function useChatComposerDemo(
     },
     attachments,
     onAddFiles: (files) => {
-      setAttachments((current) => [
-        ...current,
-        ...files.map((file) => ({
-          id: `${file.name}-${String(current.length)}`,
-          name: file.name,
-          type: file.type,
-          size: file.size,
-          status: "complete" as const,
-        })),
-      ]);
+      const added = files.map((file) => ({
+        id: `${file.name}-${String(nextAttachmentId++)}`,
+        name: file.name,
+        type: file.type,
+        size: file.size,
+        status: "complete" as const,
+      }));
+      setAttachments((current) => [...current, ...added]);
     },
     onRemoveFile: (id) => {
       setAttachments((current) => current.filter((a) => a.id !== id));

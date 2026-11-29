@@ -53,6 +53,9 @@ const demoBranchItems: BranchItem[] = [
   },
 ];
 
+// Module-level so an id is never reused.
+let nextBranchNumber = 1;
+
 /**
  * Local state behind the writing draft compare preview in every UI library:
  * the same controlled props a real app would wire to its document history.
@@ -76,14 +79,15 @@ export function useWritingDraftCompareDemo(): WritingDraftCompareProps {
     activeBranchId,
     onSelectBranch: setActiveBranchId,
     onCreateBranch: (fromBranchId) => {
+      const number = nextBranchNumber++;
       setBranches((current) => {
         const parent = current.find((branch) => branch.id === fromBranchId);
         return [
           ...current,
           {
-            id: `branch-${String(current.length + 1)}`,
+            id: `branch-${String(number)}`,
             parentId: fromBranchId,
-            label: `Branch ${String(current.length + 1)}`,
+            label: `Branch ${String(number)}`,
             depth: (parent?.depth ?? 0) + 1,
           },
         ];

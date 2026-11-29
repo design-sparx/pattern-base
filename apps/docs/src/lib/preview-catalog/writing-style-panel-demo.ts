@@ -11,6 +11,9 @@ import {
   demoVoiceToneAxes,
 } from "@/data/demo-data";
 
+// Module-level so an id is never reused after a delete.
+let nextSavedStyleId = 1;
+
 /**
  * Local state behind the writing style panel preview in every UI library: the
  * same controlled props a real app would wire to its settings.
@@ -38,10 +41,8 @@ export function useWritingStylePanelDemo(): WritingStylePanelProps {
     selectedStyleId,
     onSelectStyle: setSelectedStyleId,
     onSaveStyle: (name) => {
-      setSavedStyles((current) => [
-        ...current,
-        { id: `saved-${String(current.length + 1)}`, name, values: {} },
-      ]);
+      const id = `saved-${String(nextSavedStyleId++)}`;
+      setSavedStyles((current) => [...current, { id, name, values: {} }]);
     },
     onDeleteStyle: (styleId) => {
       setSavedStyles((current) =>
