@@ -24,6 +24,15 @@ export interface PatternChangelogEntry {
 export const patternChangelog: Readonly<
   Record<string, readonly PatternChangelogEntry[]>
 > = {
+  disclosure: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds DisclosureBadge, DisclosureBanner and DisclosureInline parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
   color: [
     {
       version: "unreleased",
