@@ -92,6 +92,28 @@ export function getBlocksByUseCase(useCaseId: string): BlockMeta[] {
   return blocks.filter((b) => b.useCase === useCaseId);
 }
 
+/** Use cases that have at least one block; empty ones are not shown. */
+export function getVisibleUseCases(): UseCase[] {
+  return useCases.filter((u) => getBlocksByUseCase(u.id).length > 0);
+}
+
+/** Text a search matches a block against: name, job and use case name. */
+export function getBlockSearchText(block: BlockMeta): string {
+  const useCase = getUseCaseById(block.useCase);
+  return [block.name, block.job, useCase?.name ?? ""].join(" ");
+}
+
+export function filterBlocks(
+  blocksToFilter: BlockMeta[],
+  query: string,
+): BlockMeta[] {
+  const q = query.trim().toLowerCase();
+  if (q === "") return blocksToFilter;
+  return blocksToFilter.filter((b) =>
+    getBlockSearchText(b).toLowerCase().includes(q),
+  );
+}
+
 /** "Used in": the blocks that import a pattern. */
 export function getBlocksUsingPattern(patternId: string): BlockMeta[] {
   return blocks.filter((b) => b.patterns.some((p) => p.id === patternId));

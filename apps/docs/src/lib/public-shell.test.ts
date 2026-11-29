@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 
+import { blocks, getBlocksByUseCase } from "@/data/blocks";
 import { patterns } from "@/data/patterns";
 import {
   getNavCategories,
+  getNavUseCases,
+  isBlocksPath,
   isHomePath,
   isPatternsPath,
 } from "@/lib/public-shell";
@@ -37,5 +40,24 @@ describe("public shell nav helpers", () => {
     expect(isPatternsPath("/patterns/tuners/parameter-control")).toBe(true);
     expect(isPatternsPath("/")).toBe(false);
     expect(isPatternsPath("/about")).toBe(false);
+  });
+
+  it("builds nav use cases with live counts, hiding empty ones", () => {
+    const useCases = getNavUseCases();
+
+    expect(useCases.length).toBeGreaterThan(0);
+    for (const useCase of useCases) {
+      expect(useCase.count).toBe(getBlocksByUseCase(useCase.id).length);
+      expect(useCase.count).toBeGreaterThan(0);
+      expect(useCase.href).toBe(`/blocks/use-case/${useCase.id}`);
+    }
+    expect(useCases.reduce((sum, u) => sum + u.count, 0)).toBe(blocks.length);
+  });
+
+  it("isBlocksPath matches any blocks route", () => {
+    expect(isBlocksPath("/blocks")).toBe(true);
+    expect(isBlocksPath("/blocks/chat-composer")).toBe(true);
+    expect(isBlocksPath("/blocks/use-case/agent")).toBe(true);
+    expect(isBlocksPath("/patterns")).toBe(false);
   });
 });

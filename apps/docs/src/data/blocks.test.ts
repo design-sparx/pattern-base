@@ -5,6 +5,8 @@ import {
   getBlockBySlug,
   getBlocksByUseCase,
   getBlocksUsingPattern,
+  getVisibleUseCases,
+  filterBlocks,
   getUseCaseById,
   useCases,
 } from "./blocks";
@@ -79,5 +81,31 @@ describe("blocks", () => {
         }
       }
     });
+  });
+});
+
+describe("browsing blocks", () => {
+  it("shows only use cases that have blocks", () => {
+    const visible = getVisibleUseCases();
+    expect(visible.length).toBeGreaterThan(0);
+    for (const useCase of visible) {
+      expect(getBlocksByUseCase(useCase.id).length).toBeGreaterThan(0);
+    }
+    expect(visible.map((u) => u.id)).not.toContain("research");
+  });
+
+  it("filters by block name, job and use case name", () => {
+    expect(filterBlocks(blocks, "composer").map((b) => b.slug)).toEqual([
+      "chat-composer",
+    ]);
+    expect(filterBlocks(blocks, "WITH FILES").map((b) => b.slug)).toEqual([
+      "chat-composer",
+    ]);
+    expect(filterBlocks(blocks, "chat assistant")).toHaveLength(blocks.length);
+    expect(filterBlocks(blocks, "zzz-no-match")).toEqual([]);
+  });
+
+  it("returns every block for an empty query", () => {
+    expect(filterBlocks(blocks, "  ")).toEqual(blocks);
   });
 });
