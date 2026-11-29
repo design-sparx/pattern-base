@@ -122,6 +122,7 @@ Decision: `docs/adr/0002-keep-variant-prop-export-parts.md`. A pattern whose Var
 - **State rule:** each part owns the state it uses so it works when copied alone. Logic shared by several parts goes in an unexported hook in the same file; the switch holds no state for the parts.
 - **Export-parity rule:** antd, Mantine and shadcn export identical part names from the implementation file, the pattern's `index.ts` and the package `src/index.ts`. Register every split pattern in `SPLIT_PATTERNS` in `apps/docs/src/lib/variant-parts-parity.test.ts`; the test fails on any missing or extra part.
 - **Equivalence test (shadcn):** in the pattern's component test call `describeVariantParts` from `packages/shadcn/src/test/variant-parts.tsx` (see `disclosure.test.tsx`); it asserts `<Pattern variant="x" />` and `<PatternX />` render identical DOM.
+- **Unsplit list:** patterns with style-only Variants are recorded in `UNSPLIT_STYLE_ONLY_PATTERNS` in the same test, so nobody splits them by mistake. A completeness test fails when a shadcn pattern exports parts but is missing from `SPLIT_PATTERNS`.
 - Add a changelog entry naming the new parts and run `pnpm generate-registry`.
 
 ## Pattern changelog

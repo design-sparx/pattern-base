@@ -60,6 +60,8 @@ PatternBase ships no npm packages. Patterns are copied into your app as source, 
 npx shadcn@latest add https://pattern-base.netlify.app/r/citation-shadcn.json
 ```
 
+**Variants as parts:** patterns with a `variant` prop whose Variants render different markup also export each Variant as its own part, named `<Pattern><Variant>`, identically in every UI library. Keep writing `<Disclosure variant="banner" />`, or import `DisclosureBanner` and use, edit or delete it directly (its props are the pattern's props without `variant`). The Variants that only restyle one component are left unsplit on purpose; the list lives in `apps/docs/src/lib/variant-parts-parity.test.ts`.
+
 To check the registry yourself, see the [testing runbook](docs/runbooks/test-the-registry.md).
 
 ## Docs Site Architecture
