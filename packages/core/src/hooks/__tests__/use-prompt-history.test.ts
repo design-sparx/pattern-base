@@ -20,11 +20,12 @@ describe("usePromptHistory", () => {
       "second",
       "first",
     ]);
-    const [newest, oldest] = result.current.history;
-    expect(newest.response).toBeUndefined();
-    expect(oldest.response).toBe("reply");
-    expect(oldest.timestamp).toBeInstanceOf(Date);
-    expect(newest.id).not.toBe(oldest.id);
+    const newest = result.current.history[0];
+    const oldest = result.current.history[1];
+    expect(newest?.response).toBeUndefined();
+    expect(oldest?.response).toBe("reply");
+    expect(oldest?.timestamp).toBeInstanceOf(Date);
+    expect(newest?.id).not.toBe(oldest?.id);
   });
 
   it("drops the oldest entries beyond maxEntries", () => {
