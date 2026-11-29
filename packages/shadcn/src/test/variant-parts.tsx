@@ -17,7 +17,9 @@ const maskIds = (html: string) =>
 export function describeVariantParts<P extends { variant?: string }>(
   name: string,
   pattern: ComponentType<P>,
-  parts: Record<NonNullable<P["variant"]>, ComponentType<Omit<P, "variant">>>,
+  parts: Partial<
+    Record<NonNullable<P["variant"]>, ComponentType<Omit<P, "variant">>>
+  >,
   props: Omit<P, "variant">,
   { portal = false }: { portal?: boolean } = {},
 ) {

@@ -40,6 +40,26 @@ const SPLIT_PATTERNS: readonly {
     component: "Consent",
     parts: ["Modal", "Inline", "Banner"],
   },
+  {
+    id: "restyle",
+    component: "Restyle",
+    parts: ["Presets", "Gallery", "Slider"],
+  },
+  {
+    id: "expand",
+    component: "Expand",
+    parts: ["Button", "Accordion", "Inline"],
+  },
+  {
+    id: "summary",
+    component: "Summary",
+    parts: ["Card", "Inline", "Collapsible"],
+  },
+  {
+    id: "describe",
+    component: "Describe",
+    parts: ["Panel", "Inline"],
+  },
 ];
 
 /** Names exported as values (functions, consts, classes) by a source file. */
