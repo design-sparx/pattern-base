@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import sitemap from "./sitemap";
 
-import { blocks, screens } from "@/data/blocks";
+import { blocks, getVisibleUseCases, screens } from "@/data/blocks";
 
 describe("sitemap", () => {
   const urls = sitemap().map((entry) => entry.url);
@@ -17,6 +17,15 @@ describe("sitemap", () => {
     expect(urls).toContain("https://patternbase.dev/screens");
     for (const screen of screens) {
       expect(urls).toContain(`https://patternbase.dev/screens/${screen.slug}`);
+    }
+  });
+
+  it("lists the blocks index and a page per visible use case", () => {
+    expect(urls).toContain("https://patternbase.dev/blocks");
+    for (const useCase of getVisibleUseCases()) {
+      expect(urls).toContain(
+        `https://patternbase.dev/blocks/use-case/${useCase.id}`,
+      );
     }
   });
 

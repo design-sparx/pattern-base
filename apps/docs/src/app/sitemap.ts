@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { blocks, screens } from "@/data/blocks";
+import { blocks, getVisibleUseCases, screens } from "@/data/blocks";
 import { categories, patterns } from "@/data/patterns";
 
 const BASE_URL = "https://patternbase.dev";
@@ -54,6 +54,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const blockPages: MetadataRoute.Sitemap = [
+    `${BASE_URL}/blocks`,
+    ...getVisibleUseCases().map((u) => `${BASE_URL}/blocks/use-case/${u.id}`),
     ...blocks.map((b) => `${BASE_URL}/blocks/${b.slug}`),
     `${BASE_URL}/blocks/guides/ai-sdk`,
   ].map((url) => ({
