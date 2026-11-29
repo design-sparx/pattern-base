@@ -32,49 +32,55 @@ function getInitials(name: string) {
     .toUpperCase();
 }
 
-export function SharedVision({
+type SharedVisionPartProps = Omit<SharedVisionProps, "variant">;
+
+export function SharedVisionCompact({
+  participants,
+  goals,
+  onSelectParticipant,
+  title = "Shared Vision",
+}: SharedVisionPartProps) {
+  return (
+    <div className="flex flex-col gap-2">
+      <span className="text-sm font-semibold">{title}</span>
+      <div className="flex flex-wrap items-center gap-2">
+        {participants.map((p) => (
+          <Badge
+            key={p.id}
+            variant={p.isActive ? "default" : "secondary"}
+            className={onSelectParticipant ? "cursor-pointer" : ""}
+            onClick={() => onSelectParticipant?.(p.id)}
+          >
+            {p.name}
+          </Badge>
+        ))}
+      </div>
+      <div className="flex flex-col gap-1">
+        {goals.map((g) => (
+          <div key={g.id} className="flex items-center gap-2">
+            <Badge
+              variant={priorityVariant[g.priority ?? "low"]}
+              className="text-xs"
+            >
+              {g.priority ?? "low"}
+            </Badge>
+            <span className="text-sm">{g.text}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function SharedVisionBoard({
   participants,
   goals,
   context,
   onAddGoal,
   onSelectParticipant,
   title = "Shared Vision",
-  variant = "board",
-}: SharedVisionProps) {
+}: SharedVisionPartProps) {
   const [newGoal, setNewGoal] = useState("");
-
-  if (variant === "compact") {
-    return (
-      <div className="flex flex-col gap-2">
-        <span className="text-sm font-semibold">{title}</span>
-        <div className="flex flex-wrap items-center gap-2">
-          {participants.map((p) => (
-            <Badge
-              key={p.id}
-              variant={p.isActive ? "default" : "secondary"}
-              className={onSelectParticipant ? "cursor-pointer" : ""}
-              onClick={() => onSelectParticipant?.(p.id)}
-            >
-              {p.name}
-            </Badge>
-          ))}
-        </div>
-        <div className="flex flex-col gap-1">
-          {goals.map((g) => (
-            <div key={g.id} className="flex items-center gap-2">
-              <Badge
-                variant={priorityVariant[g.priority ?? "low"]}
-                className="text-xs"
-              >
-                {g.priority ?? "low"}
-              </Badge>
-              <span className="text-sm">{g.text}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="flex flex-col gap-4">
@@ -206,4 +212,12 @@ export function SharedVision({
       </div>
     </div>
   );
+}
+
+export function SharedVision({
+  variant = "board",
+  ...props
+}: SharedVisionProps) {
+  if (variant === "compact") return <SharedVisionCompact {...props} />;
+  return <SharedVisionBoard {...props} />;
 }

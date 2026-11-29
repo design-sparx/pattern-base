@@ -7,7 +7,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 
-export function SampleResponse({
+type SampleResponsePartProps = Omit<SampleResponseProps, "variant">;
+
+function SampleResponseBody({
   sample,
   prompt,
   onGenerateSample,
@@ -15,9 +17,8 @@ export function SampleResponse({
   onAcceptSample,
   isGenerating = false,
   title = "Sample Response",
-  variant = "card",
-}: SampleResponseProps) {
-  const inner = (
+}: SampleResponsePartProps) {
+  return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
         <span className="text-sm font-semibold">{title}</span>
@@ -74,14 +75,30 @@ export function SampleResponse({
       )}
     </div>
   );
+}
 
-  if (variant === "inline") {
-    return <div className="flex flex-col gap-3">{inner}</div>;
-  }
+export function SampleResponseInline(props: SampleResponsePartProps) {
+  return (
+    <div className="flex flex-col gap-3">
+      <SampleResponseBody {...props} />
+    </div>
+  );
+}
 
+export function SampleResponseCard(props: SampleResponsePartProps) {
   return (
     <Card className="p-3">
-      <CardContent className="p-0">{inner}</CardContent>
+      <CardContent className="p-0">
+        <SampleResponseBody {...props} />
+      </CardContent>
     </Card>
   );
+}
+
+export function SampleResponse({
+  variant = "card",
+  ...props
+}: SampleResponseProps) {
+  if (variant === "inline") return <SampleResponseInline {...props} />;
+  return <SampleResponseCard {...props} />;
 }
