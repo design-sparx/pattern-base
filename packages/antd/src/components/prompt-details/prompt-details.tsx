@@ -24,6 +24,18 @@ export function PromptDetails({
     </Space>
   );
 
+  const renderValue = (d: (typeof details)[number]) => {
+    if (d.type === "badge") return <Tag color="blue">{d.value}</Tag>;
+    if (d.type === "link" && d.url) {
+      return (
+        <Link href={d.url} target="_blank" style={{ fontSize: 13 }}>
+          {d.value}
+        </Link>
+      );
+    }
+    return <Text style={{ fontSize: 13 }}>{d.value}</Text>;
+  };
+
   const detailList = (
     <div style={{ marginTop: 8 }}>
       {details.map((d) => (
@@ -31,15 +43,7 @@ export function PromptDetails({
           <Text type="secondary" strong style={{ fontSize: 13 }}>
             {d.label}:
           </Text>
-          {d.type === "badge" ? (
-            <Tag color="blue">{d.value}</Tag>
-          ) : d.type === "link" && d.url ? (
-            <Link href={d.url} target="_blank" style={{ fontSize: 13 }}>
-              {d.value}
-            </Link>
-          ) : (
-            <Text style={{ fontSize: 13 }}>{d.value}</Text>
-          )}
+          {renderValue(d)}
         </div>
       ))}
     </div>

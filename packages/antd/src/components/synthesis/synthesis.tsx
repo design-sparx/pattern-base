@@ -32,6 +32,13 @@ export function Synthesis({
   variant: _variant = "aggregated",
 }: Readonly<SynthesisProps>) {
   const { token } = theme.useToken();
+
+  const confidenceColor = (confidence: number) => {
+    if (confidence >= 0.8) return token.colorSuccess;
+    if (confidence >= 0.5) return token.colorWarning;
+    return token.colorError;
+  };
+
   return (
     <Card
       size="small"
@@ -83,13 +90,7 @@ export function Synthesis({
                     percent={Math.round(insight.confidence * 100)}
                     size="small"
                     style={{ width: 80 }}
-                    strokeColor={
-                      insight.confidence >= 0.8
-                        ? token.colorSuccess
-                        : insight.confidence >= 0.5
-                          ? token.colorWarning
-                          : token.colorError
-                    }
+                    strokeColor={confidenceColor(insight.confidence)}
                   />
                 ) : null}
                 {insight.sourceIds.length > 0 ? (

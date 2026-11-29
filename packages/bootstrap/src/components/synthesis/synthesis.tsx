@@ -15,6 +15,12 @@ const insightTypeBg: Record<string, string> = {
   theme: "info",
 };
 
+function confidenceVariant(confidence: number): string {
+  if (confidence >= 0.8) return "success";
+  if (confidence >= 0.5) return "warning";
+  return "danger";
+}
+
 export function Synthesis({
   sources,
   insights,
@@ -65,13 +71,7 @@ export function Synthesis({
                   <div style={{ width: 80 }}>
                     <ProgressBar
                       now={Math.round(insight.confidence * 100)}
-                      variant={
-                        insight.confidence >= 0.8
-                          ? "success"
-                          : insight.confidence >= 0.5
-                            ? "warning"
-                            : "danger"
-                      }
+                      variant={confidenceVariant(insight.confidence)}
                       style={{ height: 4 }}
                     />
                   </div>

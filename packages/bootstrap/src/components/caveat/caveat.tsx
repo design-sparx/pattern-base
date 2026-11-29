@@ -8,6 +8,11 @@ const severityVariant: Record<string, string> = {
   error: "danger",
 };
 
+const inlineTextTone: Record<string, string> = {
+  error: "danger",
+  warning: "warning",
+};
+
 export function Caveat({
   message,
   variant = "banner",
@@ -19,9 +24,7 @@ export function Caveat({
 }: Readonly<CaveatProps>) {
   if (variant === "inline") {
     return (
-      <span
-        className={`text-${severity === "error" ? "danger" : severity === "warning" ? "warning" : "muted"} small`}
-      >
+      <span className={`text-${inlineTextTone[severity] ?? "muted"} small`}>
         {message}
         {learnMoreUrl ? (
           <a

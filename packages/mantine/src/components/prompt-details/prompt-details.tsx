@@ -2,6 +2,31 @@ import { Anchor, Badge, Card, Group, Stack, Text } from "@mantine/core";
 
 import type { PromptDetailsProps } from "@patternbase/core";
 
+type Detail = PromptDetailsProps["details"][number];
+
+function renderDetailValue(detail: Detail) {
+  if (detail.type === "badge") {
+    return (
+      <Badge size="xs" variant="light">
+        {detail.value}
+      </Badge>
+    );
+  }
+  if (detail.type === "link" && detail.url) {
+    return (
+      <Anchor
+        href={detail.url}
+        target="_blank"
+        size="xs"
+        rel="noopener noreferrer"
+      >
+        {detail.value}
+      </Anchor>
+    );
+  }
+  return <Text size="xs">{detail.value}</Text>;
+}
+
 export function PromptDetails({
   prompt,
   details,
@@ -17,9 +42,11 @@ export function PromptDetails({
           Prompt Details
         </Text>
         <Group gap="xs">
-          {model ? <Badge variant="light" size="sm">
+          {model ? (
+            <Badge variant="light" size="sm">
               {model}
-            </Badge> : null}
+            </Badge>
+          ) : null}
           {tokenCount !== undefined && (
             <Badge variant="light" size="sm" color="gray">
               {tokenCount} tokens
@@ -32,9 +59,11 @@ export function PromptDetails({
         &ldquo;{prompt}&rdquo;
       </Text>
 
-      {timestamp ? <Text size="xs" c="dimmed">
+      {timestamp ? (
+        <Text size="xs" c="dimmed">
           {timestamp.toLocaleString()}
-        </Text> : null}
+        </Text>
+      ) : null}
 
       {details.length > 0 && (
         <Stack gap={4}>
@@ -43,22 +72,7 @@ export function PromptDetails({
               <Text size="xs" c="dimmed">
                 {detail.label}
               </Text>
-              {detail.type === "badge" ? (
-                <Badge size="xs" variant="light">
-                  {detail.value}
-                </Badge>
-              ) : detail.type === "link" && detail.url ? (
-                <Anchor
-                  href={detail.url}
-                  target="_blank"
-                  size="xs"
-                  rel="noopener noreferrer"
-                >
-                  {detail.value}
-                </Anchor>
-              ) : (
-                <Text size="xs">{detail.value}</Text>
-              )}
+              {renderDetailValue(detail)}
             </Group>
           ))}
         </Stack>

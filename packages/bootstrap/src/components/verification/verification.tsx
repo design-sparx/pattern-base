@@ -75,22 +75,21 @@ export function Verification({
                 now={Math.round(claim.confidence * 100)}
                 style={{ height: 6 }}
               />
-              {showSources && claim.source ? (
-                claim.url ? (
-                  <a
-                    href={claim.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="small text-decoration-none"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                    }}
-                  >
-                    Source: {claim.source}
-                  </a>
-                ) : (
-                  <small className="text-muted">Source: {claim.source}</small>
-                )
+              {showSources && claim.source && claim.url ? (
+                <a
+                  href={claim.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="small text-decoration-none"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                  }}
+                >
+                  Source: {claim.source}
+                </a>
+              ) : null}
+              {showSources && claim.source && !claim.url ? (
+                <small className="text-muted">Source: {claim.source}</small>
               ) : null}
             </Stack>
           </ListGroup.Item>
