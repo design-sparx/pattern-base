@@ -1,1 +1,5 @@
-export { PromptDetails } from "./prompt-details";
+export {
+  PromptDetails,
+  PromptDetailsCard,
+  PromptDetailsInline,
+} from "./prompt-details";
