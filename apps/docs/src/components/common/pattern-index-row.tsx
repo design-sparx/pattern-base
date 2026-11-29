@@ -55,9 +55,9 @@ export function PatternIndexRow({
       <span className="flex items-center gap-1.5">
         <span
           className="bg-primary/10 text-primary rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold"
-          title="Ships in all four UI libraries"
+          title="Ships in all three UI libraries"
         >
-          ×4
+          ×3
         </span>
         {shownTags.map((tag) => (
           <Badge

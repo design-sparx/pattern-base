@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lint, type-check, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TURBO_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      # Version comes from the root package.json "packageManager" field.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      # Turborepo 2 writes its local cache to .turbo/cache by default.
+      - name: Cache Turborepo
+        uses: actions/cache@v4
+        with:
+          path: .turbo/cache
+          key: turbo-${{ runner.os }}-${{ github.sha }}
+          restore-keys: |
+            turbo-${{ runner.os }}-
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # Steps run one after another; each fails the job on a non-zero exit.
+      - name: Lint
+        run: pnpm lint
+
+      - name: Type-check
+        run: pnpm type-check
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+  # Installs the generated registry into real apps the way a consumer would:
+  # serve apps/docs/public/r, `shadcn add` into each fixture, type-check it.
+  # Runs after the baseline checks. Fixtures live in fixtures/ and use npm with
+  # their own lockfiles; they are not part of the pnpm workspace.
+  registry-install:
+    name: Registry install smoke test
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TURBO_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate registry
+        run: pnpm --filter @patternbase/docs generate-registry
+
+      - name: Install items into fixture apps and type-check
+        run: node scripts/smoke-test-registry.mjs
+
+      # Negative control: a leftover @patternbase/core import in an item must
+      # make the smoke test fail, otherwise the job above proves nothing.
+      - name: Broken item is caught
+        run: node scripts/smoke-test-registry.mjs --fixture vite-mantine --items citation --poison citation --expect-failure

@@ -126,7 +126,10 @@ const noop = () => {
   /* no-op for demo callbacks */
 };
 
-export const shadcnRegistry: Record<string, React.ComponentType | undefined> = {
+export const shadcnPreviewCatalog: Record<
+  string,
+  React.ComponentType | undefined
+> = {
   "open-input": () => (
     <ShOpenInput
       placeholder="Ask me anything..."

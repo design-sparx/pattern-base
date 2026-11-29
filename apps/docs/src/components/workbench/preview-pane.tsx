@@ -13,6 +13,7 @@ import {
   LazyShadcnSlot,
   preloadInactiveSlots,
 } from "./framework-slots";
+import { InstallPanel } from "./install-panel";
 import { useWorkbench } from "./workbench-context";
 
 import { CodeBlock } from "@/components/preview/code-block";
@@ -20,6 +21,7 @@ import { PreviewErrorBoundary } from "@/components/preview/error-boundary";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
 import { Card, CardContent } from "@/components/ui/card";
+import type { PatternSources } from "@/data/registry-sources";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   Tooltip,
@@ -57,20 +59,15 @@ const pillItem =
 const viewerItem =
   "text-muted-foreground data-[state=on]:bg-primary data-[state=on]:text-primary-foreground rounded-full px-4";
 
-interface Snippets {
-  mantine: string;
-  antd: string;
-  shadcn: string;
-}
-
 interface PreviewPaneProps {
   patternId: string;
-  snippets: Snippets;
+  /** The registry item files per UI library: exactly what the registry installs. */
+  sources: PatternSources;
 }
 
 export function PreviewPane({
   patternId,
-  snippets,
+  sources,
 }: Readonly<PreviewPaneProps>) {
   const { framework, viewport, tab, setFramework, setViewport, setTab } =
     useWorkbench();
@@ -113,17 +110,25 @@ export function PreviewPane({
             type="single"
             value={viewer}
             onValueChange={(value) => {
-              if (value === "code" || value === "preview") setTab(value);
+              if (
+                value === "install" ||
+                value === "source" ||
+                value === "preview"
+              )
+                setTab(value);
             }}
             variant="outline"
             className="w-fit gap-1"
-            aria-label="Preview or code view"
+            aria-label="Preview, install or source view"
           >
             <ToggleGroupItem value="preview" className={viewerItem}>
               Preview
             </ToggleGroupItem>
-            <ToggleGroupItem value="code" className={viewerItem}>
-              Code
+            <ToggleGroupItem value="install" className={viewerItem}>
+              Install
+            </ToggleGroupItem>
+            <ToggleGroupItem value="source" className={viewerItem}>
+              Source
             </ToggleGroupItem>
           </ToggleGroup>
 
@@ -158,13 +163,24 @@ export function PreviewPane({
         </div>
       </div>
 
-      {viewer === "code" ? (
+      {viewer === "install" ? (
         <CardContent className="p-0">
-          <div className="p-4">
-            <CodeBlock
-              code={snippets[framework]}
-              filename={`${patternId}.tsx`}
-            />
+          <InstallPanel
+            patternId={patternId}
+            framework={framework}
+            shown={sources[framework]}
+          />
+        </CardContent>
+      ) : viewer === "source" ? (
+        <CardContent className="p-0">
+          <div className="flex flex-col gap-4 p-4">
+            {sources[framework].files.map((file) => (
+              <CodeBlock
+                key={file.name}
+                code={file.content}
+                filename={file.name}
+              />
+            ))}
           </div>
         </CardContent>
       ) : (
@@ -203,7 +219,7 @@ export function PreviewPane({
             </div>
           </div>
           <p className="text-muted-foreground text-center text-xs">
-            Rendered live from <code>@patternbase/{framework}</code>
+            Rendered live from the same source you copy into your project
           </p>
         </CardContent>
       )}

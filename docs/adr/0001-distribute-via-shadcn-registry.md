@@ -16,3 +16,11 @@ PatternBase ships no npm packages. Developers copy implementations into their ow
 - **Items are named `<pattern>-<ui library>`** (e.g. `citation-mantine`). The registry is listed in shadcn's directory as `@patternbase` at launch.
 - **Installed code never updates itself.** Each pattern page carries a changelog and documents `add --diff` and `add --overwrite`.
 - **The Netlify URL is permanent.** If a custom domain is added later, the Netlify URLs must keep working through redirects.
+
+## Addendum: antd and Mantine are copy-paste on the docs site
+
+The copy-paste fallback above is now the advertised path for antd and Mantine. Putting `npx shadcn` in front of a Mantine or Ant Design user is poor developer experience: it brands the install around a library they do not use and implies they need shadcn/ui. So:
+
+- The docs site shows no shadcn command, flag or mention to antd and Mantine users. Their Install tab shows an `npm install` of exactly the item's declared `dependencies`, then tells them to copy the files from the Source tab into `src/components/patternbase/<pattern>/` (movable), with a Copy all files button. Mantine setup notes (`MantineProvider`, `styles.css`, dropzone styles) stay.
+- Updating is manual for them: read Recent changes, compare the Source tab with their copy, re-copy changed files. `--diff` and `--overwrite` apply to shadcn/ui only.
+- The universal antd and Mantine items are still generated and smoke-tested. They are the single source of the Source tab files and dependencies and a compile guard for the generated code, but they are not advertised. shadcn/ui keeps the shadcn command.

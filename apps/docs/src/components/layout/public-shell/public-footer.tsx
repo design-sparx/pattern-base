@@ -34,7 +34,7 @@ export function PublicFooter() {
           </Link>
           <p className="text-muted-foreground mt-4 max-w-xs text-sm leading-relaxed">
             An open-source React component library codifying 54 AI UX patterns
-            into production-ready components for four UI libraries.
+            into production-ready components for three UI libraries.
           </p>
         </div>
 

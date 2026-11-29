@@ -46,6 +46,10 @@ describe("parseWorkbenchParams", () => {
     });
   });
 
+  it("maps the legacy tab=code link to the source tab", () => {
+    expect(parseWorkbenchParams(sp("tab=code")).tab).toBe("source");
+  });
+
   it("falls back per-key when a key is missing", () => {
     const result = parseWorkbenchParams(sp("fw=antd"));
     expect(result.framework).toBe("antd");
@@ -69,10 +73,10 @@ describe("buildWorkbenchQuery", () => {
     expect(
       buildWorkbenchQuery({
         framework: "shadcn",
-        tab: "code",
+        tab: "source",
         viewport: "desktop",
       }),
-    ).toBe("fw=shadcn&tab=code");
+    ).toBe("fw=shadcn&tab=source");
     expect(
       buildWorkbenchQuery({
         framework: "mantine",
@@ -94,8 +98,9 @@ describe("buildWorkbenchQuery", () => {
 });
 
 describe("tabToViewer", () => {
-  it("maps code to code and everything else to preview", () => {
-    expect(tabToViewer("code")).toBe("code");
+  it("maps install and source to themselves and everything else to preview", () => {
+    expect(tabToViewer("install")).toBe("install");
+    expect(tabToViewer("source")).toBe("source");
     expect(tabToViewer("preview")).toBe("preview");
     expect(tabToViewer("props")).toBe("preview");
     expect(tabToViewer("docs")).toBe("preview");

@@ -5,14 +5,14 @@ import { Badge } from "@/components/ui/badge";
 export const metadata: Metadata = {
   title: "Privacy Policy | PatternBase",
   description:
-    "How PatternBase handles data on the documentation site and in its open-source packages.",
+    "How PatternBase handles data on the documentation site and in the open-source pattern code.",
   alternates: {
     canonical: "/privacy",
   },
   openGraph: {
     title: "Privacy Policy | PatternBase",
     description:
-      "How PatternBase handles data on the documentation site and in its open-source packages.",
+      "How PatternBase handles data on the documentation site and in the open-source pattern code.",
     url: "/privacy",
     siteName: "PatternBase",
     locale: "en_US",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Privacy Policy | PatternBase",
     description:
-      "How PatternBase handles data on the documentation site and in its open-source packages.",
+      "How PatternBase handles data on the documentation site and in the open-source pattern code.",
   },
 };
 
@@ -44,11 +44,8 @@ export default function PrivacyPage() {
           <h2 className="text-xl font-semibold tracking-tight">Overview</h2>
           <p className="text-muted-foreground mt-3 leading-relaxed">
             PatternBase is an open-source project. This policy covers the
-            documentation website at patternbase.dev and the{" "}
-            <code className="bg-muted rounded px-1.5 py-0.5 text-sm">
-              @patternbase/*
-            </code>{" "}
-            npm packages.
+            documentation website at patternbase.dev and the pattern code you
+            copy into your own projects.
           </p>
         </section>
 
@@ -69,11 +66,11 @@ export default function PrivacyPage() {
 
         <section>
           <h2 className="text-xl font-semibold tracking-tight">
-            Information the npm packages collect
+            Information the pattern code collects
           </h2>
           <p className="text-muted-foreground mt-3 leading-relaxed">
-            The PatternBase packages are UI components only. They run inside
-            your application and do not transmit data back to PatternBase, the
+            PatternBase patterns are UI components only. They run inside your
+            application and do not transmit data back to PatternBase, the
             authors, or any third-party server. Any data your application
             handles remains under your control and subject to your own privacy
             practices.

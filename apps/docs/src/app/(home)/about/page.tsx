@@ -10,13 +10,13 @@ const totalCategories = String(categories.length);
 
 export const metadata: Metadata = {
   title: "About | PatternBase",
-  description: `PatternBase codifies ${totalPatterns} AI UX patterns from shapeof.ai into production-ready, copy-paste React components for Bootstrap, Ant Design, Mantine, and shadcn/ui.`,
+  description: `PatternBase codifies ${totalPatterns} AI UX patterns from shapeof.ai into production-ready, copy-paste React components for Mantine, Ant Design, and shadcn/ui.`,
   alternates: {
     canonical: "/about",
   },
   openGraph: {
     title: "About | PatternBase",
-    description: `PatternBase codifies ${totalPatterns} AI UX patterns from shapeof.ai into production-ready React components across four UI libraries.`,
+    description: `PatternBase codifies ${totalPatterns} AI UX patterns from shapeof.ai into production-ready React components across three UI libraries.`,
     url: "/about",
     siteName: "PatternBase",
     locale: "en_US",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "About | PatternBase",
-    description: `PatternBase codifies ${totalPatterns} AI UX patterns from shapeof.ai into production-ready React components across four UI libraries.`,
+    description: `PatternBase codifies ${totalPatterns} AI UX patterns from shapeof.ai into production-ready React components across three UI libraries.`,
   },
 };
 
@@ -42,8 +42,8 @@ export default function AboutPage() {
         <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed">
           PatternBase is an open-source React component library that turns
           shapeof.ai&apos;s taxonomy of AI product UX into {totalPatterns}{" "}
-          ready-to-use interaction patterns, each implemented for Bootstrap, Ant
-          Design, Mantine, and shadcn/ui.
+          ready-to-use interaction patterns, each implemented for Mantine, Ant
+          Design, and shadcn/ui.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Button size="lg" className="rounded-full" asChild>
@@ -58,18 +58,15 @@ export default function AboutPage() {
             What it is
           </Badge>
           <h2 className="text-2xl font-semibold tracking-tight">
-            One typed interface, four UI libraries
+            One typed interface, three UI libraries
           </h2>
           <p className="text-muted-foreground mt-4 max-w-2xl leading-relaxed">
-            Every pattern ships as a self-contained, fully typed React
-            component. The prop interface is defined once in{" "}
-            <code className="bg-muted rounded px-1.5 py-0.5 text-sm">
-              @patternbase/core
-            </code>{" "}
-            and implemented identically across four framework packages — so you
-            can switch UI stacks without rewriting your AI features. Patterns
-            build on each library&apos;s own primitives, inheriting your theme,
-            tokens, and design system instead of fighting them.
+            Every pattern is a self-contained, fully typed React component you
+            copy into your project and own. The prop interface is defined once
+            and implemented identically for each UI library — so you can switch
+            UI stacks without rewriting your AI features. Patterns build on each
+            library&apos;s own primitives, inheriting your theme, tokens, and
+            design system instead of fighting them.
           </p>
         </div>
       </section>

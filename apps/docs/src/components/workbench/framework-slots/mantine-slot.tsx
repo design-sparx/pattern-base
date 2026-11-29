@@ -6,7 +6,7 @@ import { useTheme } from "next-themes";
 import { darkTokens, lightTokens } from "@patternbase/core";
 import { getMantineTheme } from "@patternbase/mantine";
 
-import { mantineRegistry } from "@/lib/registry/mantine";
+import { mantinePreviewCatalog } from "@/lib/preview-catalog/mantine";
 
 interface SlotProps {
   patternId: string;
@@ -15,7 +15,7 @@ interface SlotProps {
 export function MantineSlot({ patternId }: SlotProps) {
   const { resolvedTheme } = useTheme();
   const colorScheme = resolvedTheme === "dark" ? "dark" : "light";
-  const Component = mantineRegistry[patternId];
+  const Component = mantinePreviewCatalog[patternId];
   if (!Component) return null;
   const tokens = colorScheme === "dark" ? darkTokens : lightTokens;
 

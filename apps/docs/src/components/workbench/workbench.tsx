@@ -11,16 +11,13 @@ import {
   type RelatedPatternLink,
 } from "@/components/preview/docs-card";
 import { PropsTable } from "@/components/preview/props-table";
+import type { PatternSources } from "@/data/registry-sources";
 import type { PatternExplanation } from "@/data/pattern-explanations";
 import type { PropDefinition } from "@/data/props-data";
 
 interface WorkbenchProps {
   patternId: string;
-  snippets: {
-    mantine: string;
-    antd: string;
-    shadcn: string;
-  };
+  sources: PatternSources;
   explanation?: PatternExplanation | null;
   propDefinitions?: PropDefinition[];
   relatedLinks?: readonly RelatedPatternLink[];
@@ -28,7 +25,7 @@ interface WorkbenchProps {
 
 export function Workbench({
   patternId,
-  snippets,
+  sources,
   explanation,
   propDefinitions,
   relatedLinks,
@@ -38,7 +35,7 @@ export function Workbench({
       <WorkbenchProvider>
         <WorkbenchContent
           patternId={patternId}
-          snippets={snippets}
+          sources={sources}
           explanation={explanation}
           propDefinitions={propDefinitions}
           relatedLinks={relatedLinks}
@@ -63,7 +60,7 @@ function WorkbenchContent(props: WorkbenchProps) {
   return (
     <div className="flex flex-col gap-4">
       <div className="min-w-0">
-        <PreviewPane patternId={props.patternId} snippets={props.snippets} />
+        <PreviewPane patternId={props.patternId} sources={props.sources} />
       </div>
 
       {(props.propDefinitions?.length ?? props.explanation) ? (

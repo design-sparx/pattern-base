@@ -8,6 +8,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { PatternUpdates } from "./_components/pattern-updates";
+
 import type { RelatedPatternLink } from "@/components/preview/docs-card";
 import { DocsCard } from "@/components/preview/docs-card";
 import { PropsTable } from "@/components/preview/props-table";
@@ -26,7 +28,7 @@ import { PreviewSection } from "@/components/workbench/preview-section";
 import { patternExplanations } from "@/data/pattern-explanations";
 import { getCategoryById, getPatternBySlug, patterns } from "@/data/patterns";
 import { propsData } from "@/data/props-data";
-import { codeSnippets } from "@/data/snippet-templates";
+import { registrySources } from "@/data/registry-sources";
 import { getCategoryIcon } from "@/lib/category-icons";
 
 function getRecordEntry<T>(
@@ -81,7 +83,7 @@ export default async function PatternPage({
   const next =
     currentIndex < patterns.length - 1 ? patterns[currentIndex + 1] : null;
 
-  const snippets = getRecordEntry(codeSnippets, pattern.id);
+  const sources = getRecordEntry(registrySources, pattern.id);
   const explanation = getRecordEntry(patternExplanations, pattern.id);
   const propDefinitions = getRecordEntry(propsData, pattern.id);
 
@@ -97,6 +99,7 @@ export default async function PatternPage({
   const tocItems = [
     { id: "overview", label: "Overview" },
     { id: "demo", label: "Interactive Demo" },
+    { id: "updates", label: "Updates" },
     ...(propDefinitions?.length ? [{ id: "props", label: "Props" }] : []),
     ...(explanation ? [{ id: "docs", label: "Docs" }] : []),
   ];
@@ -155,19 +158,24 @@ export default async function PatternPage({
           </section>
 
           {/* Interactive Demo */}
-          {!snippets ? (
+          {!sources ? (
             <p className="text-red-600 dark:text-red-400">
-              Snippet generation missing for {`"${pattern.id}"`} — run{" "}
+              Registry sources missing for {`"${pattern.id}"`} — run{" "}
               <code className="bg-muted rounded px-1.5 py-0.5 text-xs">
-                pnpm generate-snippets
+                pnpm generate-registry
               </code>
               .
             </p>
           ) : (
             <section id="demo" className="scroll-mt-24">
-              <PreviewSection patternId={pattern.id} snippets={snippets} />
+              <PreviewSection patternId={pattern.id} sources={sources} />
             </section>
           )}
+
+          {/* Changelog and update guidance, beneath the Install/Source tabs */}
+          <section id="updates" className="scroll-mt-24">
+            <PatternUpdates patternId={pattern.id} />
+          </section>
 
           {/* Props */}
           {propDefinitions?.length ? (
