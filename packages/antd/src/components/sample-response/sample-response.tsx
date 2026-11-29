@@ -1,5 +1,6 @@
 import { CheckOutlined, EyeOutlined, ReloadOutlined } from "@ant-design/icons";
 import { Button, Card, Space, Spin, Typography } from "antd";
+import type { ReactNode } from "react";
 
 import type { SampleResponseProps } from "@patternbase/core";
 
@@ -31,6 +32,24 @@ export function SampleResponse({
         </Space>
         {sample ? <Text type="secondary">{sample}</Text> : null}
       </Space>
+    );
+  }
+
+  let body: ReactNode;
+  if (isGenerating) {
+    body = (
+      <Space>
+        <Spin size="small" />
+        <Text type="secondary">Generating sample...</Text>
+      </Space>
+    );
+  } else if (sample) {
+    body = <Paragraph style={{ marginBottom: 0 }}>{sample}</Paragraph>;
+  } else {
+    body = (
+      <Text type="secondary">
+        Generate a short preview response before running the full output.
+      </Text>
     );
   }
 
@@ -77,18 +96,7 @@ export function SampleResponse({
           Prompt: {prompt}
         </Paragraph>
       ) : null}
-      {isGenerating ? (
-        <Space>
-          <Spin size="small" />
-          <Text type="secondary">Generating sample...</Text>
-        </Space>
-      ) : sample ? (
-        <Paragraph style={{ marginBottom: 0 }}>{sample}</Paragraph>
-      ) : (
-        <Text type="secondary">
-          Generate a short preview response before running the full output.
-        </Text>
-      )}
+      {body}
     </Card>
   );
 }

@@ -19,6 +19,53 @@ export function Madlibs({
     return acc.replace(new RegExp(`\\{\\{${v.id}\\}\\}`, "g"), val);
   }, template);
 
+  const renderControl = (v: MadlibsProps["variables"][number]) => {
+    const value = values[v.id] ?? v.defaultValue ?? "";
+    if (v.type === "select" && v.options) {
+      return (
+        <Form.Select
+          size="sm"
+          value={value}
+          onChange={(e) => {
+            onChange(v.id, e.target.value);
+          }}
+        >
+          <option value="">{v.placeholder ?? "Select..."}</option>
+          {v.options.map((opt) => (
+            <option key={opt.value} value={opt.value}>
+              {opt.label}
+            </option>
+          ))}
+        </Form.Select>
+      );
+    }
+    if (v.type === "textarea") {
+      return (
+        <Form.Control
+          as="textarea"
+          rows={2}
+          size="sm"
+          placeholder={v.placeholder}
+          value={value}
+          onChange={(e) => {
+            onChange(v.id, e.target.value);
+          }}
+        />
+      );
+    }
+    return (
+      <Form.Control
+        size="sm"
+        type={v.type === "number" ? "number" : "text"}
+        placeholder={v.placeholder}
+        value={value}
+        onChange={(e) => {
+          onChange(v.id, e.target.value);
+        }}
+      />
+    );
+  };
+
   return (
     <Card>
       <Card.Body>
@@ -30,43 +77,7 @@ export function Madlibs({
               {v.label}
               {v.required ? <span className="text-danger"> *</span> : null}
             </Form.Label>
-            {v.type === "select" && v.options ? (
-              <Form.Select
-                size="sm"
-                value={values[v.id] ?? v.defaultValue ?? ""}
-                onChange={(e) => {
-                  onChange(v.id, e.target.value);
-                }}
-              >
-                <option value="">{v.placeholder ?? "Select..."}</option>
-                {v.options.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </Form.Select>
-            ) : v.type === "textarea" ? (
-              <Form.Control
-                as="textarea"
-                rows={2}
-                size="sm"
-                placeholder={v.placeholder}
-                value={values[v.id] ?? v.defaultValue ?? ""}
-                onChange={(e) => {
-                  onChange(v.id, e.target.value);
-                }}
-              />
-            ) : (
-              <Form.Control
-                size="sm"
-                type={v.type === "number" ? "number" : "text"}
-                placeholder={v.placeholder}
-                value={values[v.id] ?? v.defaultValue ?? ""}
-                onChange={(e) => {
-                  onChange(v.id, e.target.value);
-                }}
-              />
-            )}
+            {renderControl(v)}
           </Form.Group>
         ))}
         {showPreview ? (

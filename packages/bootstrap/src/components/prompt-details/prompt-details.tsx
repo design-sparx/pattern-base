@@ -2,6 +2,25 @@ import { Badge, Card } from "react-bootstrap";
 
 import type { PromptDetailsProps } from "@patternbase/core";
 
+type Detail = PromptDetailsProps["details"][number];
+
+function renderDetailValue(d: Detail) {
+  if (d.type === "badge") return <Badge bg="info">{d.value}</Badge>;
+  if (d.type === "link" && d.url) {
+    return (
+      <a
+        href={d.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="small"
+      >
+        {d.value}
+      </a>
+    );
+  }
+  return <small>{d.value}</small>;
+}
+
 export function PromptDetails({
   prompt,
   details,
@@ -29,20 +48,7 @@ export function PromptDetails({
       {details.map((d) => (
         <div key={d.id} className="d-flex mb-1 gap-2">
           <small className="text-muted fw-semibold">{d.label}:</small>
-          {d.type === "badge" ? (
-            <Badge bg="info">{d.value}</Badge>
-          ) : d.type === "link" && d.url ? (
-            <a
-              href={d.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="small"
-            >
-              {d.value}
-            </a>
-          ) : (
-            <small>{d.value}</small>
-          )}
+          {renderDetailValue(d)}
         </div>
       ))}
     </div>

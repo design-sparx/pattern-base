@@ -1,6 +1,22 @@
 import { ActionIcon, Group, Tooltip } from "@mantine/core";
 
+import type { ReactNode } from "react";
+
 import type { InlineActionProps } from "@patternbase/core";
+
+function getActionColor(type: string | undefined): string {
+  if (type === "danger") return "red";
+  if (type === "primary") return "violet";
+  return "gray";
+}
+
+function renderIcon(icon: ReactNode, iconSize: number): ReactNode {
+  if (typeof icon === "string") {
+    return <span style={{ fontSize: iconSize }}>{icon}</span>;
+  }
+  if (icon) return icon;
+  return <span style={{ fontSize: iconSize }}>·</span>;
+}
 
 export function InlineAction({
   actions,
@@ -16,21 +32,13 @@ export function InlineAction({
         <Tooltip key={action.id} label={action.label} withArrow>
           <ActionIcon
             variant={action.type === "primary" ? "light" : "subtle"}
-            color={
-              action.type === "danger" ? "red"
-              : action.type === "primary" ? "violet"
-              : "gray"
-            }
+            color={getActionColor(action.type)}
             size={actionIconSize}
-            onClick={() => { onAction(action.id); }}
+            onClick={() => {
+              onAction(action.id);
+            }}
           >
-            {typeof action.icon === "string" ? (
-              <span style={{ fontSize: iconSize }}>{action.icon}</span>
-            ) : action.icon ? (
-              action.icon
-            ) : (
-              <span style={{ fontSize: iconSize }}>·</span>
-            )}
+            {renderIcon(action.icon, iconSize)}
           </ActionIcon>
         </Tooltip>
       ))}

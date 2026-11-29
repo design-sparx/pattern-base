@@ -48,7 +48,8 @@ export function Expand({
         {displayContent}
         {isExpanding ? (
           <Spinner animation="border" size="sm" className="ms-1" />
-        ) : !expanded ? (
+        ) : null}
+        {!isExpanding && !expanded ? (
           <Button
             variant="link"
             size="sm"
@@ -69,9 +70,8 @@ export function Expand({
     <div>
       {title ? <h6>{title}</h6> : null}
       <p className="small">{displayContent}</p>
-      {isExpanding ? (
-        <Spinner animation="border" size="sm" />
-      ) : !expanded ? (
+      {isExpanding ? <Spinner animation="border" size="sm" /> : null}
+      {!isExpanding && !expanded ? (
         <Button
           variant="outline-primary"
           size="sm"

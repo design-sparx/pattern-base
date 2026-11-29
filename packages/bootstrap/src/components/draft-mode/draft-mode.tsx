@@ -34,7 +34,7 @@ export function DraftMode({
             <div>
               <div className="d-flex align-items-center gap-2">
                 <strong className="small">
-                  {draft.label ?? `Draft ${draft.number}`}
+                  {draft.label ?? `Draft ${String(draft.number)}`}
                 </strong>
                 {activeDraftId === draft.id ? (
                   <Badge bg="primary">Active</Badge>
