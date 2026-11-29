@@ -1230,4 +1230,55 @@ export const propsData: Record<string, PropDefinition[]> = {
       description: "Called when the user picks a follow-up",
     },
   ],
+  "chat-assistant": [
+    {
+      name: "conversations",
+      type: "ChatAssistantConversation[]",
+      description: "The conversations listed in the sidebar",
+    },
+    {
+      name: "activeConversationId",
+      type: "string",
+      default: "undefined",
+      description: "The conversation shown in the thread",
+    },
+    {
+      name: "onSelectConversation",
+      type: "(conversationId: string) => void",
+      description: "Called when the user picks a conversation",
+    },
+    {
+      name: "onNewConversation",
+      type: "() => void",
+      description: "Called when the user starts a new chat",
+    },
+    {
+      name: "messages",
+      type: "ChatAssistantMessage[]",
+      description:
+        "The thread. Assistant messages carry the data for their Chat response block. While it is empty the welcome shows instead",
+    },
+    {
+      name: "welcome",
+      type: "ChatWelcomeProps",
+      description:
+        "Props for the Chat welcome block shown before the first message",
+    },
+    {
+      name: "composer",
+      type: "ChatComposerProps",
+      description:
+        "Props for the Chat composer block: prompt, files, mode, model and onSend",
+    },
+    {
+      name: "onRegenerate",
+      type: "(messageId: string) => void",
+      description: "Called when the user asks for another answer to a message",
+    },
+    {
+      name: "onSelectFollowUp",
+      type: "(messageId: string, followUp: FollowUpItem) => void",
+      description: "Called when the user picks a follow-up under a message",
+    },
+  ],
 };

@@ -1,6 +1,10 @@
 "use client";
 
-import { IconLayoutGrid, IconStack2 } from "@tabler/icons-react";
+import {
+  IconLayoutDashboard,
+  IconLayoutGrid,
+  IconStack2,
+} from "@tabler/icons-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -15,7 +19,13 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
-import { blocks, getBlocksByUseCase, getVisibleUseCases } from "@/data/blocks";
+import {
+  blocks,
+  getBlocksByUseCase,
+  getUseCaseById,
+  getVisibleUseCases,
+  screens,
+} from "@/data/blocks";
 import { categories, getPatternsByCategory } from "@/data/patterns";
 import { getCategoryIcon } from "@/lib/category-icons";
 
@@ -24,7 +34,48 @@ export function SidebarNav() {
     <>
       <PatternsNav />
       <BlocksNav />
+      <ScreensNav />
     </>
+  );
+}
+
+function ScreensNav() {
+  const pathname = usePathname();
+
+  return (
+    <SidebarGroup>
+      <SidebarGroupLabel>Screens</SidebarGroupLabel>
+      <SidebarMenu>
+        <SidebarMenuItem>
+          <SidebarMenuButton
+            asChild
+            isActive={pathname === "/screens"}
+            tooltip="All screens"
+          >
+            <Link href="/screens">
+              <IconLayoutDashboard />
+              <span>All screens</span>
+              <SidebarMenuBadge>{screens.length}</SidebarMenuBadge>
+            </Link>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+
+        {screens.map((screen) => (
+          <SidebarMenuItem key={screen.slug}>
+            <SidebarMenuButton
+              asChild
+              isActive={pathname === `/screens/${screen.slug}`}
+              tooltip={screen.name}
+            >
+              <Link href={`/screens/${screen.slug}`}>
+                <span aria-hidden>{getUseCaseById(screen.useCase)?.icon}</span>
+                <span>{screen.name}</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        ))}
+      </SidebarMenu>
+    </SidebarGroup>
   );
 }
 

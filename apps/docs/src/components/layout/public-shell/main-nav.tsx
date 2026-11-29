@@ -22,6 +22,7 @@ import {
   isHomePath,
   isPatternsPath,
   isResourcePath,
+  isScreensPath,
 } from "@/lib/public-shell";
 
 export function MainNav() {
@@ -101,6 +102,14 @@ export function MainNav() {
               ))}
             </ul>
           </NavigationMenuContent>
+        </NavigationMenuItem>
+
+        <NavigationMenuItem>
+          <NavigationMenuLink active={isScreensPath(pathname)} asChild>
+            <Link href="/screens" className={navigationMenuTriggerStyle()}>
+              Screens
+            </Link>
+          </NavigationMenuLink>
         </NavigationMenuItem>
 
         {resources.map((res) => (

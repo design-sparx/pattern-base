@@ -8,6 +8,7 @@ import {
   isBlocksPath,
   isHomePath,
   isPatternsPath,
+  isScreensPath,
 } from "@/lib/public-shell";
 
 describe("public shell nav helpers", () => {
@@ -59,5 +60,12 @@ describe("public shell nav helpers", () => {
     expect(isBlocksPath("/blocks/chat-composer")).toBe(true);
     expect(isBlocksPath("/blocks/use-case/agent")).toBe(true);
     expect(isBlocksPath("/patterns")).toBe(false);
+  });
+
+  it("isScreensPath matches any screens route", () => {
+    expect(isScreensPath("/screens")).toBe(true);
+    expect(isScreensPath("/screens/chat-assistant")).toBe(true);
+    expect(isScreensPath("/blocks")).toBe(false);
+    expect(isScreensPath("/screenshots")).toBe(false);
   });
 });

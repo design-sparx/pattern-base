@@ -8,6 +8,7 @@ import {
   getBlocksUsingPattern,
   getScreenBySlug,
   getScreenPatterns,
+  getScreenSearchText,
   getScreensByUseCase,
   getScreensUsingBlock,
   getUseCaseById,
@@ -136,6 +137,14 @@ describe("screens", () => {
       "chat-assistant",
     ]);
     expect(getScreensUsingBlock("nope")).toEqual([]);
+  });
+
+  it("matches a screen by name, description and use case name", () => {
+    const screen = getScreenBySlug("chat-assistant");
+    if (!screen) throw new Error("chat-assistant screen is not declared");
+    const text = getScreenSearchText(screen).toLowerCase();
+    expect(text).toContain("chat assistant");
+    expect(text).toContain(screen.description.toLowerCase());
   });
 
   it("lists every pattern of the screen's blocks once, in block order, with its block", () => {

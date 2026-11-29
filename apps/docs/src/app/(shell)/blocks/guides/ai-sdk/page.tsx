@@ -183,6 +183,18 @@ export default function AiSdkGuidePage() {
                 Import paths assume the installed layout{" "}
                 <code>components/patternbase/blocks/&lt;slug&gt;/</code>.
               </p>
+              <p>
+                The{" "}
+                <Link href="/screens/chat-assistant">
+                  Chat assistant screen
+                </Link>{" "}
+                takes the same data in one prop object: pass the composer props
+                to <code>composer</code>, and the answer fields (
+                <code>steps</code>, <code>citations</code>, <code>caveat</code>,{" "}
+                <code>followUps</code>) on each assistant message. Its{" "}
+                <code>onRegenerate</code> and <code>onSelectFollowUp</code>{" "}
+                callbacks also receive the message id.
+              </p>
             </CardContent>
           </Card>
         </section>

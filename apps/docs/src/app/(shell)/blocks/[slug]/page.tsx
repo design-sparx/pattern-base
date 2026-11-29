@@ -4,8 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { ItemUpdates } from "@/components/preview/item-updates";
+import { PatternCardList } from "@/components/preview/pattern-cards";
 import { PropsTable } from "@/components/preview/props-table";
 import { TableOfContents } from "@/components/preview/table-of-contents";
+import { UsedInScreens } from "@/components/preview/used-in-screens";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -15,12 +17,16 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { PreviewSection } from "@/components/workbench/preview-section";
-import type { UsedPattern } from "@/components/workbench/used-patterns";
-import { blocks, getBlockBySlug, getUseCaseById } from "@/data/blocks";
+import type { UsedItem } from "@/components/workbench/used-items";
+import {
+  blocks,
+  getBlockBySlug,
+  getScreensUsingBlock,
+  getUseCaseById,
+} from "@/data/blocks";
 import { getCategoryById, getPatternBySlug } from "@/data/patterns";
 import { propsData } from "@/data/props-data";
 import { registrySources } from "@/data/registry-sources";
-import { getCategoryIcon } from "@/lib/category-icons";
 
 interface BlockPageParams {
   params: Promise<{ slug: string }>;
@@ -53,14 +59,15 @@ export default async function BlockPage({ params }: Readonly<BlockPageParams>) {
 
   const useCase = getUseCaseById(block.useCase);
   const sources = registrySources[block.slug];
-  const propDefinitions = propsData[block.slug];
+  const propDefinitions = propsData[block.slug] ?? [];
+  const usedInScreens = getScreensUsingBlock(block.slug);
 
   const patternsUsed = block.patterns.flatMap(({ id, role }) => {
     const pattern = getPatternBySlug(id);
     const category = pattern && getCategoryById(pattern.category);
     return pattern && category ? [{ pattern, category, role }] : [];
   });
-  const usedPatterns: UsedPattern[] = patternsUsed.map(
+  const usedPatterns: UsedItem[] = patternsUsed.map(
     ({ pattern, category }) => ({
       id: pattern.id,
       name: pattern.name,
@@ -72,6 +79,9 @@ export default async function BlockPage({ params }: Readonly<BlockPageParams>) {
     { id: "overview", label: "Overview" },
     { id: "demo", label: "Interactive Demo" },
     { id: "patterns-used", label: "Patterns used" },
+    ...(usedInScreens.length
+      ? [{ id: "used-in-screens", label: "Used in screens" }]
+      : []),
     { id: "updates", label: "Updates" },
     ...(propDefinitions.length ? [{ id: "props", label: "Props" }] : []),
     { id: "ai-sdk", label: "AI SDK guide" },
@@ -116,7 +126,7 @@ export default async function BlockPage({ params }: Readonly<BlockPageParams>) {
               <PreviewSection
                 patternId={block.slug}
                 sources={sources}
-                usedPatterns={usedPatterns}
+                composition={{ kind: "block", patterns: usedPatterns }}
               />
             </section>
           )}
@@ -130,44 +140,19 @@ export default async function BlockPage({ params }: Readonly<BlockPageParams>) {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <ul className="grid gap-3 md:grid-cols-2">
-                  {patternsUsed.map(({ pattern, category, role }) => {
-                    const Icon = getCategoryIcon(category.id);
-                    return (
-                      <li key={pattern.id}>
-                        <Link
-                          href={`/patterns/${category.id}/${pattern.slug}`}
-                          className="hover:border-primary group flex h-full items-start gap-3 rounded-lg border p-3 no-underline transition-colors"
-                        >
-                          <div className="border-border flex size-9 shrink-0 items-center justify-center rounded-lg border">
-                            <Icon size={18} />
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <div className="text-foreground flex items-center gap-1 text-sm font-medium">
-                              {pattern.name}
-                              <IconChevronRight
-                                size={14}
-                                className="transition-transform group-hover:translate-x-0.5"
-                              />
-                            </div>
-                            <div className="text-muted-foreground text-xs">
-                              {category.name}
-                            </div>
-                            <p className="text-muted-foreground mt-1 text-sm">
-                              {role}
-                            </p>
-                          </div>
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
+                <PatternCardList entries={patternsUsed} />
               </CardContent>
             </Card>
           </section>
 
+          {usedInScreens.length ? (
+            <section id="used-in-screens" className="scroll-mt-24">
+              <UsedInScreens screens={usedInScreens} />
+            </section>
+          ) : null}
+
           <section id="updates" className="scroll-mt-24">
-            <ItemUpdates itemSlug={block.slug} />
+            <ItemUpdates itemSlug={block.slug} kind="block" />
           </section>
 
           {propDefinitions.length ? (

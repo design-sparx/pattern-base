@@ -23,6 +23,7 @@ import {
   isHomePath,
   isPatternsPath,
   isResourcePath,
+  isScreensPath,
 } from "@/lib/public-shell";
 
 const navItem =
@@ -120,6 +121,15 @@ export function MobileNav() {
                 </Link>
               </DrawerClose>
             ))}
+
+            <DrawerClose asChild>
+              <Link
+                href="/screens"
+                className={linkClass(isScreensPath(pathname))}
+              >
+                Screens
+              </Link>
+            </DrawerClose>
           </nav>
 
           <p className="text-muted-foreground px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider">

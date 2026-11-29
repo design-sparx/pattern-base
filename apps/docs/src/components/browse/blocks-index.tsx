@@ -11,6 +11,7 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -25,6 +26,7 @@ import {
   blocks,
   filterBlocks,
   getBlocksByUseCase,
+  getScreensByUseCase,
   getVisibleUseCases,
   type BlockMeta,
   type UseCase,
@@ -89,6 +91,7 @@ function UseCaseGroup({
 }) {
   if (matches.length === 0) return null;
   const total = getBlocksByUseCase(useCase.id).length;
+  const composedInto = getScreensByUseCase(useCase.id);
 
   return (
     <Card size="sm" className="rounded-2xl">
@@ -125,6 +128,20 @@ function UseCaseGroup({
           <BlockCard key={block.slug} block={block} />
         ))}
       </CardContent>
+      {composedInto.length > 0 ? (
+        <CardFooter className="flex flex-wrap gap-x-4 gap-y-1">
+          {composedInto.map((screen) => (
+            <Link
+              key={screen.slug}
+              href={`/screens/${screen.slug}`}
+              className="text-primary hover:text-primary/85 flex items-center gap-1 text-sm font-semibold no-underline transition-colors"
+            >
+              Composed into the {screen.name} screen
+              <span aria-hidden>→</span>
+            </Link>
+          ))}
+        </CardFooter>
+      ) : null}
     </Card>
   );
 }

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { blocks } from "@/data/blocks";
+import { blocks, screens } from "@/data/blocks";
 import { categories, patterns } from "@/data/patterns";
 
 const BASE_URL = "https://patternbase.dev";
@@ -63,5 +63,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticPages, ...categoryPages, ...patternPages, ...blockPages];
+  const screenPages: MetadataRoute.Sitemap = [
+    `${BASE_URL}/screens`,
+    ...screens.map((s) => `${BASE_URL}/screens/${s.slug}`),
+  ].map((url) => ({
+    url,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
+  }));
+
+  return [
+    ...staticPages,
+    ...categoryPages,
+    ...patternPages,
+    ...blockPages,
+    ...screenPages,
+  ];
 }

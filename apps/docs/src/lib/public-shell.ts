@@ -47,6 +47,10 @@ export function isBlocksPath(pathname: string): boolean {
   return pathname.startsWith("/blocks");
 }
 
+export function isScreensPath(pathname: string): boolean {
+  return pathname === "/screens" || pathname.startsWith("/screens/");
+}
+
 export function getNavResources(): PublicNavResource[] {
   return [
     {

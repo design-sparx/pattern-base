@@ -1,9 +1,10 @@
+import { useState } from "react";
+
 import type {
   ChatAssistantConversation,
   ChatAssistantMessage,
   ChatAssistantProps,
 } from "@patternbase/core";
-import { useState } from "react";
 
 import { useChatComposerDemo } from "./chat-composer-demo";
 import { useChatWelcomeDemo } from "./chat-welcome-demo";

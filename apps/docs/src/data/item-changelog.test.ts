@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 
 import { getItemChangelog, itemChangelog } from "./item-changelog";
 
-import { blocks } from "@/data/blocks";
+import { blocks, screens } from "@/data/blocks";
 import { patterns } from "@/data/patterns";
 import { FRAMEWORKS } from "@/lib/workbench-params";
 
@@ -30,10 +30,11 @@ describe("item changelog source", () => {
   });
 
   it("is keyed only by real item slugs", () => {
-    // Patterns, blocks and (once declared) screens share one slug space.
+    // Patterns, blocks and screens share one slug space.
     const slugs = new Set([
       ...patterns.map((p) => p.id),
       ...blocks.map((b) => b.slug),
+      ...screens.map((s) => s.slug),
     ]);
     for (const [id] of entries) {
       expect(slugs.has(id), `unknown item slug "${id}"`).toBe(true);
