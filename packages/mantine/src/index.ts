@@ -2,7 +2,7 @@ export { ActionPlan } from "./components/action-plan";
 export { Attachments } from "./components/attachments";
 export { AutoFill } from "./components/auto-fill";
 export { Avatar } from "./components/avatar";
-export { Branches } from "./components/branches";
+export { Branches, BranchesList, BranchesTree } from "./components/branches";
 export { Caveat } from "./components/caveat";
 export { ChainedAction } from "./components/chained-action";
 export { Citation, CitationsList, InlineCitation } from "./components/citation";
@@ -24,7 +24,11 @@ export {
   DisclosureBanner,
   DisclosureInline,
 } from "./components/disclosure";
-export { DraftMode } from "./components/draft-mode";
+export {
+  DraftMode,
+  DraftModeList,
+  DraftModeTimeline,
+} from "./components/draft-mode";
 export {
   Expand,
   ExpandAccordion,
@@ -78,9 +82,17 @@ export {
   RestylePresets,
   RestyleSlider,
 } from "./components/restyle";
-export { SampleResponse } from "./components/sample-response";
+export {
+  SampleResponse,
+  SampleResponseCard,
+  SampleResponseInline,
+} from "./components/sample-response";
 export { SavedStyles } from "./components/saved-styles";
-export { SharedVision } from "./components/shared-vision";
+export {
+  SharedVision,
+  SharedVisionBoard,
+  SharedVisionCompact,
+} from "./components/shared-vision";
 export { StreamOfThought } from "./components/stream-of-thought";
 export {
   Suggestions,

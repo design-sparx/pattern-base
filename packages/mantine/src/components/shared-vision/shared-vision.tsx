@@ -14,61 +14,67 @@ import { useState } from "react";
 
 import type { SharedVisionProps } from "@patternbase/core";
 
-export function SharedVision({
+function priorityColor(priority?: string) {
+  if (priority === "high") return "red";
+  if (priority === "medium") return "orange";
+  return "blue";
+}
+
+function contextTypeColor(type?: string) {
+  if (type === "constraint") return "red";
+  if (type === "assumption") return "yellow";
+  return "blue";
+}
+
+type SharedVisionPartProps = Omit<SharedVisionProps, "variant">;
+
+export function SharedVisionCompact({
+  participants,
+  goals,
+  onSelectParticipant,
+  title = "Shared Vision",
+}: SharedVisionPartProps) {
+  return (
+    <Stack gap="sm">
+      <Text fw={600} size="sm">
+        {title}
+      </Text>
+      <Group gap="xs" wrap="wrap">
+        {participants.map((p) => (
+          <Badge
+            key={p.id}
+            variant="light"
+            color={p.isActive ? "green" : "gray"}
+            style={{ cursor: onSelectParticipant ? "pointer" : "default" }}
+            onClick={() => onSelectParticipant?.(p.id)}
+          >
+            {p.name}
+          </Badge>
+        ))}
+      </Group>
+      <Stack gap={4}>
+        {goals.map((g) => (
+          <Group key={g.id} gap="xs">
+            <Badge size="xs" color={priorityColor(g.priority)} variant="dot">
+              {g.priority ?? "low"}
+            </Badge>
+            <Text size="sm">{g.text}</Text>
+          </Group>
+        ))}
+      </Stack>
+    </Stack>
+  );
+}
+
+export function SharedVisionBoard({
   participants,
   goals,
   context,
   onAddGoal,
   onSelectParticipant,
   title = "Shared Vision",
-  variant = "board",
-}: SharedVisionProps) {
+}: SharedVisionPartProps) {
   const [newGoal, setNewGoal] = useState("");
-
-  const priorityColor = (priority?: string) => {
-    if (priority === "high") return "red";
-    if (priority === "medium") return "orange";
-    return "blue";
-  };
-
-  const contextTypeColor = (type?: string) => {
-    if (type === "constraint") return "red";
-    if (type === "assumption") return "yellow";
-    return "blue";
-  };
-
-  if (variant === "compact") {
-    return (
-      <Stack gap="sm">
-        <Text fw={600} size="sm">
-          {title}
-        </Text>
-        <Group gap="xs" wrap="wrap">
-          {participants.map((p) => (
-            <Badge
-              key={p.id}
-              variant="light"
-              color={p.isActive ? "green" : "gray"}
-              style={{ cursor: onSelectParticipant ? "pointer" : "default" }}
-              onClick={() => onSelectParticipant?.(p.id)}
-            >
-              {p.name}
-            </Badge>
-          ))}
-        </Group>
-        <Stack gap={4}>
-          {goals.map((g) => (
-            <Group key={g.id} gap="xs">
-              <Badge size="xs" color={priorityColor(g.priority)} variant="dot">
-                {g.priority ?? "low"}
-              </Badge>
-              <Text size="sm">{g.text}</Text>
-            </Group>
-          ))}
-        </Stack>
-      </Stack>
-    );
-  }
 
   return (
     <Stack gap="md">
@@ -190,4 +196,12 @@ export function SharedVision({
       </SimpleGrid>
     </Stack>
   );
+}
+
+export function SharedVision({
+  variant = "board",
+  ...props
+}: SharedVisionProps) {
+  if (variant === "compact") return <SharedVisionCompact {...props} />;
+  return <SharedVisionBoard {...props} />;
 }

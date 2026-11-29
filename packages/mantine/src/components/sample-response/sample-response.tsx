@@ -11,7 +11,9 @@ import { IconCheck, IconRefresh, IconWand } from "@tabler/icons-react";
 
 import type { SampleResponseProps } from "@patternbase/core";
 
-export function SampleResponse({
+type SampleResponsePartProps = Omit<SampleResponseProps, "variant">;
+
+function SampleResponseBody({
   sample,
   prompt,
   onGenerateSample,
@@ -19,9 +21,8 @@ export function SampleResponse({
   onAcceptSample,
   isGenerating = false,
   title = "Sample Response",
-  variant = "card",
-}: SampleResponseProps) {
-  const inner = (
+}: SampleResponsePartProps) {
+  return (
     <Stack gap="sm">
       <Group justify="space-between" align="center">
         <Text fw={600} size="sm">
@@ -76,14 +77,28 @@ export function SampleResponse({
       )}
     </Stack>
   );
+}
 
-  if (variant === "inline") {
-    return <Stack gap="sm">{inner}</Stack>;
-  }
+export function SampleResponseInline(props: SampleResponsePartProps) {
+  return (
+    <Stack gap="sm">
+      <SampleResponseBody {...props} />
+    </Stack>
+  );
+}
 
+export function SampleResponseCard(props: SampleResponsePartProps) {
   return (
     <Card padding="sm" withBorder>
-      {inner}
+      <SampleResponseBody {...props} />
     </Card>
   );
+}
+
+export function SampleResponse({
+  variant = "card",
+  ...props
+}: SampleResponseProps) {
+  if (variant === "inline") return <SampleResponseInline {...props} />;
+  return <SampleResponseCard {...props} />;
 }

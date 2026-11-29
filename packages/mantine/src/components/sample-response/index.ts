@@ -1,1 +1,5 @@
-export { SampleResponse } from "./sample-response";
+export {
+  SampleResponse,
+  SampleResponseCard,
+  SampleResponseInline,
+} from "./sample-response";
