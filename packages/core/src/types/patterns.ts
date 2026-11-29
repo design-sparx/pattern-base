@@ -1165,6 +1165,72 @@ export interface WritingDraftCompareProps {
   onCreateBranch: (fromBranchId: string) => void;
 }
 
+/**
+ * Research query bar block: ask with scope. Open Input, Filters, Connectors
+ * and Modes. Presentational and controlled.
+ */
+export interface ResearchQueryBarProps {
+  placeholder?: string;
+  /** The question being typed. Leave unset for the field to keep its own text. */
+  query?: string;
+  onQueryChange?: (query: string) => void;
+  onSubmit: (query: string) => void;
+  isSearching?: boolean;
+  /** Ways to narrow the search, such as date range or source type. */
+  filterGroups: FilterGroup[];
+  filterValues: Record<string, unknown>;
+  onChangeFilter: (groupId: string, value: unknown) => void;
+  onClearFilters?: () => void;
+  /** The places the research can search. */
+  connectors: ConnectorSource[];
+  onConnect: (sourceId: string) => void;
+  onDisconnect: (sourceId: string) => void;
+  onSyncConnector?: (sourceId: string) => void;
+  /** How deep to go, such as quick answer or deep research. */
+  modes: ModeOption[];
+  selectedModeId: string;
+  onModeChange: (modeId: string) => void;
+}
+
+/**
+ * Research answer block: a sourced answer. Synthesis, Citation, Caveat and
+ * Follow-up. Presentational and controlled.
+ */
+export interface ResearchAnswerProps {
+  /** The material the answer was drawn from. */
+  sources: SynthesisSource[];
+  /** The findings, each linked to the sources behind it. */
+  insights: SynthesisInsight[];
+  onSourceClick?: (sourceId: string) => void;
+  onRegenerate?: () => void;
+  isProcessing?: boolean;
+  /** The passages quoted in the answer. */
+  citations: CitationItem[];
+  /** What the reader should keep in mind, such as gaps or low confidence. */
+  caveat: string;
+  /** Questions that dig further into the answer. */
+  followUps: FollowUpItem[];
+  onSelectFollowUp: (followUp: FollowUpItem) => void;
+}
+
+/**
+ * Research sources block: inspect and check sources. References,
+ * Verification and Footprints. Presentational and controlled.
+ */
+export interface ResearchSourcesProps {
+  references: ReferenceItem[];
+  onSelectReference?: (referenceId: string) => void;
+  onRemoveReference?: (referenceId: string) => void;
+  /** Claims from the answer, each with how well its source backs it. */
+  claims: VerificationClaim[];
+  onRunVerification?: () => void;
+  onSelectClaim?: (claimId: string) => void;
+  /** The searches and lookups behind the answer. */
+  footprints: FootprintEntry[];
+  onFootprintClick?: (entryId: string) => void;
+  onClearFootprints?: () => void;
+}
+
 // ── Screens ──
 
 /** One conversation in the Chat assistant screen's sidebar. */
@@ -1236,4 +1302,16 @@ export interface WritingEditorProps {
   inlineToolbar: WritingInlineToolbarProps;
   stylePanel: WritingStylePanelProps;
   draftCompare: WritingDraftCompareProps;
+}
+
+/**
+ * Research assistant screen: ask a question, read a sourced answer and check
+ * the sources, built from the Research query bar, Research answer and
+ * Research sources blocks. One component that fills its container, with no
+ * routing. Presentational and controlled.
+ */
+export interface ResearchAssistantProps {
+  queryBar: ResearchQueryBarProps;
+  answer: ResearchAnswerProps;
+  sources: ResearchSourcesProps;
 }
