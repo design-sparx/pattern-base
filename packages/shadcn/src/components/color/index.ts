@@ -1,1 +1,1 @@
-export { Color } from "./color";
+export { Color, ColorCard, ColorChips, ColorSwatches } from "./color";

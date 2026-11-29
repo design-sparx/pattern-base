@@ -8,6 +8,8 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 
+type AvatarPartProps = Omit<AvatarProps, "variant">;
+
 function getInitials(name: string) {
   return name
     .split(" ")
@@ -37,17 +39,14 @@ const statusColor: Record<string, string> = {
 
 const avatarSize = { small: "sm", medium: "default", large: "lg" } as const;
 
-export function Avatar({
+/** Shared avatar image with status dot; unexported so each part works when copied alone. */
+function AvatarVisual({
   name,
-  persona,
   imageUrl,
-  badgeLabel,
   status = "online",
   size = "medium",
-  variant = "inline",
-  onSelect,
-}: AvatarProps) {
-  const avatarEl = (
+}: Pick<AvatarPartProps, "name" | "imageUrl" | "status" | "size">) {
+  return (
     <div className="relative inline-block">
       <AvatarPrimitive size={avatarSize[size]}>
         {imageUrl ? <AvatarImage src={imageUrl} alt={name} /> : null}
@@ -60,54 +59,17 @@ export function Avatar({
       />
     </div>
   );
+}
 
-  if (variant === "compact") {
-    return (
-      <div
-        className={`flex items-center gap-2 ${onSelect ? "cursor-pointer" : ""}`}
-        role={onSelect ? "button" : undefined}
-        tabIndex={onSelect ? 0 : undefined}
-        onClick={onSelect}
-        onKeyDown={(e) => {
-          if (onSelect && (e.key === "Enter" || e.key === " ")) {
-            e.preventDefault();
-            onSelect();
-          }
-        }}
-      >
-        {avatarEl}
-        <span className="text-sm font-medium">{name}</span>
-        {badgeLabel ? <Badge variant="secondary">{badgeLabel}</Badge> : null}
-      </div>
-    );
-  }
-
-  if (variant === "card") {
-    return (
-      <Card
-        className={`${onSelect ? "cursor-pointer" : ""} p-4`}
-        onClick={onSelect}
-      >
-        <CardContent className="p-0">
-          <div className="flex flex-col items-center gap-2 text-center">
-            {avatarEl}
-            <div className="flex flex-col gap-1">
-              <span className="font-semibold">{name}</span>
-              {persona ? (
-                <span className="text-muted-foreground text-sm">{persona}</span>
-              ) : null}
-              {badgeLabel ? (
-                <Badge variant="secondary" className="text-sm">
-                  {badgeLabel}
-                </Badge>
-              ) : null}
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-    );
-  }
-
+export function AvatarInline({
+  name,
+  persona,
+  imageUrl,
+  badgeLabel,
+  status,
+  size,
+  onSelect,
+}: AvatarPartProps) {
   return (
     <div
       className={`flex items-center gap-3 ${onSelect ? "cursor-pointer" : ""}`}
@@ -121,7 +83,12 @@ export function Avatar({
         }
       }}
     >
-      {avatarEl}
+      <AvatarVisual
+        name={name}
+        imageUrl={imageUrl}
+        status={status}
+        size={size}
+      />
       <div className="flex flex-col gap-0.5">
         <span className="text-sm font-medium">{name}</span>
         {persona ? (
@@ -131,4 +98,82 @@ export function Avatar({
       </div>
     </div>
   );
+}
+
+export function AvatarCompact({
+  name,
+  imageUrl,
+  badgeLabel,
+  status,
+  size,
+  onSelect,
+}: AvatarPartProps) {
+  return (
+    <div
+      className={`flex items-center gap-2 ${onSelect ? "cursor-pointer" : ""}`}
+      role={onSelect ? "button" : undefined}
+      tabIndex={onSelect ? 0 : undefined}
+      onClick={onSelect}
+      onKeyDown={(e) => {
+        if (onSelect && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          onSelect();
+        }
+      }}
+    >
+      <AvatarVisual
+        name={name}
+        imageUrl={imageUrl}
+        status={status}
+        size={size}
+      />
+      <span className="text-sm font-medium">{name}</span>
+      {badgeLabel ? <Badge variant="secondary">{badgeLabel}</Badge> : null}
+    </div>
+  );
+}
+
+export function AvatarCard({
+  name,
+  persona,
+  imageUrl,
+  badgeLabel,
+  status,
+  size,
+  onSelect,
+}: AvatarPartProps) {
+  return (
+    <Card
+      className={`${onSelect ? "cursor-pointer" : ""} p-4`}
+      onClick={onSelect}
+    >
+      <CardContent className="p-0">
+        <div className="flex flex-col items-center gap-2 text-center">
+          <AvatarVisual
+            name={name}
+            imageUrl={imageUrl}
+            status={status}
+            size={size}
+          />
+          <div className="flex flex-col gap-1">
+            <span className="font-semibold">{name}</span>
+            {persona ? (
+              <span className="text-muted-foreground text-sm">{persona}</span>
+            ) : null}
+            {badgeLabel ? (
+              <Badge variant="secondary" className="text-sm">
+                {badgeLabel}
+              </Badge>
+            ) : null}
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+export function Avatar({ variant = "inline", ...props }: AvatarProps) {
+  if (variant === "compact") return <AvatarCompact {...props} />;
+  if (variant === "card") return <AvatarCard {...props} />;
+  return <AvatarInline {...props} />;
 }

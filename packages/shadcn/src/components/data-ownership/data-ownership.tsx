@@ -14,112 +14,117 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-export function DataOwnership({
+type DataOwnershipPartProps = Omit<DataOwnershipProps, "variant">;
+
+/** Shared header actions; unexported so each part works when copied alone. */
+function DataOwnershipHeader({
+  title,
+  onExport,
+  onDeleteAll,
+}: Pick<DataOwnershipPartProps, "title" | "onExport" | "onDeleteAll">) {
+  return (
+    <div className="flex items-center justify-between">
+      <span className="text-sm font-semibold">{title}</span>
+      <div className="flex items-center gap-2">
+        {onExport ? (
+          <Button variant="outline" size="sm" onClick={onExport}>
+            <Download aria-hidden="true" className="size-3.5" />
+            Export
+          </Button>
+        ) : null}
+        {onDeleteAll ? (
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-destructive"
+            onClick={onDeleteAll}
+          >
+            <Trash2 aria-hidden="true" className="size-3.5" />
+            Delete All
+          </Button>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+export function DataOwnershipTable({
   items,
   onDelete,
   onExport,
   onDeleteAll,
   title = "Your Data",
-  variant = "list",
-}: DataOwnershipProps) {
-  if (variant === "table") {
-    return (
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between">
-          <span className="text-sm font-semibold">{title}</span>
-          <div className="flex items-center gap-2">
-            {onExport ? (
-              <Button variant="outline" size="sm" onClick={onExport}>
-                <Download aria-hidden="true" className="size-3.5" />
-                Export
-              </Button>
-            ) : null}
-            {onDeleteAll ? (
-              <Button
-                variant="ghost"
-                size="sm"
-                className="text-destructive"
-                onClick={onDeleteAll}
-              >
-                <Trash2 aria-hidden="true" className="size-3.5" />
-                Delete All
-              </Button>
-            ) : null}
-          </div>
-        </div>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Data Type</TableHead>
-              <TableHead>Retention</TableHead>
-              <TableHead />
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {items.map((item) => (
-              <TableRow key={item.id}>
-                <TableCell>
-                  <div className="flex flex-col gap-0.5">
-                    <span className="text-sm font-medium">{item.dataType}</span>
-                    {item.description ? (
-                      <span className="text-muted-foreground text-xs">
-                        {item.description}
-                      </span>
-                    ) : null}
-                  </div>
-                </TableCell>
-                <TableCell>
-                  {item.retention ? (
-                    <Badge variant="secondary">{item.retention}</Badge>
-                  ) : null}
-                </TableCell>
-                <TableCell>
-                  {item.deletable && onDelete ? (
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="text-destructive size-7"
-                      aria-label="Delete"
-                      onClick={() => {
-                        onDelete(item.id);
-                      }}
-                    >
-                      <Trash2 aria-hidden="true" className="size-3.5" />
-                    </Button>
-                  ) : null}
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
-    );
-  }
-
+}: DataOwnershipPartProps) {
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex items-center justify-between">
-        <span className="text-sm font-semibold">{title}</span>
-        <div className="flex items-center gap-2">
-          {onExport ? (
-            <Button variant="outline" size="sm" onClick={onExport}>
-              <Download aria-hidden="true" className="size-3.5" />
-              Export
-            </Button>
-          ) : null}
-          {onDeleteAll ? (
-            <Button
-              variant="ghost"
-              size="sm"
-              className="text-destructive"
-              onClick={onDeleteAll}
-            >
-              <Trash2 aria-hidden="true" className="size-3.5" />
-              Delete All
-            </Button>
-          ) : null}
-        </div>
-      </div>
+      <DataOwnershipHeader
+        title={title}
+        onExport={onExport}
+        onDeleteAll={onDeleteAll}
+      />
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Data Type</TableHead>
+            <TableHead>Retention</TableHead>
+            <TableHead />
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {items.map((item) => (
+            <TableRow key={item.id}>
+              <TableCell>
+                <div className="flex flex-col gap-0.5">
+                  <span className="text-sm font-medium">{item.dataType}</span>
+                  {item.description ? (
+                    <span className="text-muted-foreground text-xs">
+                      {item.description}
+                    </span>
+                  ) : null}
+                </div>
+              </TableCell>
+              <TableCell>
+                {item.retention ? (
+                  <Badge variant="secondary">{item.retention}</Badge>
+                ) : null}
+              </TableCell>
+              <TableCell>
+                {item.deletable && onDelete ? (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="text-destructive size-7"
+                    aria-label="Delete"
+                    onClick={() => {
+                      onDelete(item.id);
+                    }}
+                  >
+                    <Trash2 aria-hidden="true" className="size-3.5" />
+                  </Button>
+                ) : null}
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
+  );
+}
+
+export function DataOwnershipList({
+  items,
+  onDelete,
+  onExport,
+  onDeleteAll,
+  title = "Your Data",
+}: DataOwnershipPartProps) {
+  return (
+    <div className="flex flex-col gap-2">
+      <DataOwnershipHeader
+        title={title}
+        onExport={onExport}
+        onDeleteAll={onDeleteAll}
+      />
 
       <div className="flex flex-col gap-2">
         {items.map((item) => (
@@ -159,4 +164,13 @@ export function DataOwnership({
       </div>
     </div>
   );
+}
+
+/** The "card" variant renders the list. */
+export function DataOwnership({
+  variant = "list",
+  ...props
+}: DataOwnershipProps) {
+  if (variant === "table") return <DataOwnershipTable {...props} />;
+  return <DataOwnershipList {...props} />;
 }
