@@ -20,17 +20,12 @@ export function Caveat({
   onDismiss,
 }: Readonly<CaveatProps>) {
   if (variant === "inline") {
+    let textType: "danger" | "warning" | "secondary" = "secondary";
+    if (severity === "error") textType = "danger";
+    else if (severity === "warning") textType = "warning";
+
     return (
-      <Text
-        type={
-          severity === "error"
-            ? "danger"
-            : severity === "warning"
-              ? "warning"
-              : "secondary"
-        }
-        style={{ fontSize: 13 }}
-      >
+      <Text type={textType} style={{ fontSize: 13 }}>
         {message}
         {learnMoreUrl ? (
           <Link
