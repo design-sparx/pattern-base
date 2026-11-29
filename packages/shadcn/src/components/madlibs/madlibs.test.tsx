@@ -46,6 +46,20 @@ describe("Madlibs", () => {
     expect(screen.getByPlaceholderText("Pick")).toBeInTheDocument();
   });
 
+  it("shows the [Label] placeholder in the preview for an empty field", () => {
+    render(
+      <Madlibs
+        template={template}
+        variables={variables}
+        onChange={vi.fn()}
+        onSubmit={vi.fn()}
+      />,
+    );
+    expect(
+      screen.getByText(/Write to \[Name\] in a kind tone/),
+    ).toBeInTheDocument();
+  });
+
   it("applies default values to the preview", () => {
     render(
       <Madlibs
