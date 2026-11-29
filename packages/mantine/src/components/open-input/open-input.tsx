@@ -59,7 +59,9 @@ export function OpenInput({
         <Textarea
           ref={textareaRef}
           value={value}
-          onChange={(e) => { setValue(e.currentTarget.value); }}
+          onChange={(e) => {
+            setValue(e.currentTarget.value);
+          }}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           disabled={isLoading}
@@ -73,11 +75,12 @@ export function OpenInput({
           <ActionIcon
             size="lg"
             variant="filled"
+            aria-label="Send"
             onClick={handleSubmit}
             disabled={!value.trim() || isLoading}
             loading={isLoading}
           >
-            <IconSend size={16} />
+            <IconSend aria-hidden="true" size={16} />
           </ActionIcon>
         </Tooltip>
       </Group>

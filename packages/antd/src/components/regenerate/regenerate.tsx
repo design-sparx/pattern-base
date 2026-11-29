@@ -23,7 +23,13 @@ export function Regenerate({
     return (
       <Dropdown menu={{ items }} disabled={isRegenerating}>
         <Button
-          icon={isRegenerating ? <LoadingOutlined /> : <ReloadOutlined />}
+          icon={
+            isRegenerating ? (
+              <LoadingOutlined aria-hidden="true" />
+            ) : (
+              <ReloadOutlined aria-hidden="true" />
+            )
+          }
           loading={isRegenerating}
         >
           {isRegenerating ? "Regenerating..." : "Regenerate"}
@@ -37,17 +43,30 @@ export function Regenerate({
       <Button
         variant="text"
         size="small"
-        icon={isRegenerating ? <LoadingOutlined /> : <ReloadOutlined />}
+        icon={
+          isRegenerating ? (
+            <LoadingOutlined aria-hidden="true" />
+          ) : (
+            <ReloadOutlined aria-hidden="true" />
+          )
+        }
         onClick={onRegenerate}
         disabled={isRegenerating}
         title="Regenerate"
+        aria-label="Regenerate"
       />
     );
   }
 
   return (
     <Button
-      icon={isRegenerating ? <LoadingOutlined /> : <ReloadOutlined />}
+      icon={
+        isRegenerating ? (
+          <LoadingOutlined aria-hidden="true" />
+        ) : (
+          <ReloadOutlined aria-hidden="true" />
+        )
+      }
       onClick={onRegenerate}
       disabled={isRegenerating}
       loading={isRegenerating}

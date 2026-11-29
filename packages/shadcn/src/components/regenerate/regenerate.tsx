@@ -36,9 +36,13 @@ export function Regenerate({
               disabled={isRegenerating}
             >
               {isRegenerating ? (
-                <Loader2 className="size-4 animate-spin" />
+                <Loader2 aria-hidden="true" className="size-4 animate-spin" />
               ) : (
-                <RefreshCw data-icon="inline-start" className="size-4" />
+                <RefreshCw
+                  aria-hidden="true"
+                  data-icon="inline-start"
+                  className="size-4"
+                />
               )}
             </Button>
           </TooltipTrigger>
@@ -54,9 +58,13 @@ export function Regenerate({
         <DropdownMenuTrigger asChild>
           <Button variant="outline" size="sm" disabled={isRegenerating}>
             {isRegenerating ? (
-              <Loader2 className="size-3.5 animate-spin" />
+              <Loader2 aria-hidden="true" className="size-3.5 animate-spin" />
             ) : (
-              <RefreshCw data-icon="inline-start" className="size-3.5" />
+              <RefreshCw
+                aria-hidden="true"
+                data-icon="inline-start"
+                className="size-3.5"
+              />
             )}
             Regenerate
           </Button>
@@ -82,9 +90,13 @@ export function Regenerate({
       disabled={isRegenerating}
     >
       {isRegenerating ? (
-        <Loader2 className="size-3.5 animate-spin" />
+        <Loader2 aria-hidden="true" className="size-3.5 animate-spin" />
       ) : (
-        <RefreshCw data-icon="inline-start" className="size-3.5" />
+        <RefreshCw
+          aria-hidden="true"
+          data-icon="inline-start"
+          className="size-3.5"
+        />
       )}
       Regenerate
     </Button>

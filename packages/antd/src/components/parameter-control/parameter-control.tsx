@@ -47,6 +47,7 @@ export function ParameterControl({
               {param.description ? (
                 <Tooltip title={param.description}>
                   <InfoCircleOutlined
+                    aria-hidden="true"
                     style={{ color: token.colorTextSecondary }}
                   />
                 </Tooltip>

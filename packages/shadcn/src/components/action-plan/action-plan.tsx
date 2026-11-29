@@ -8,11 +8,13 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 
 const statusIcon: Record<string, React.ReactNode> = {
-  completed: <Check className="size-3" />,
+  completed: <Check aria-hidden="true" className="size-3" />,
   "in-progress": <Spinner className="size-3" />,
-  failed: <X className="size-3" />,
+  failed: <X aria-hidden="true" className="size-3" />,
   skipped: <span className="text-muted-foreground text-xs">—</span>,
-  pending: <Circle className="text-muted-foreground size-3" />,
+  pending: (
+    <Circle aria-hidden="true" className="text-muted-foreground size-3" />
+  ),
 };
 
 const statusVariant: Record<string, "default" | "secondary" | "destructive"> = {

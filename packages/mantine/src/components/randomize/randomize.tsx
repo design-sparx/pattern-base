@@ -7,7 +7,7 @@ import {
   TextInput,
   Tooltip,
 } from "@mantine/core";
-import { IconArrowsShuffle,IconDice } from "@tabler/icons-react";
+import { IconArrowsShuffle, IconDice } from "@tabler/icons-react";
 
 import type { RandomizeProps } from "@patternbase/core";
 
@@ -26,10 +26,11 @@ export function Randomize({
         <ActionIcon
           variant="default"
           size="lg"
+          aria-label={label}
           onClick={onRandomize}
           loading={isRandomizing}
         >
-          <IconDice size={18} />
+          <IconDice aria-hidden="true" size={18} />
         </ActionIcon>
       </Tooltip>
     );
@@ -40,11 +41,12 @@ export function Randomize({
       <ActionIcon
         variant="filled"
         size="xl"
+        aria-label={label}
         radius="xl"
         onClick={onRandomize}
         loading={isRandomizing}
       >
-        <IconArrowsShuffle size={22} />
+        <IconArrowsShuffle aria-hidden="true" size={22} />
       </ActionIcon>
     );
   }
@@ -53,7 +55,7 @@ export function Randomize({
     <Stack gap="xs">
       <Group gap="xs">
         <Button
-          leftSection={<IconDice size={14} />}
+          leftSection={<IconDice aria-hidden="true" size={14} />}
           variant="default"
           size="sm"
           onClick={onRandomize}
@@ -62,7 +64,8 @@ export function Randomize({
           {label}
         </Button>
       </Group>
-      {showSeed ? <TextInput
+      {showSeed ? (
+        <TextInput
           label="Seed"
           placeholder="Random seed..."
           value={currentSeed ?? ""}
@@ -70,15 +73,23 @@ export function Randomize({
           size="xs"
           rightSection={
             <Tooltip label="Randomize seed">
-              <ActionIcon variant="subtle" size="sm" onClick={onRandomize}>
-                <IconDice size={12} />
+              <ActionIcon
+                variant="subtle"
+                size="sm"
+                onClick={onRandomize}
+                aria-label="Randomize seed"
+              >
+                <IconDice aria-hidden="true" size={12} />
               </ActionIcon>
             </Tooltip>
           }
-        /> : null}
-      {currentSeed && !showSeed ? <Text size="xs" c="dimmed">
+        />
+      ) : null}
+      {currentSeed && !showSeed ? (
+        <Text size="xs" c="dimmed">
           Seed: {currentSeed}
-        </Text> : null}
+        </Text>
+      ) : null}
     </Stack>
   );
 }

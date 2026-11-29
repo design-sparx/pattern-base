@@ -19,31 +19,39 @@ export function Memory({
             <Text size="xs" fw={500} c="dimmed" tt="uppercase">
               {entry.label}
             </Text>
-            {entry.category ? <Badge size="xs" variant="light">
+            {entry.category ? (
+              <Badge size="xs" variant="light">
                 {entry.category}
-              </Badge> : null}
-            {entry.locked ? <Badge
+              </Badge>
+            ) : null}
+            {entry.locked ? (
+              <Badge
                 size="xs"
                 variant="light"
                 color="gray"
-                leftSection={<IconLock size={10} />}
+                leftSection={<IconLock aria-hidden="true" size={10} />}
               >
                 Locked
-              </Badge> : null}
+              </Badge>
+            ) : null}
           </Group>
           <Text size="sm">{entry.value}</Text>
-          {showTimestamps && entry.updatedAt ? <Text size="xs" c="dimmed">
+          {showTimestamps && entry.updatedAt ? (
+            <Text size="xs" c="dimmed">
               {entry.updatedAt.toLocaleString()}
-            </Text> : null}
+            </Text>
+          ) : null}
         </Stack>
         <Group gap="xs">
           {!entry.locked && (
             <ActionIcon
               variant="subtle"
               size="sm"
-              onClick={() => { onEditMemory(entry.id, entry.value); }}
+              onClick={() => {
+                onEditMemory(entry.id, entry.value);
+              }}
             >
-              <IconPencil size={14} />
+              <IconPencil aria-hidden="true" size={14} />
             </ActionIcon>
           )}
           {!entry.locked && (
@@ -51,9 +59,11 @@ export function Memory({
               variant="subtle"
               color="red"
               size="sm"
-              onClick={() => { onDeleteMemory(entry.id); }}
+              onClick={() => {
+                onDeleteMemory(entry.id);
+              }}
             >
-              <IconTrash size={14} />
+              <IconTrash aria-hidden="true" size={14} />
             </ActionIcon>
           )}
         </Group>

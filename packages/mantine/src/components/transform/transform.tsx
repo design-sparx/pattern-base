@@ -13,9 +13,11 @@ export function Transform({
 }: TransformProps) {
   return (
     <Stack gap="sm">
-      {title ? <Text fw={600} size="sm">
+      {title ? (
+        <Text fw={600} size="sm">
           {title}
-        </Text> : null}
+        </Text>
+      ) : null}
 
       <Card padding="sm" withBorder>
         <Text size="sm">{transformedContent ?? content}</Text>
@@ -28,9 +30,15 @@ export function Transform({
             variant="default"
             size="compact-sm"
             leftSection={
-              opt.icon ? <span>{opt.icon}</span> : <IconWand size={12} />
+              opt.icon ? (
+                <span>{opt.icon}</span>
+              ) : (
+                <IconWand aria-hidden="true" size={12} />
+              )
             }
-            onClick={() => { onTransform(opt.id); }}
+            onClick={() => {
+              onTransform(opt.id);
+            }}
             loading={isTransforming}
           >
             {opt.label}

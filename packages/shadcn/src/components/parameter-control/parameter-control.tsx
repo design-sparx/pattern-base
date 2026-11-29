@@ -91,7 +91,7 @@ export function ParameterControl({
                         className="opacity-50"
                         aria-label={`${param.label} info`}
                       >
-                        <Info className="size-3.5" />
+                        <Info aria-hidden="true" className="size-3.5" />
                       </button>
                     </TooltipTrigger>
                     <TooltipContent>{param.description}</TooltipContent>

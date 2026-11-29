@@ -6,9 +6,9 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 
 const iconMap: Record<string, React.ReactNode> = {
-  info: <Info className="size-4" />,
-  warning: <AlertTriangle className="size-4" />,
-  error: <X className="size-4" />,
+  info: <Info aria-hidden="true" className="size-4" />,
+  warning: <AlertTriangle aria-hidden="true" className="size-4" />,
+  error: <X aria-hidden="true" className="size-4" />,
 };
 
 export function Caveat({
@@ -49,7 +49,7 @@ export function Caveat({
           aria-label="Dismiss"
           onClick={onDismiss}
         >
-          <X className="size-3" />
+          <X aria-hidden="true" className="size-3" />
         </Button>
       ) : null}
     </Alert>

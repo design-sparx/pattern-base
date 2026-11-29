@@ -66,7 +66,7 @@ export function References({
                 onRemoveReference(ref.id);
               }}
             >
-              <X className="size-3" />
+              <X aria-hidden="true" className="size-3" />
             </Button>
           ) : null}
         </div>

@@ -57,7 +57,10 @@ export function Variations({
               <Space>
                 <Tag>{v.label ?? `#${String(i + 1)}`}</Tag>
                 {selectedId === v.id && (
-                  <Tag color="blue" icon={<CheckCircleOutlined />}>
+                  <Tag
+                    color="blue"
+                    icon={<CheckCircleOutlined aria-hidden="true" />}
+                  >
                     Selected
                   </Tag>
                 )}
@@ -89,7 +92,10 @@ export function Variations({
               <Space>
                 <Tag>{v.label ?? `Variation ${String(i + 1)}`}</Tag>
                 {selectedId === v.id && (
-                  <Tag color="blue" icon={<CheckCircleOutlined />}>
+                  <Tag
+                    color="blue"
+                    icon={<CheckCircleOutlined aria-hidden="true" />}
+                  >
                     Selected
                   </Tag>
                 )}

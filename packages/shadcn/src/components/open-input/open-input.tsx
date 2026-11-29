@@ -81,7 +81,7 @@ export function OpenInput({
                 disabled={!value.trim() || isLoading}
                 aria-label={isLoading ? "Generating..." : "Send"}
               >
-                <Send data-icon="inline-start" />
+                <Send aria-hidden="true" data-icon="inline-start" />
               </Button>
             </TooltipTrigger>
             <TooltipContent>

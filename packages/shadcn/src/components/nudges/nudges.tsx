@@ -16,9 +16,11 @@ export function Nudges({ nudges, onDismiss, maxVisible }: NudgesProps) {
   if (visible.length === 0) return null;
 
   const getIcon = (type?: string) => {
-    if (type === "reminder") return <AlertTriangle className="size-4" />;
-    if (type === "suggestion") return <Info className="size-4" />;
-    return <Lightbulb className="size-4" />;
+    if (type === "reminder")
+      return <AlertTriangle aria-hidden="true" className="size-4" />;
+    if (type === "suggestion")
+      return <Info aria-hidden="true" className="size-4" />;
+    return <Lightbulb aria-hidden="true" className="size-4" />;
   };
 
   return (
@@ -50,7 +52,7 @@ export function Nudges({ nudges, onDismiss, maxVisible }: NudgesProps) {
                   onDismiss(nudge.id);
                 }}
               >
-                <X className="size-4" />
+                <X aria-hidden="true" className="size-4" />
               </button>
             ) : null}
           </div>

@@ -32,13 +32,15 @@ export function Expand({
     return (
       <Stack gap="xs">
         <Text size="sm">{content}</Text>
-        {expandedContent ? <Text size="sm" c="dimmed">
+        {expandedContent ? (
+          <Text size="sm" c="dimmed">
             {expandedContent}
-          </Text> : null}
+          </Text>
+        ) : null}
         <Button
           variant="subtle"
           size="compact-sm"
-          rightSection={<IconChevronDown size={14} />}
+          rightSection={<IconChevronDown aria-hidden="true" size={14} />}
           onClick={onExpand}
           loading={isExpanding}
           w="fit-content"
@@ -51,13 +53,17 @@ export function Expand({
 
   return (
     <Stack gap="xs">
-      {title ? <Text fw={600} size="sm">
+      {title ? (
+        <Text fw={600} size="sm">
           {title}
-        </Text> : null}
+        </Text>
+      ) : null}
       <Text size="sm">{content}</Text>
-      {expandedContent ? <Text size="sm" c="dimmed">
+      {expandedContent ? (
+        <Text size="sm" c="dimmed">
           {expandedContent}
-        </Text> : null}
+        </Text>
+      ) : null}
       <Button
         variant="default"
         size="sm"

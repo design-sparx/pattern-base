@@ -61,7 +61,8 @@ export function References({
                     variant="text"
                     size="small"
                     danger
-                    icon={<DeleteOutlined />}
+                    aria-label="Remove reference"
+                    icon={<DeleteOutlined aria-hidden="true" />}
                     onClick={(e) => {
                       e.stopPropagation();
                       onRemoveReference(reference.id);
@@ -79,7 +80,7 @@ export function References({
                     e.stopPropagation();
                   }}
                 >
-                  <LinkOutlined /> {reference.location}
+                  <LinkOutlined aria-hidden="true" /> {reference.location}
                 </a>
               ) : null}
               {reference.excerpt ? (

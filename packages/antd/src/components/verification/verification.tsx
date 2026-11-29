@@ -27,7 +27,7 @@ export function Verification({
           {onRunVerification ? (
             <Button
               size="small"
-              icon={<SafetyCertificateOutlined />}
+              icon={<SafetyCertificateOutlined aria-hidden="true" />}
               onClick={onRunVerification}
             >
               Verify
@@ -51,7 +51,7 @@ export function Verification({
         onRunVerification ? (
           <Button
             size="small"
-            icon={<SafetyCertificateOutlined />}
+            icon={<SafetyCertificateOutlined aria-hidden="true" />}
             onClick={onRunVerification}
           >
             Run Verification

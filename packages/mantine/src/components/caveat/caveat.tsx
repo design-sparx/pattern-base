@@ -13,9 +13,9 @@ export function Caveat({
   onDismiss,
 }: CaveatProps) {
   const iconMap = {
-    info: <IconInfoCircle size={16} />,
-    warning: <IconAlertTriangle size={16} />,
-    error: <IconX size={16} />,
+    info: <IconInfoCircle aria-hidden="true" size={16} />,
+    warning: <IconAlertTriangle aria-hidden="true" size={16} />,
+    error: <IconX aria-hidden="true" size={16} />,
   };
 
   const colorMap = {
@@ -36,7 +36,8 @@ export function Caveat({
       variant={variant === "banner" ? "filled" : "light"}
     >
       <Text size="sm">{message}</Text>
-      {learnMoreUrl ? <Anchor
+      {learnMoreUrl ? (
+        <Anchor
           href={learnMoreUrl}
           target="_blank"
           size="xs"
@@ -45,7 +46,8 @@ export function Caveat({
           display="block"
         >
           Learn more
-        </Anchor> : null}
+        </Anchor>
+      ) : null}
     </Alert>
   );
 }

@@ -15,10 +15,11 @@ export function Regenerate({
         <ActionIcon
           variant="subtle"
           color="gray"
+          aria-label="Regenerate"
           onClick={onRegenerate}
           loading={isRegenerating}
         >
-          <IconRefresh size={16} />
+          <IconRefresh aria-hidden="true" size={16} />
         </ActionIcon>
       </Tooltip>
     );
@@ -30,7 +31,7 @@ export function Regenerate({
         <Menu.Target>
           <Button
             variant="default"
-            leftSection={<IconRefresh size={14} />}
+            leftSection={<IconRefresh aria-hidden="true" size={14} />}
             loading={isRegenerating}
             size="sm"
           >
@@ -53,7 +54,7 @@ export function Regenerate({
   return (
     <Button
       variant="default"
-      leftSection={<IconRefresh size={14} />}
+      leftSection={<IconRefresh aria-hidden="true" size={14} />}
       onClick={onRegenerate}
       loading={isRegenerating}
       size="sm"

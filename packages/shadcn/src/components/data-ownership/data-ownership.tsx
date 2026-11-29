@@ -30,7 +30,7 @@ export function DataOwnership({
           <div className="flex items-center gap-2">
             {onExport ? (
               <Button variant="outline" size="sm" onClick={onExport}>
-                <Download className="size-3.5" />
+                <Download aria-hidden="true" className="size-3.5" />
                 Export
               </Button>
             ) : null}
@@ -41,7 +41,7 @@ export function DataOwnership({
                 className="text-destructive"
                 onClick={onDeleteAll}
               >
-                <Trash2 className="size-3.5" />
+                <Trash2 aria-hidden="true" className="size-3.5" />
                 Delete All
               </Button>
             ) : null}
@@ -84,7 +84,7 @@ export function DataOwnership({
                         onDelete(item.id);
                       }}
                     >
-                      <Trash2 className="size-3.5" />
+                      <Trash2 aria-hidden="true" className="size-3.5" />
                     </Button>
                   ) : null}
                 </TableCell>
@@ -103,7 +103,7 @@ export function DataOwnership({
         <div className="flex items-center gap-2">
           {onExport ? (
             <Button variant="outline" size="sm" onClick={onExport}>
-              <Download className="size-3.5" />
+              <Download aria-hidden="true" className="size-3.5" />
               Export
             </Button>
           ) : null}
@@ -114,7 +114,7 @@ export function DataOwnership({
               className="text-destructive"
               onClick={onDeleteAll}
             >
-              <Trash2 className="size-3.5" />
+              <Trash2 aria-hidden="true" className="size-3.5" />
               Delete All
             </Button>
           ) : null}
@@ -149,7 +149,7 @@ export function DataOwnership({
                       onDelete(item.id);
                     }}
                   >
-                    <Trash2 className="size-3.5" />
+                    <Trash2 aria-hidden="true" className="size-3.5" />
                   </Button>
                 ) : null}
               </div>

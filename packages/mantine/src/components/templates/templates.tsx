@@ -109,7 +109,7 @@ export function Templates({
       {searchable ? (
         <TextInput
           placeholder="Search templates..."
-          leftSection={<IconSearch size={14} />}
+          leftSection={<IconSearch aria-hidden="true" size={14} />}
           value={query}
           onChange={(e) => {
             setQuery(e.currentTarget.value);

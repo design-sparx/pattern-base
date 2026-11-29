@@ -18,7 +18,7 @@ export function Watermark({
   if (variant === "inline") {
     return (
       <Group gap="xs" align="center">
-        <IconDroplet size={12} style={{ opacity: 0.5 }} />
+        <IconDroplet aria-hidden="true" size={12} style={{ opacity: 0.5 }} />
         <Text size="xs" c="dimmed">
           {label}
         </Text>
@@ -27,9 +27,11 @@ export function Watermark({
             ({Math.round(confidence * 100)}%)
           </Text>
         )}
-        {onVerify ? <Button variant="subtle" size="compact-xs" onClick={onVerify}>
+        {onVerify ? (
+          <Button variant="subtle" size="compact-xs" onClick={onVerify}>
             Verify
-          </Button> : null}
+          </Button>
+        ) : null}
       </Group>
     );
   }
@@ -42,7 +44,7 @@ export function Watermark({
         style={{ background: "var(--mantine-color-gray-0)", borderRadius: 4 }}
       >
         <Group gap="xs">
-          <IconShieldCheck size={16} />
+          <IconShieldCheck aria-hidden="true" size={16} />
           <Text size="sm" fw={500}>
             {label}
           </Text>
@@ -52,17 +54,21 @@ export function Watermark({
             </Badge>
           )}
         </Group>
-        {algorithm ? <Text size="xs" c="dimmed">
+        {algorithm ? (
+          <Text size="xs" c="dimmed">
             Algorithm: {algorithm}
-          </Text> : null}
-        {onVerify ? <Button
+          </Text>
+        ) : null}
+        {onVerify ? (
+          <Button
             variant="light"
             size="compact-sm"
-            leftSection={<IconShieldCheck size={12} />}
+            leftSection={<IconShieldCheck aria-hidden="true" size={12} />}
             onClick={onVerify}
           >
             Verify
-          </Button> : null}
+          </Button>
+        ) : null}
       </Stack>
     );
   }
@@ -73,14 +79,17 @@ export function Watermark({
         size="sm"
         variant="light"
         color="gray"
-        leftSection={<IconDroplet size={10} />}
+        leftSection={<IconDroplet aria-hidden="true" size={10} />}
       >
         {label}
-        {confidence !== undefined && ` · ${String(Math.round(confidence * 100))}%`}
+        {confidence !== undefined &&
+          ` · ${String(Math.round(confidence * 100))}%`}
       </Badge>
-      {onVerify ? <Button variant="subtle" size="compact-xs" onClick={onVerify}>
+      {onVerify ? (
+        <Button variant="subtle" size="compact-xs" onClick={onVerify}>
           Verify
-        </Button> : null}
+        </Button>
+      ) : null}
     </Group>
   );
 }

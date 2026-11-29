@@ -55,7 +55,7 @@ export function Variations({
             </Badge>
             {selectedId === v.id ? (
               <Badge>
-                <Check className="size-3" />
+                <Check aria-hidden="true" className="size-3" />
                 Selected
               </Badge>
             ) : null}

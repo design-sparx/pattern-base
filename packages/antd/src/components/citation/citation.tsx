@@ -53,7 +53,7 @@ export function Citation({ citation }: CitationProps) {
                 rel="noopener noreferrer"
                 style={{ fontSize: 12 }}
               >
-                <LinkOutlined />{" "}
+                <LinkOutlined aria-hidden="true" />{" "}
                 {url.length > 60 ? `${url.substring(0, 60)}...` : url}
               </a>
             ) : null}

@@ -26,10 +26,20 @@ export function ChainedAction({
 }: Readonly<ChainedActionProps>) {
   const { token } = theme.useToken();
   const statusIcon: Record<string, React.ReactNode> = {
-    idle: <ClockCircleOutlined />,
-    active: <LoadingOutlined />,
-    completed: <CheckCircleOutlined style={{ color: token.colorSuccess }} />,
-    error: <CloseCircleOutlined style={{ color: token.colorError }} />,
+    idle: <ClockCircleOutlined aria-hidden="true" />,
+    active: <LoadingOutlined aria-hidden="true" />,
+    completed: (
+      <CheckCircleOutlined
+        aria-hidden="true"
+        style={{ color: token.colorSuccess }}
+      />
+    ),
+    error: (
+      <CloseCircleOutlined
+        aria-hidden="true"
+        style={{ color: token.colorError }}
+      />
+    ),
   };
 
   return (

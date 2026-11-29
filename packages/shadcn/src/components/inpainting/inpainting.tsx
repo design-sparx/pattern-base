@@ -94,9 +94,13 @@ export function Inpainting({
         variant={variant === "brush" ? "default" : "outline"}
       >
         {isProcessing ? (
-          <Loader2 className="size-3.5 animate-spin" />
+          <Loader2 aria-hidden="true" className="size-3.5 animate-spin" />
         ) : (
-          <Brush data-icon="inline-start" className="size-3.5" />
+          <Brush
+            aria-hidden="true"
+            data-icon="inline-start"
+            className="size-3.5"
+          />
         )}
         Apply
       </Button>

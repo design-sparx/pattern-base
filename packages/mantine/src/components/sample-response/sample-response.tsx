@@ -30,36 +30,42 @@ export function SampleResponse({
         {isGenerating ? <Loader size="xs" /> : null}
       </Group>
 
-      {prompt ? <Text size="xs" c="dimmed" style={{ fontStyle: "italic" }}>
+      {prompt ? (
+        <Text size="xs" c="dimmed" style={{ fontStyle: "italic" }}>
           &ldquo;{prompt}&rdquo;
-        </Text> : null}
+        </Text>
+      ) : null}
 
       {sample ? (
         <>
           <Textarea value={sample} readOnly minRows={3} autosize />
           <Group gap="xs">
-            {onRegenerateSample ? <Button
+            {onRegenerateSample ? (
+              <Button
                 variant="default"
                 size="sm"
-                leftSection={<IconRefresh size={14} />}
+                leftSection={<IconRefresh aria-hidden="true" size={14} />}
                 onClick={onRegenerateSample}
                 disabled={isGenerating}
               >
                 Regenerate
-              </Button> : null}
-            {onAcceptSample ? <Button
+              </Button>
+            ) : null}
+            {onAcceptSample ? (
+              <Button
                 size="sm"
-                leftSection={<IconCheck size={14} />}
+                leftSection={<IconCheck aria-hidden="true" size={14} />}
                 onClick={onAcceptSample}
                 disabled={isGenerating}
               >
                 Accept
-              </Button> : null}
+              </Button>
+            ) : null}
           </Group>
         </>
       ) : (
         <Button
-          leftSection={<IconWand size={14} />}
+          leftSection={<IconWand aria-hidden="true" size={14} />}
           onClick={onGenerateSample}
           loading={isGenerating}
           size="sm"

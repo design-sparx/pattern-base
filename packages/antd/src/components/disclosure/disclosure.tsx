@@ -29,7 +29,7 @@ export function Disclosure({
 
   if (variant === "badge") {
     return (
-      <Tag color={color} icon={<RobotOutlined />}>
+      <Tag color={color} icon={<RobotOutlined aria-hidden="true" />}>
         {label}
         {model ? (
           <Text type="secondary" style={{ marginLeft: 4 }}>
@@ -45,7 +45,7 @@ export function Disclosure({
       <Alert
         type="info"
         showIcon
-        icon={<RobotOutlined />}
+        icon={<RobotOutlined aria-hidden="true" />}
         message={
           <Space>
             <span>{label}</span>
@@ -65,7 +65,7 @@ export function Disclosure({
   // inline
   return (
     <Text type="secondary" style={{ fontSize: 12 }}>
-      <RobotOutlined style={{ marginRight: 4 }} />
+      <RobotOutlined aria-hidden="true" style={{ marginRight: 4 }} />
       {label}
       {model ? ` (${model})` : null}
     </Text>

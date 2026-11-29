@@ -46,7 +46,7 @@ export function SavedStyles({
             }
           }}
         >
-          <Save className="size-3.5" />
+          <Save aria-hidden="true" className="size-3.5" />
           Save
         </Button>
       </div>
@@ -71,7 +71,7 @@ export function SavedStyles({
                     <span className="text-sm font-semibold">{style.name}</span>
                     {style.isDefault ? (
                       <Badge variant="secondary" className="text-xs">
-                        <Star className="size-2.5" />
+                        <Star aria-hidden="true" className="size-2.5" />
                         Default
                       </Badge>
                     ) : null}
@@ -98,7 +98,7 @@ export function SavedStyles({
                     }}
                     aria-label={`Delete ${style.name}`}
                   >
-                    <Trash2 className="size-3.5" />
+                    <Trash2 aria-hidden="true" className="size-3.5" />
                   </Button>
                 ) : null}
               </CardContent>
@@ -146,7 +146,7 @@ export function SavedStyles({
                   }}
                   aria-label={`Delete ${style.name}`}
                 >
-                  <Trash2 className="size-3.5" />
+                  <Trash2 aria-hidden="true" className="size-3.5" />
                 </Button>
               ) : null}
             </div>

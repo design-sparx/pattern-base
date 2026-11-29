@@ -76,7 +76,11 @@ export function Describe({
       extra={
         <Space>
           {onCopy ? (
-            <Button size="small" icon={<CopyOutlined />} onClick={onCopy}>
+            <Button
+              size="small"
+              icon={<CopyOutlined aria-hidden="true" />}
+              onClick={onCopy}
+            >
               Copy
             </Button>
           ) : null}
@@ -84,7 +88,7 @@ export function Describe({
             <Button
               size="small"
               variant="solid"
-              icon={<SendOutlined />}
+              icon={<SendOutlined aria-hidden="true" />}
               onClick={() => {
                 onReuse(inferredPrompt);
               }}

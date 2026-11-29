@@ -47,8 +47,13 @@ export function Summary({
           )}
           {onCopy ? (
             <Tooltip label="Copy">
-              <ActionIcon variant="subtle" size="sm" onClick={onCopy}>
-                <IconCopy size={14} />
+              <ActionIcon
+                variant="subtle"
+                size="sm"
+                onClick={onCopy}
+                aria-label="Copy"
+              >
+                <IconCopy aria-hidden="true" size={14} />
               </ActionIcon>
             </Tooltip>
           ) : null}
@@ -57,17 +62,23 @@ export function Summary({
               <ActionIcon
                 variant="subtle"
                 size="sm"
+                aria-label="Regenerate"
                 onClick={onRegenerate}
                 disabled={isGenerating}
               >
-                <IconRefresh size={14} />
+                <IconRefresh aria-hidden="true" size={14} />
               </ActionIcon>
             </Tooltip>
           ) : null}
           {onExpand ? (
             <Tooltip label="Expand">
-              <ActionIcon variant="subtle" size="sm" onClick={onExpand}>
-                <IconZoomIn size={14} />
+              <ActionIcon
+                variant="subtle"
+                size="sm"
+                onClick={onExpand}
+                aria-label="Expand"
+              >
+                <IconZoomIn aria-hidden="true" size={14} />
               </ActionIcon>
             </Tooltip>
           ) : null}
@@ -75,14 +86,15 @@ export function Summary({
             <ActionIcon
               variant="subtle"
               size="sm"
+              aria-label={collapsed ? "Expand summary" : "Collapse summary"}
               onClick={() => {
                 setCollapsed((c) => !c);
               }}
             >
               {collapsed ? (
-                <IconChevronDown size={14} />
+                <IconChevronDown aria-hidden="true" size={14} />
               ) : (
-                <IconChevronUp size={14} />
+                <IconChevronUp aria-hidden="true" size={14} />
               )}
             </ActionIcon>
           )}

@@ -36,13 +36,13 @@ function StepStatus({
   isExecuting: boolean;
 }) {
   if (isError) {
-    return <X className="size-3" />;
+    return <X aria-hidden="true" className="size-3" />;
   }
   if (isDone) {
-    return <Check className="size-3" />;
+    return <Check aria-hidden="true" className="size-3" />;
   }
   if (isActive && isExecuting) {
-    return <Loader2 className="size-3 animate-spin" />;
+    return <Loader2 aria-hidden="true" className="size-3 animate-spin" />;
   }
   return <span>{index + 1}</span>;
 }
@@ -167,7 +167,9 @@ export function ChainedAction({
         disabled={steps.every((s) => s.status === "completed")}
         size="sm"
       >
-        {isExecuting ? <Loader2 className="size-3.5 animate-spin" /> : null}
+        {isExecuting ? (
+          <Loader2 aria-hidden="true" className="size-3.5 animate-spin" />
+        ) : null}
         Execute
       </Button>
     </div>

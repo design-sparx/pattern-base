@@ -23,7 +23,7 @@ export function Branches({
           style={{ paddingLeft: (branch.depth ?? 0) * 16 }}
         >
           <div className="flex items-center gap-2">
-            <GitBranch className="size-3" />
+            <GitBranch aria-hidden="true" className="size-3" />
             <span
               className={`text-sm ${activeBranchId === branch.id ? "font-semibold" : ""} cursor-pointer`}
               role="button"

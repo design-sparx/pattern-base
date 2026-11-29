@@ -66,7 +66,13 @@ export function OpenInput({
         />
         <Button
           variant="solid"
-          icon={isLoading ? <LoadingOutlined /> : <SendOutlined />}
+          icon={
+            isLoading ? (
+              <LoadingOutlined aria-hidden="true" />
+            ) : (
+              <SendOutlined aria-hidden="true" />
+            )
+          }
           onClick={handleSubmit}
           disabled={!value.trim() || isLoading}
           loading={isLoading}

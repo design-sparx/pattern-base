@@ -22,7 +22,7 @@ export function SampleResponse({
           <Text strong>{title}</Text>
           <Button
             size="small"
-            icon={<EyeOutlined />}
+            icon={<EyeOutlined aria-hidden="true" />}
             loading={isGenerating}
             onClick={onGenerateSample}
           >
@@ -42,7 +42,7 @@ export function SampleResponse({
         <Space>
           <Button
             size="small"
-            icon={<EyeOutlined />}
+            icon={<EyeOutlined aria-hidden="true" />}
             loading={isGenerating}
             onClick={onGenerateSample}
           >
@@ -51,7 +51,7 @@ export function SampleResponse({
           {onRegenerateSample ? (
             <Button
               size="small"
-              icon={<ReloadOutlined />}
+              icon={<ReloadOutlined aria-hidden="true" />}
               disabled={isGenerating}
               onClick={onRegenerateSample}
             >
@@ -62,7 +62,7 @@ export function SampleResponse({
             <Button
               variant="solid"
               size="small"
-              icon={<CheckOutlined />}
+              icon={<CheckOutlined aria-hidden="true" />}
               disabled={!sample || isGenerating}
               onClick={onAcceptSample}
             >

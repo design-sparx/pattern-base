@@ -30,8 +30,11 @@ export function Attachments({
 
   return (
     <Stack gap="sm">
-      {canAdd ? <Dropzone
-          onDrop={(files) => { onAdd(files as unknown as File[]); }}
+      {canAdd ? (
+        <Dropzone
+          onDrop={(files) => {
+            onAdd(files as unknown as File[]);
+          }}
           accept={mimeTypes}
           multiple
         >
@@ -41,20 +44,26 @@ export function Attachments({
             style={{ minHeight: 60, pointerEvents: "none" }}
           >
             <Dropzone.Accept>
-              <IconUpload size={20} />
+              <IconUpload aria-hidden="true" size={20} />
             </Dropzone.Accept>
             <Dropzone.Idle>
-              <IconUpload size={20} style={{ opacity: 0.4 }} />
+              <IconUpload
+                aria-hidden="true"
+                size={20}
+                style={{ opacity: 0.4 }}
+              />
             </Dropzone.Idle>
             <Text size="sm" c="dimmed">
               Drop files here or click to upload
             </Text>
           </Group>
-        </Dropzone> : null}
+        </Dropzone>
+      ) : null}
 
       {attachments.map((a) => (
         <Group key={a.id} gap="sm" align="flex-start">
-          {showPreview && a.previewUrl ? <img
+          {showPreview && a.previewUrl ? (
+            <img
               src={a.previewUrl}
               alt={a.name}
               style={{
@@ -63,7 +72,8 @@ export function Attachments({
                 objectFit: "cover",
                 borderRadius: 4,
               }}
-            /> : null}
+            />
+          ) : null}
           <Stack gap={2} style={{ flex: 1 }}>
             <Group justify="space-between" align="center">
               <Text size="sm" fw={500}>
@@ -73,9 +83,11 @@ export function Attachments({
                 variant="subtle"
                 color="red"
                 size="sm"
-                onClick={() => { onRemove(a.id); }}
+                onClick={() => {
+                  onRemove(a.id);
+                }}
               >
-                <IconTrash size={14} />
+                <IconTrash aria-hidden="true" size={14} />
               </ActionIcon>
             </Group>
             <Group gap="xs">

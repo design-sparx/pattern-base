@@ -21,7 +21,7 @@ export function IncognitoMode({
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <EyeOff className="size-5 opacity-70" />
+          <EyeOff aria-hidden="true" className="size-5 opacity-70" />
           <div className="flex flex-col gap-0.5">
             <div className="flex items-center gap-2">
               <span className="text-sm font-semibold">{title}</span>
@@ -46,7 +46,7 @@ export function IncognitoMode({
 
       {enabled && retentionNotice ? (
         <Alert>
-          <EyeOff className="size-4" />
+          <EyeOff aria-hidden="true" className="size-4" />
           <AlertDescription>
             <span className="text-xs">{retentionNotice}</span>
           </AlertDescription>
@@ -64,7 +64,7 @@ export function IncognitoMode({
   if (variant === "banner") {
     return (
       <Alert>
-        <EyeOff className="size-4" />
+        <EyeOff aria-hidden="true" className="size-4" />
         <AlertDescription>{inner}</AlertDescription>
       </Alert>
     );

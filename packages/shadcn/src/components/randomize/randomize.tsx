@@ -32,7 +32,7 @@ export function Randomize({
               disabled={isRandomizing}
               aria-label={label}
             >
-              <Dice5 className="size-4" />
+              <Dice5 aria-hidden="true" className="size-4" />
             </Button>
           </TooltipTrigger>
           <TooltipContent>{label}</TooltipContent>
@@ -50,7 +50,7 @@ export function Randomize({
         disabled={isRandomizing}
         aria-label={label}
       >
-        <Shuffle className="size-5" />
+        <Shuffle aria-hidden="true" className="size-5" />
       </Button>
     );
   }
@@ -64,7 +64,7 @@ export function Randomize({
           onClick={onRandomize}
           disabled={isRandomizing}
         >
-          <Dice5 className="size-3.5" />
+          <Dice5 aria-hidden="true" className="size-3.5" />
           {label}
         </Button>
       </div>
@@ -87,7 +87,7 @@ export function Randomize({
                   onClick={onRandomize}
                   aria-label="Randomize seed"
                 >
-                  <Dice5 className="size-3" />
+                  <Dice5 aria-hidden="true" className="size-3" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent>Randomize seed</TooltipContent>

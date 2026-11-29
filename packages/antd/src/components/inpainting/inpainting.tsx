@@ -39,7 +39,7 @@ export function Inpainting({
               }}
             >
               {selectedRegionId === region.id ? (
-                <CheckOutlined style={{ marginRight: 4 }} />
+                <CheckOutlined aria-hidden="true" style={{ marginRight: 4 }} />
               ) : null}
               {region.label ?? `Region ${region.id}`}
             </Tag>

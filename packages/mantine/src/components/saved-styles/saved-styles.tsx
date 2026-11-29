@@ -29,20 +29,24 @@ export function SavedStyles({
 
   return (
     <Stack gap="sm">
-      {title ? <Text fw={600} size="sm">
+      {title ? (
+        <Text fw={600} size="sm">
           {title}
-        </Text> : null}
+        </Text>
+      ) : null}
 
       <Group gap="xs">
         <TextInput
           placeholder="Style name..."
           value={saveName}
-          onChange={(e) => { setSaveName(e.currentTarget.value); }}
+          onChange={(e) => {
+            setSaveName(e.currentTarget.value);
+          }}
           size="sm"
           style={{ flex: 1 }}
         />
         <Button
-          leftSection={<IconDeviceFloppy size={14} />}
+          leftSection={<IconDeviceFloppy aria-hidden="true" size={14} />}
           variant="default"
           size="sm"
           onClick={() => {
@@ -71,7 +75,9 @@ export function SavedStyles({
                     ? "2px solid var(--mantine-color-violet-6)"
                     : undefined,
               }}
-              onClick={() => { onSelectStyle(style.id); }}
+              onClick={() => {
+                onSelectStyle(style.id);
+              }}
             >
               <Group justify="space-between" align="center">
                 <Stack gap={2}>
@@ -79,25 +85,30 @@ export function SavedStyles({
                     <Text size="sm" fw={600}>
                       {style.name}
                     </Text>
-                    {style.isDefault ? <Badge
+                    {style.isDefault ? (
+                      <Badge
                         size="xs"
                         variant="light"
                         color="yellow"
-                        leftSection={<IconStar size={10} />}
+                        leftSection={<IconStar aria-hidden="true" size={10} />}
                       >
                         Default
-                      </Badge> : null}
+                      </Badge>
+                    ) : null}
                     {selectedStyleId === style.id && (
                       <Badge size="xs" variant="filled" color="violet">
                         Active
                       </Badge>
                     )}
                   </Group>
-                  {style.description ? <Text size="xs" c="dimmed">
+                  {style.description ? (
+                    <Text size="xs" c="dimmed">
                       {style.description}
-                    </Text> : null}
+                    </Text>
+                  ) : null}
                 </Stack>
-                {onDeleteStyle ? <ActionIcon
+                {onDeleteStyle ? (
+                  <ActionIcon
                     variant="subtle"
                     color="red"
                     size="sm"
@@ -106,8 +117,9 @@ export function SavedStyles({
                       onDeleteStyle(style.id);
                     }}
                   >
-                    <IconTrash size={14} />
-                  </ActionIcon> : null}
+                    <IconTrash aria-hidden="true" size={14} />
+                  </ActionIcon>
+                ) : null}
               </Group>
             </Card>
           ))}
@@ -119,28 +131,36 @@ export function SavedStyles({
               <Group
                 gap="xs"
                 style={{ cursor: "pointer", flex: 1 }}
-                onClick={() => { onSelectStyle(style.id); }}
+                onClick={() => {
+                  onSelectStyle(style.id);
+                }}
               >
                 <Text size="sm" fw={selectedStyleId === style.id ? 600 : 400}>
                   {style.name}
                 </Text>
-                {style.isDefault ? <Badge size="xs" variant="light" color="yellow">
+                {style.isDefault ? (
+                  <Badge size="xs" variant="light" color="yellow">
                     Default
-                  </Badge> : null}
+                  </Badge>
+                ) : null}
                 {selectedStyleId === style.id && (
                   <Badge size="xs" variant="filled" color="violet">
                     Active
                   </Badge>
                 )}
               </Group>
-              {onDeleteStyle ? <ActionIcon
+              {onDeleteStyle ? (
+                <ActionIcon
                   variant="subtle"
                   color="red"
                   size="sm"
-                  onClick={() => { onDeleteStyle(style.id); }}
+                  onClick={() => {
+                    onDeleteStyle(style.id);
+                  }}
                 >
-                  <IconTrash size={14} />
-                </ActionIcon> : null}
+                  <IconTrash aria-hidden="true" size={14} />
+                </ActionIcon>
+              ) : null}
             </Group>
           ))}
         </Stack>

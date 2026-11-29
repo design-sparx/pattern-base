@@ -49,7 +49,11 @@ export function Summary({
                   aria-label="Copy"
                   onClick={onCopy}
                 >
-                  <Copy data-icon="inline-start" className="size-3.5" />
+                  <Copy
+                    aria-hidden="true"
+                    data-icon="inline-start"
+                    className="size-3.5"
+                  />
                 </Button>
               </TooltipTrigger>
               <TooltipContent>Copy</TooltipContent>
@@ -65,7 +69,11 @@ export function Summary({
                   onClick={onRegenerate}
                   disabled={isGenerating}
                 >
-                  <RefreshCw data-icon="inline-start" className="size-3.5" />
+                  <RefreshCw
+                    aria-hidden="true"
+                    data-icon="inline-start"
+                    className="size-3.5"
+                  />
                 </Button>
               </TooltipTrigger>
               <TooltipContent>Regenerate</TooltipContent>
@@ -80,7 +88,11 @@ export function Summary({
                   aria-label="Expand"
                   onClick={onExpand}
                 >
-                  <ZoomIn data-icon="inline-start" className="size-3.5" />
+                  <ZoomIn
+                    aria-hidden="true"
+                    data-icon="inline-start"
+                    className="size-3.5"
+                  />
                 </Button>
               </TooltipTrigger>
               <TooltipContent>Expand</TooltipContent>
@@ -96,9 +108,9 @@ export function Summary({
               }}
             >
               {collapsed ? (
-                <ChevronDown className="size-3.5" />
+                <ChevronDown aria-hidden="true" className="size-3.5" />
               ) : (
-                <ChevronUp className="size-3.5" />
+                <ChevronUp aria-hidden="true" className="size-3.5" />
               )}
             </Button>
           ) : null}

@@ -14,9 +14,9 @@ const statusVariant: Record<string, "default" | "secondary" | "destructive"> = {
 };
 
 const statusIcon: Record<string, React.ReactNode> = {
-  verified: <Check className="size-3" />,
-  disputed: <X className="size-3" />,
-  uncertain: <HelpCircle className="size-3" />,
+  verified: <Check aria-hidden="true" className="size-3" />,
+  disputed: <X aria-hidden="true" className="size-3" />,
+  uncertain: <HelpCircle aria-hidden="true" className="size-3" />,
 };
 
 export function Verification({
@@ -72,7 +72,7 @@ export function Verification({
                     rel="noopener noreferrer"
                     className="text-primary flex items-center gap-1 text-xs"
                   >
-                    <ExternalLink className="size-2.5" />
+                    <ExternalLink aria-hidden="true" className="size-2.5" />
                     {claim.source ?? "Source"}
                   </a>
                 ) : null}
