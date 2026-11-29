@@ -3,16 +3,10 @@ import { useState } from "react";
 
 import type { ConsentProps } from "@patternbase/core";
 
-export function Consent({
-  items,
-  onAccept,
-  onDecline,
-  title,
-  description,
-  acceptLabel = "Accept",
-  declineLabel = "Decline",
-  variant = "inline",
-}: ConsentProps) {
+type ConsentPartProps = Omit<ConsentProps, "variant">;
+
+/** State shared by every part; each part calls it, so a part works alone. */
+function useConsent({ items, onAccept }: ConsentPartProps) {
   const [checked, setChecked] = useState<Record<string, boolean>>(
     Object.fromEntries(
       items.map((item) => [item.id, item.defaultChecked ?? false]),
@@ -33,7 +27,22 @@ export function Consent({
     onAccept(acceptedIds);
   };
 
-  const inner = (
+  return { checked, toggle, allRequiredChecked, handleAccept };
+}
+
+function ConsentBody(props: ConsentPartProps) {
+  const {
+    items,
+    onDecline,
+    title,
+    description,
+    acceptLabel = "Accept",
+    declineLabel = "Decline",
+  } = props;
+  const { checked, toggle, allRequiredChecked, handleAccept } =
+    useConsent(props);
+
+  return (
     <Stack gap="sm">
       {title ? <Text fw={600}>{title}</Text> : null}
       {description ? (
@@ -86,14 +95,30 @@ export function Consent({
       </Stack>
     </Stack>
   );
+}
 
-  if (variant === "inline") {
-    return inner;
-  }
+export function ConsentInline(props: ConsentPartProps) {
+  return <ConsentBody {...props} />;
+}
 
+export function ConsentModal(props: ConsentPartProps) {
   return (
     <Card withBorder padding="md">
-      {inner}
+      <ConsentBody {...props} />
     </Card>
   );
+}
+
+export function ConsentBanner(props: ConsentPartProps) {
+  return (
+    <Card withBorder padding="md">
+      <ConsentBody {...props} />
+    </Card>
+  );
+}
+
+export function Consent({ variant = "inline", ...props }: ConsentProps) {
+  if (variant === "inline") return <ConsentInline {...props} />;
+  if (variant === "modal") return <ConsentModal {...props} />;
+  return <ConsentBanner {...props} />;
 }
