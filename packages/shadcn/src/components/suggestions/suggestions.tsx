@@ -4,40 +4,44 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
-export function Suggestions({
+type SuggestionsPartProps = Omit<SuggestionsProps, "variant">;
+
+export function SuggestionsChip({
+  suggestions,
+  onSelect,
+}: SuggestionsPartProps) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {suggestions.map((s) => (
+        <Badge
+          key={s.id}
+          variant="secondary"
+          className="cursor-pointer"
+          role="button"
+          tabIndex={0}
+          onClick={() => {
+            onSelect(s);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              onSelect(s);
+            }
+          }}
+        >
+          {s.icon ? <span className="mr-1">{s.icon}</span> : null}
+          {s.title}
+        </Badge>
+      ))}
+    </div>
+  );
+}
+
+export function SuggestionsCard({
   suggestions,
   onSelect,
   columns = 2,
-  variant = "card",
-}: SuggestionsProps) {
-  if (variant === "chip") {
-    return (
-      <div className="flex flex-wrap gap-2">
-        {suggestions.map((s) => (
-          <Badge
-            key={s.id}
-            variant="secondary"
-            className="cursor-pointer"
-            role="button"
-            tabIndex={0}
-            onClick={() => {
-              onSelect(s);
-            }}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                onSelect(s);
-              }
-            }}
-          >
-            {s.icon ? <span className="mr-1">{s.icon}</span> : null}
-            {s.title}
-          </Badge>
-        ))}
-      </div>
-    );
-  }
-
+}: SuggestionsPartProps) {
   let gridClass = "grid-cols-4";
   if (columns === 2) gridClass = "grid-cols-2";
   else if (columns === 3) gridClass = "grid-cols-3";
@@ -73,4 +77,9 @@ export function Suggestions({
       ))}
     </div>
   );
+}
+
+export function Suggestions({ variant = "card", ...props }: SuggestionsProps) {
+  if (variant === "chip") return <SuggestionsChip {...props} />;
+  return <SuggestionsCard {...props} />;
 }

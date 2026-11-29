@@ -5,15 +5,10 @@ import type { ConsentProps } from "@patternbase/core";
 
 const { Text } = Typography;
 
-export function Consent({
-  items,
-  onAccept,
-  onDecline,
-  title,
-  description,
-  acceptLabel = "Accept",
-  declineLabel = "Decline",
-}: Readonly<ConsentProps>) {
+type ConsentPartProps = Readonly<Omit<ConsentProps, "variant">>;
+
+/** State shared by every part; each part calls it, so a part works alone. */
+function useConsent({ items, onAccept }: ConsentPartProps) {
   const [checked, setChecked] = useState<Set<string>>(() => {
     const initial = new Set<string>();
     for (const item of items) {
@@ -34,6 +29,27 @@ export function Consent({
       return next;
     });
   };
+
+  return {
+    checked,
+    requiredMet,
+    toggle,
+    accept: () => {
+      onAccept(Array.from(checked));
+    },
+  };
+}
+
+function ConsentCard(props: ConsentPartProps) {
+  const {
+    items,
+    onDecline,
+    title,
+    description,
+    acceptLabel = "Accept",
+    declineLabel = "Decline",
+  } = props;
+  const { checked, requiredMet, toggle, accept } = useConsent(props);
 
   return (
     <Card size="small">
@@ -84,9 +100,7 @@ export function Consent({
           variant="solid"
           size="small"
           disabled={!requiredMet}
-          onClick={() => {
-            onAccept(Array.from(checked));
-          }}
+          onClick={accept}
         >
           {acceptLabel}
         </Button>
@@ -98,4 +112,27 @@ export function Consent({
       </Space>
     </Card>
   );
+}
+
+// Ant Design renders every Variant as the same card; the parts exist so the
+// export names match the other UI libraries.
+export function ConsentModal(props: ConsentPartProps) {
+  return <ConsentCard {...props} />;
+}
+
+export function ConsentInline(props: ConsentPartProps) {
+  return <ConsentCard {...props} />;
+}
+
+export function ConsentBanner(props: ConsentPartProps) {
+  return <ConsentCard {...props} />;
+}
+
+export function Consent({
+  variant = "inline",
+  ...props
+}: Readonly<ConsentProps>) {
+  if (variant === "modal") return <ConsentModal {...props} />;
+  if (variant === "banner") return <ConsentBanner {...props} />;
+  return <ConsentInline {...props} />;
 }

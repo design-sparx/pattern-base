@@ -27,15 +27,17 @@ function renderDetailValue(detail: Detail) {
   return <Text size="xs">{detail.value}</Text>;
 }
 
-export function PromptDetails({
+type PromptDetailsPartProps = Omit<PromptDetailsProps, "variant">;
+
+/** Unexported: the content both parts wrap in their own container. */
+function PromptDetailsBody({
   prompt,
   details,
   timestamp,
   model,
   tokenCount,
-  variant = "card",
-}: PromptDetailsProps) {
-  const inner = (
+}: PromptDetailsPartProps) {
+  return (
     <Stack gap="sm">
       <Group justify="space-between" align="center">
         <Text fw={600} size="sm">
@@ -79,14 +81,28 @@ export function PromptDetails({
       )}
     </Stack>
   );
+}
 
-  if (variant === "inline") {
-    return <Stack gap="sm">{inner}</Stack>;
-  }
+export function PromptDetailsInline(props: PromptDetailsPartProps) {
+  return (
+    <Stack gap="sm">
+      <PromptDetailsBody {...props} />
+    </Stack>
+  );
+}
 
+export function PromptDetailsCard(props: PromptDetailsPartProps) {
   return (
     <Card padding="sm" withBorder>
-      {inner}
+      <PromptDetailsBody {...props} />
     </Card>
   );
+}
+
+export function PromptDetails({
+  variant = "card",
+  ...props
+}: PromptDetailsProps) {
+  if (variant === "inline") return <PromptDetailsInline {...props} />;
+  return <PromptDetailsCard {...props} />;
 }

@@ -4,14 +4,16 @@ import type { PromptDetailsProps } from "@patternbase/core";
 
 const { Text, Link } = Typography;
 
-export function PromptDetails({
+type PromptDetailsPartProps = Omit<PromptDetailsProps, "variant">;
+
+/** Unexported: the content both parts wrap in their own container. */
+function PromptDetailsBody({
   prompt,
   details,
   timestamp,
   model,
   tokenCount,
-  variant = "card",
-}: Readonly<PromptDetailsProps>) {
+}: Readonly<PromptDetailsPartProps>) {
   const metaItems = (
     <Space wrap style={{ marginTop: 8 }}>
       {model ? <Tag>{model}</Tag> : null}
@@ -49,21 +51,35 @@ export function PromptDetails({
     </div>
   );
 
-  if (variant === "inline") {
-    return (
-      <div>
-        <Text style={{ fontSize: 13 }}>{prompt}</Text>
-        {detailList}
-        {metaItems}
-      </div>
-    );
-  }
-
   return (
-    <Card size="small">
+    <>
       <Text style={{ fontSize: 13 }}>{prompt}</Text>
       {detailList}
       {metaItems}
+    </>
+  );
+}
+
+export function PromptDetailsInline(props: Readonly<PromptDetailsPartProps>) {
+  return (
+    <div>
+      <PromptDetailsBody {...props} />
+    </div>
+  );
+}
+
+export function PromptDetailsCard(props: Readonly<PromptDetailsPartProps>) {
+  return (
+    <Card size="small">
+      <PromptDetailsBody {...props} />
     </Card>
   );
+}
+
+export function PromptDetails({
+  variant = "card",
+  ...props
+}: Readonly<PromptDetailsProps>) {
+  if (variant === "inline") return <PromptDetailsInline {...props} />;
+  return <PromptDetailsCard {...props} />;
 }

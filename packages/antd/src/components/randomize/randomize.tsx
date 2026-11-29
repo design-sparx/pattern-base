@@ -2,15 +2,20 @@ import { Button, Input, Space, Spin } from "antd";
 
 import type { RandomizeProps } from "@patternbase/core";
 
-export function Randomize({
+type RandomizePartProps = Omit<RandomizeProps, "variant">;
+
+/** Unexported: the three parts differ only in how this one control is styled. */
+function RandomizeControl({
   onRandomize,
   isRandomizing = false,
   currentSeed,
   onSeedChange,
   showSeed = false,
   label = "Randomize",
-  variant = "button",
-}: Readonly<RandomizeProps>) {
+  variant,
+}: Readonly<
+  RandomizeProps & { variant: NonNullable<RandomizeProps["variant"]> }
+>) {
   const button = (
     <Button
       type={variant === "icon" ? "text" : "default"}
@@ -23,7 +28,7 @@ export function Randomize({
       {!isRandomizing ? (
         <>
           <span style={{ marginRight: variant !== "icon" ? 4 : 0 }}>
-            {"\uD83C\uDFB2"}
+            {"🎲"}
           </span>
           {variant !== "icon" ? label : null}
         </>
@@ -50,4 +55,25 @@ export function Randomize({
   }
 
   return button;
+}
+
+export function RandomizeButton(props: Readonly<RandomizePartProps>) {
+  return <RandomizeControl {...props} variant="button" />;
+}
+
+export function RandomizeIcon(props: Readonly<RandomizePartProps>) {
+  return <RandomizeControl {...props} variant="icon" />;
+}
+
+export function RandomizeFab(props: Readonly<RandomizePartProps>) {
+  return <RandomizeControl {...props} variant="fab" />;
+}
+
+export function Randomize({
+  variant = "button",
+  ...props
+}: Readonly<RandomizeProps>) {
+  if (variant === "icon") return <RandomizeIcon {...props} />;
+  if (variant === "fab") return <RandomizeFab {...props} />;
+  return <RandomizeButton {...props} />;
 }

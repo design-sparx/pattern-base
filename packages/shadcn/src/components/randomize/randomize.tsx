@@ -11,50 +11,59 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
-export function Randomize({
+type RandomizePartProps = Omit<RandomizeProps, "variant">;
+
+export function RandomizeIcon({
+  onRandomize,
+  isRandomizing = false,
+  label = "Randomize",
+}: RandomizePartProps) {
+  return (
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            size="icon"
+            variant="outline"
+            onClick={onRandomize}
+            disabled={isRandomizing}
+            aria-label={label}
+          >
+            <Dice5 aria-hidden="true" className="size-4" />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>{label}</TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  );
+}
+
+export function RandomizeFab({
+  onRandomize,
+  isRandomizing = false,
+  label = "Randomize",
+}: RandomizePartProps) {
+  return (
+    <Button
+      size="icon-lg"
+      className="rounded-full"
+      onClick={onRandomize}
+      disabled={isRandomizing}
+      aria-label={label}
+    >
+      <Shuffle aria-hidden="true" className="size-5" />
+    </Button>
+  );
+}
+
+export function RandomizeButton({
   onRandomize,
   isRandomizing = false,
   currentSeed,
   onSeedChange,
   showSeed = false,
   label = "Randomize",
-  variant = "button",
-}: RandomizeProps) {
-  if (variant === "icon") {
-    return (
-      <TooltipProvider>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              size="icon"
-              variant="outline"
-              onClick={onRandomize}
-              disabled={isRandomizing}
-              aria-label={label}
-            >
-              <Dice5 aria-hidden="true" className="size-4" />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent>{label}</TooltipContent>
-        </Tooltip>
-      </TooltipProvider>
-    );
-  }
-
-  if (variant === "fab") {
-    return (
-      <Button
-        size="icon-lg"
-        className="rounded-full"
-        onClick={onRandomize}
-        disabled={isRandomizing}
-        aria-label={label}
-      >
-        <Shuffle aria-hidden="true" className="size-5" />
-      </Button>
-    );
-  }
-
+}: RandomizePartProps) {
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center gap-2">
@@ -102,4 +111,10 @@ export function Randomize({
       ) : null}
     </div>
   );
+}
+
+export function Randomize({ variant = "button", ...props }: RandomizeProps) {
+  if (variant === "icon") return <RandomizeIcon {...props} />;
+  if (variant === "fab") return <RandomizeFab {...props} />;
+  return <RandomizeButton {...props} />;
 }

@@ -26,15 +26,17 @@ function renderDetailValue(detail: PromptDetail) {
   return <span className="text-xs">{detail.value}</span>;
 }
 
-export function PromptDetails({
+type PromptDetailsPartProps = Omit<PromptDetailsProps, "variant">;
+
+/** Unexported: the content both parts wrap in their own container. */
+function PromptDetailsBody({
   prompt,
   details,
   timestamp,
   model,
   tokenCount,
-  variant = "card",
-}: PromptDetailsProps) {
-  const inner = (
+}: PromptDetailsPartProps) {
+  return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
         <span className="text-sm font-semibold">Prompt Details</span>
@@ -70,14 +72,30 @@ export function PromptDetails({
       ) : null}
     </div>
   );
+}
 
-  if (variant === "inline") {
-    return <div className="flex flex-col gap-3">{inner}</div>;
-  }
+export function PromptDetailsInline(props: PromptDetailsPartProps) {
+  return (
+    <div className="flex flex-col gap-3">
+      <PromptDetailsBody {...props} />
+    </div>
+  );
+}
 
+export function PromptDetailsCard(props: PromptDetailsPartProps) {
   return (
     <Card className="p-3">
-      <CardContent className="p-0">{inner}</CardContent>
+      <CardContent className="p-0">
+        <PromptDetailsBody {...props} />
+      </CardContent>
     </Card>
   );
+}
+
+export function PromptDetails({
+  variant = "card",
+  ...props
+}: PromptDetailsProps) {
+  if (variant === "inline") return <PromptDetailsInline {...props} />;
+  return <PromptDetailsCard {...props} />;
 }

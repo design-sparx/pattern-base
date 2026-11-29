@@ -3,7 +3,9 @@ import userEvent from "@testing-library/user-event";
 
 import type { StarterPrompt } from "@patternbase/core";
 
-import { Suggestions } from "./suggestions";
+import { describeVariantParts } from "@/test/variant-parts";
+
+import { Suggestions, SuggestionsCard, SuggestionsChip } from "./suggestions";
 
 const prompts: StarterPrompt[] = [
   {
@@ -53,3 +55,10 @@ describe("Suggestions", () => {
     expect(grid).toHaveClass("grid", "grid-cols-4");
   });
 });
+
+describeVariantParts(
+  "Suggestions",
+  Suggestions,
+  { card: SuggestionsCard, chip: SuggestionsChip },
+  { suggestions: prompts, onSelect: () => undefined, columns: 3 },
+);

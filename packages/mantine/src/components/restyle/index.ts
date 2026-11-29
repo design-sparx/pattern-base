@@ -1,1 +1,6 @@
-export { Restyle } from "./restyle";
+export {
+  Restyle,
+  RestyleGallery,
+  RestylePresets,
+  RestyleSlider,
+} from "./restyle";

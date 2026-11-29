@@ -1,1 +1,6 @@
-export { Randomize } from "./randomize";
+export {
+  Randomize,
+  RandomizeButton,
+  RandomizeFab,
+  RandomizeIcon,
+} from "./randomize";

@@ -24,6 +24,105 @@ export interface PatternChangelogEntry {
 export const patternChangelog: Readonly<
   Record<string, readonly PatternChangelogEntry[]>
 > = {
+  randomize: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds RandomizeButton, RandomizeIcon and RandomizeFab parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  "initial-cta": [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds InitialCtaCentered, InitialCtaCards and InitialCtaMinimal parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  suggestions: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds SuggestionsCard and SuggestionsChip parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  "prompt-details": [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds PromptDetailsCard and PromptDetailsInline parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  restyle: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds RestylePresets, RestyleGallery and RestyleSlider parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  expand: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds ExpandButton, ExpandAccordion and ExpandInline parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  summary: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds SummaryCard, SummaryInline and SummaryCollapsible parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  describe: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds DescribePanel and DescribeInline parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  regenerate: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds RegenerateButton, RegenerateIcon and RegenerateDropdown parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  consent: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds ConsentModal, ConsentInline and ConsentBanner parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  disclosure: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds DisclosureBadge, DisclosureBanner and DisclosureInline parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
   color: [
     {
       version: "unreleased",

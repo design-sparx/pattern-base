@@ -13,16 +13,10 @@ import {
 } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
 
-export function Consent({
-  items,
-  onAccept,
-  onDecline,
-  title,
-  description,
-  acceptLabel = "Accept",
-  declineLabel = "Decline",
-  variant = "inline",
-}: ConsentProps) {
+type ConsentPartProps = Omit<ConsentProps, "variant">;
+
+/** State shared by every part; each part calls it, so a part works alone. */
+function useConsent({ items, onAccept }: ConsentPartProps) {
   const [checked, setChecked] = useState<Record<string, boolean>>(
     Object.fromEntries(
       items.map((item) => [item.id, item.defaultChecked ?? false]),
@@ -43,7 +37,22 @@ export function Consent({
     onAccept(acceptedIds);
   };
 
-  const inner = (
+  return { checked, toggle, allRequiredChecked, handleAccept };
+}
+
+function ConsentBody(props: ConsentPartProps) {
+  const {
+    items,
+    onDecline,
+    title,
+    description,
+    acceptLabel = "Accept",
+    declineLabel = "Decline",
+  } = props;
+  const { checked, toggle, allRequiredChecked, handleAccept } =
+    useConsent(props);
+
+  return (
     <div className="flex flex-col gap-3">
       {title ? <span className="font-semibold">{title}</span> : null}
       {description ? (
@@ -96,27 +105,37 @@ export function Consent({
       </div>
     </div>
   );
+}
 
-  if (variant === "modal") {
-    return (
-      <Dialog open>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{title ?? "Consent"}</DialogTitle>
-          </DialogHeader>
-          {inner}
-        </DialogContent>
-      </Dialog>
-    );
-  }
+export function ConsentModal(props: ConsentPartProps) {
+  return (
+    <Dialog open>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>{props.title ?? "Consent"}</DialogTitle>
+        </DialogHeader>
+        <ConsentBody {...props} />
+      </DialogContent>
+    </Dialog>
+  );
+}
 
-  if (variant === "inline") {
-    return inner;
-  }
+export function ConsentInline(props: ConsentPartProps) {
+  return <ConsentBody {...props} />;
+}
 
+export function ConsentBanner(props: ConsentPartProps) {
   return (
     <Card className="p-4">
-      <CardContent className="p-0">{inner}</CardContent>
+      <CardContent className="p-0">
+        <ConsentBody {...props} />
+      </CardContent>
     </Card>
   );
+}
+
+export function Consent({ variant = "inline", ...props }: ConsentProps) {
+  if (variant === "modal") return <ConsentModal {...props} />;
+  if (variant === "inline") return <ConsentInline {...props} />;
+  return <ConsentBanner {...props} />;
 }

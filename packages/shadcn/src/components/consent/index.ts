@@ -1,1 +1,1 @@
-export { Consent } from "./consent";
+export { Consent, ConsentBanner, ConsentInline, ConsentModal } from "./consent";

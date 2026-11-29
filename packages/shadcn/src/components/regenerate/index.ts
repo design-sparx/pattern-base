@@ -1,1 +1,6 @@
-export { Regenerate } from "./regenerate";
+export {
+  Regenerate,
+  RegenerateButton,
+  RegenerateDropdown,
+  RegenerateIcon,
+} from "./regenerate";

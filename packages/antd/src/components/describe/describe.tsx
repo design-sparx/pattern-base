@@ -5,7 +5,9 @@ import type { DescribeProps } from "@patternbase/core";
 
 const { Text, Paragraph } = Typography;
 
-export function Describe({
+type DescribePartProps = Omit<DescribeProps, "variant">;
+
+export function DescribePanel({
   output,
   details,
   inferredPrompt,
@@ -14,60 +16,8 @@ export function Describe({
   onReuse,
   onCopy,
   title,
-  variant = "panel",
-}: Readonly<DescribeProps>) {
+}: Readonly<DescribePartProps>) {
   const { token } = theme.useToken();
-  if (variant === "inline") {
-    return (
-      <div>
-        {title ? (
-          <Text strong style={{ display: "block", marginBottom: 8 }}>
-            {title}
-          </Text>
-        ) : null}
-        <Paragraph
-          style={{
-            fontSize: 13,
-            background: token.colorBgLayout,
-            padding: 8,
-            borderRadius: 6,
-          }}
-        >
-          {output}
-        </Paragraph>
-        {inferredPrompt ? (
-          <div style={{ marginBottom: 8 }}>
-            <Text type="secondary" style={{ fontSize: 12 }}>
-              Inferred prompt:
-            </Text>
-            <pre
-              style={{
-                fontSize: 12,
-                margin: "4px 0 0",
-                padding: "8px 12px",
-                background: token.colorFillTertiary,
-                borderRadius: token.borderRadiusSM,
-                fontFamily: "monospace",
-                whiteSpace: "pre-wrap",
-                wordBreak: "break-all",
-              }}
-            >
-              {inferredPrompt}
-            </pre>
-          </div>
-        ) : null}
-        <Space wrap size={4}>
-          {details.map((d) => (
-            <Tag key={d.id}>
-              {d.label}: {d.value}
-            </Tag>
-          ))}
-          {model ? <Tag color="blue">{model}</Tag> : null}
-          {seed ? <Tag color="purple">Seed: {seed}</Tag> : null}
-        </Space>
-      </div>
-    );
-  }
 
   return (
     <Card
@@ -139,4 +89,74 @@ export function Describe({
       </Space>
     </Card>
   );
+}
+
+export function DescribeInline({
+  output,
+  details,
+  inferredPrompt,
+  model,
+  seed,
+
+  title,
+}: Readonly<DescribePartProps>) {
+  const { token } = theme.useToken();
+
+  return (
+    <div>
+      {title ? (
+        <Text strong style={{ display: "block", marginBottom: 8 }}>
+          {title}
+        </Text>
+      ) : null}
+      <Paragraph
+        style={{
+          fontSize: 13,
+          background: token.colorBgLayout,
+          padding: 8,
+          borderRadius: 6,
+        }}
+      >
+        {output}
+      </Paragraph>
+      {inferredPrompt ? (
+        <div style={{ marginBottom: 8 }}>
+          <Text type="secondary" style={{ fontSize: 12 }}>
+            Inferred prompt:
+          </Text>
+          <pre
+            style={{
+              fontSize: 12,
+              margin: "4px 0 0",
+              padding: "8px 12px",
+              background: token.colorFillTertiary,
+              borderRadius: token.borderRadiusSM,
+              fontFamily: "monospace",
+              whiteSpace: "pre-wrap",
+              wordBreak: "break-all",
+            }}
+          >
+            {inferredPrompt}
+          </pre>
+        </div>
+      ) : null}
+      <Space wrap size={4}>
+        {details.map((d) => (
+          <Tag key={d.id}>
+            {d.label}: {d.value}
+          </Tag>
+        ))}
+        {model ? <Tag color="blue">{model}</Tag> : null}
+        {seed ? <Tag color="purple">Seed: {seed}</Tag> : null}
+      </Space>
+    </div>
+  );
+}
+
+export function Describe({
+  variant = "panel",
+  ...props
+}: Readonly<DescribeProps>) {
+  if (variant === "inline") return <DescribeInline {...props} />;
+  return <DescribePanel {...props} />;
 }
