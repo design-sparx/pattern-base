@@ -2,11 +2,11 @@
  * Common types used across all AI UI components
  */
 
-export interface GenerationState {
-  status: "idle" | "generating" | "success" | "error";
+export interface GenerationState<TResult = unknown> {
+  status: "idle" | "generating" | "success" | "error" | "cancelled";
   progress?: number;
   message?: string;
-  result?: unknown;
+  result?: TResult;
   error?: Error;
 }
 

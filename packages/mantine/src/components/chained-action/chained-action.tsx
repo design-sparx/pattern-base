@@ -2,6 +2,12 @@ import { Button, Stack, Stepper, Text } from "@mantine/core";
 
 import type { ChainedActionProps } from "@patternbase/core";
 
+function getStepColor(status: string | undefined): string | undefined {
+  if (status === "error") return "red";
+  if (status === "completed") return "green";
+  return undefined;
+}
+
 export function ChainedAction({
   steps,
   onExecute,
@@ -17,9 +23,11 @@ export function ChainedAction({
 
   return (
     <Stack gap="md">
-      {title ? <Text fw={600} size="sm">
+      {title ? (
+        <Text fw={600} size="sm">
           {title}
-        </Text> : null}
+        </Text>
+      ) : null}
 
       <Stepper active={active} size="sm">
         {steps.map((step) => (
@@ -36,16 +44,14 @@ export function ChainedAction({
               </Text>
             }
             description={step.description}
-            color={
-              step.status === "error" ? "red"
-              : step.status === "completed" ? "green"
-              : undefined
-            }
+            color={getStepColor(step.status)}
             loading={step.status === "active" && isExecuting}
           >
-            {step.result ? <Text size="xs" c="dimmed" mt="xs">
+            {step.result ? (
+              <Text size="xs" c="dimmed" mt="xs">
                 {step.result}
-              </Text> : null}
+              </Text>
+            ) : null}
           </Stepper.Step>
         ))}
       </Stepper>

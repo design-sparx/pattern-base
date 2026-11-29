@@ -38,12 +38,9 @@ export function Suggestions({
     );
   }
 
-  const gridClass =
-    columns === 2
-      ? "grid-cols-2"
-      : columns === 3
-        ? "grid-cols-3"
-        : "grid-cols-4";
+  let gridClass = "grid-cols-4";
+  if (columns === 2) gridClass = "grid-cols-2";
+  else if (columns === 3) gridClass = "grid-cols-3";
 
   return (
     <div className={cn("grid gap-2", gridClass)}>

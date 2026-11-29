@@ -1,5 +1,5 @@
 import { Button, Card, Spin, Typography } from "antd";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 
 import type { ExpandProps } from "@patternbase/core";
 
@@ -44,25 +44,47 @@ export function Expand({
   }
 
   if (variant === "inline") {
+    let inlineControl: ReactNode = null;
+    if (isExpanding) {
+      inlineControl = <Spin size="small" style={{ marginLeft: 4 }} />;
+    } else if (!expanded) {
+      inlineControl = (
+        <Button
+          variant="link"
+          size="small"
+          style={{ padding: 0, marginLeft: 4 }}
+          onClick={() => {
+            onExpand();
+            setExpanded(true);
+          }}
+        >
+          ... expand
+        </Button>
+      );
+    }
+
     return (
       <span>
         {displayContent}
-        {isExpanding ? (
-          <Spin size="small" style={{ marginLeft: 4 }} />
-        ) : !expanded ? (
-          <Button
-            variant="link"
-            size="small"
-            style={{ padding: 0, marginLeft: 4 }}
-            onClick={() => {
-              onExpand();
-              setExpanded(true);
-            }}
-          >
-            ... expand
-          </Button>
-        ) : null}
+        {inlineControl}
       </span>
+    );
+  }
+
+  let blockControl: ReactNode = null;
+  if (isExpanding) {
+    blockControl = <Spin size="small" />;
+  } else if (!expanded) {
+    blockControl = (
+      <Button
+        size="small"
+        onClick={() => {
+          onExpand();
+          setExpanded(true);
+        }}
+      >
+        Expand content
+      </Button>
     );
   }
 
@@ -74,21 +96,7 @@ export function Expand({
         </Text>
       ) : null}
       <Text style={{ fontSize: 13 }}>{displayContent}</Text>
-      <div style={{ marginTop: 8 }}>
-        {isExpanding ? (
-          <Spin size="small" />
-        ) : !expanded ? (
-          <Button
-            size="small"
-            onClick={() => {
-              onExpand();
-              setExpanded(true);
-            }}
-          >
-            Expand content
-          </Button>
-        ) : null}
-      </div>
+      <div style={{ marginTop: 8 }}>{blockControl}</div>
     </div>
   );
 }

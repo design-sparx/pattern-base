@@ -63,7 +63,9 @@ export function DraftMode({
           >
             <Space direction="vertical" size={2}>
               <Space>
-                <Text strong>{draft.label ?? `Draft ${draft.number}`}</Text>
+                <Text strong>
+                  {draft.label ?? `Draft ${String(draft.number)}`}
+                </Text>
                 {activeDraftId === draft.id ? (
                   <Tag color="blue">Active</Tag>
                 ) : null}

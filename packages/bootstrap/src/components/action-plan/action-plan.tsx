@@ -34,6 +34,14 @@ function StepItem({
       className={`d-flex align-items-start mb-2 gap-2 ${onStepClick ? "cursor-pointer" : ""}`}
       style={{ cursor: onStepClick ? "pointer" : undefined }}
       onClick={() => onStepClick?.(step.id)}
+      role={onStepClick ? "button" : undefined}
+      tabIndex={onStepClick ? 0 : undefined}
+      onKeyDown={(e) => {
+        if (onStepClick && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          onStepClick(step.id);
+        }
+      }}
     >
       <span className={`${statusColors[step.status]} fw-bold`}>
         {statusIcons[step.status]}

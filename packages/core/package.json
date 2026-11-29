@@ -29,8 +29,13 @@
   "devDependencies": {
     "@patternbase/eslint-config": "workspace:*",
     "@patternbase/vitest-config": "workspace:*",
+    "@testing-library/react": "^16.0.0",
     "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.18",
     "eslint": "^8.57.0",
+    "jsdom": "^25.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
     "tsup": "^8.0.1",
     "typescript": "^5.3.3",
     "vitest": "^2.0.0",

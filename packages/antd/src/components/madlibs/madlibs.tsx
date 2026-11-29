@@ -32,6 +32,49 @@ export function Madlibs({
     return acc.replace(new RegExp(`\\{\\{${v.id}\\}\\}`, "g"), val);
   }, template);
 
+  const renderControl = (v: (typeof variables)[number]) => {
+    if (v.type === "select" && v.options) {
+      return (
+        <Select
+          size="small"
+          style={{ width: "100%" }}
+          placeholder={v.placeholder}
+          value={values[v.id] ?? v.defaultValue}
+          onChange={(val) => {
+            onChange(v.id, val);
+          }}
+          options={v.options.map((opt) => ({
+            label: opt.label,
+            value: opt.value,
+          }))}
+        />
+      );
+    }
+    if (v.type === "textarea") {
+      return (
+        <TextArea
+          rows={2}
+          placeholder={v.placeholder}
+          value={values[v.id] ?? v.defaultValue ?? ""}
+          onChange={(e) => {
+            onChange(v.id, e.target.value);
+          }}
+        />
+      );
+    }
+    return (
+      <Input
+        size="small"
+        type={v.type === "number" ? "number" : "text"}
+        placeholder={v.placeholder}
+        value={values[v.id] ?? v.defaultValue ?? ""}
+        onChange={(e) => {
+          onChange(v.id, e.target.value);
+        }}
+      />
+    );
+  };
+
   return (
     <Card size="small" title={title}>
       {description ? (
@@ -49,40 +92,7 @@ export function Madlibs({
               {v.label}
               {v.required ? <Text type="danger"> *</Text> : null}
             </Text>
-            {v.type === "select" && v.options ? (
-              <Select
-                size="small"
-                style={{ width: "100%" }}
-                placeholder={v.placeholder}
-                value={values[v.id] ?? v.defaultValue}
-                onChange={(val) => {
-                  onChange(v.id, val);
-                }}
-                options={v.options.map((opt) => ({
-                  label: opt.label,
-                  value: opt.value,
-                }))}
-              />
-            ) : v.type === "textarea" ? (
-              <TextArea
-                rows={2}
-                placeholder={v.placeholder}
-                value={values[v.id] ?? v.defaultValue ?? ""}
-                onChange={(e) => {
-                  onChange(v.id, e.target.value);
-                }}
-              />
-            ) : (
-              <Input
-                size="small"
-                type={v.type === "number" ? "number" : "text"}
-                placeholder={v.placeholder}
-                value={values[v.id] ?? v.defaultValue ?? ""}
-                onChange={(e) => {
-                  onChange(v.id, e.target.value);
-                }}
-              />
-            )}
+            {renderControl(v)}
           </div>
         ))}
       </Space>

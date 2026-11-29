@@ -43,6 +43,30 @@ export function Verification({
     );
   }
 
+  const renderSource = (claim: (typeof claims)[number]) => {
+    if (!claim.source) return null;
+    if (claim.url) {
+      return (
+        <a
+          href={claim.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(e) => {
+            e.stopPropagation();
+          }}
+          style={{ fontSize: 12 }}
+        >
+          Source: {claim.source}
+        </a>
+      );
+    }
+    return (
+      <Text type="secondary" style={{ fontSize: 12 }}>
+        Source: {claim.source}
+      </Text>
+    );
+  };
+
   return (
     <Card
       size="small"
@@ -80,25 +104,7 @@ export function Verification({
                 percent={Math.round(claim.confidence * 100)}
                 size="small"
               />
-              {showSources && claim.source ? (
-                claim.url ? (
-                  <a
-                    href={claim.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                    }}
-                    style={{ fontSize: 12 }}
-                  >
-                    Source: {claim.source}
-                  </a>
-                ) : (
-                  <Text type="secondary" style={{ fontSize: 12 }}>
-                    Source: {claim.source}
-                  </Text>
-                )
-              ) : null}
+              {showSources ? renderSource(claim) : null}
             </Space>
           </List.Item>
         )}

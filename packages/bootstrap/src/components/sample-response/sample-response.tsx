@@ -65,13 +65,15 @@ export function SampleResponse({
             <Spinner animation="border" size="sm" />
             <small className="text-muted">Generating sample...</small>
           </div>
-        ) : sample ? (
+        ) : null}
+        {!isGenerating && sample ? (
           <p className="small mb-0">{sample}</p>
-        ) : (
+        ) : null}
+        {!isGenerating && !sample ? (
           <small className="text-muted">
             Generate a short preview response before running the full output.
           </small>
-        )}
+        ) : null}
       </Card.Body>
     </Card>
   );
