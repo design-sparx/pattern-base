@@ -1095,6 +1095,76 @@ export interface AgentMemoryPanelProps {
   retentionNotice?: string;
 }
 
+/**
+ * Writing inline toolbar block: act on selected text. Inline Action,
+ * Transform, Expand, Summary and Restyle. Presentational and controlled.
+ */
+export interface WritingInlineToolbarProps {
+  /** The passage the user selected in the editor. */
+  selectedText: string;
+  /** Quick actions on the selection, such as copy or delete. */
+  actions: InlineActionItem[];
+  onAction: (actionId: string) => void;
+  /** Ways to rewrite the selection, such as shorter or more formal. */
+  transformOptions: TransformOption[];
+  onTransform: (optionId: string) => void;
+  transformedText?: string;
+  isTransforming?: boolean;
+  onExpand: () => void;
+  expandedText?: string;
+  isExpanding?: boolean;
+  /** A short summary of the selection. */
+  summary: string;
+  onRegenerateSummary?: () => void;
+  onCopySummary?: () => void;
+  isSummarizing?: boolean;
+  /** Writing styles the selection can be rewritten in. */
+  restyleOptions: RestyleOption[];
+  onRestyle: (optionId: string) => void;
+  restyledText?: string;
+  isRestyling?: boolean;
+}
+
+/**
+ * Writing style panel block: set how the tool writes. Voice and Tone, Preset
+ * Styles and Saved Styles. Presentational and controlled.
+ */
+export interface WritingStylePanelProps {
+  /** Voice and tone sliders; each axis carries its own value. */
+  axes: VoiceToneAxis[];
+  onChangeAxis: (axisId: string, value: number) => void;
+  presets: PresetStyle[];
+  selectedPresetId?: string;
+  onApplyPreset: (presetId: string, values: Record<string, unknown>) => void;
+  savedStyles: SavedStyleItem[];
+  selectedStyleId?: string;
+  onSelectStyle: (styleId: string) => void;
+  onSaveStyle: (name: string) => void;
+  onDeleteStyle?: (styleId: string) => void;
+}
+
+/**
+ * Writing draft compare block: pick between versions of a text. Variations,
+ * Draft Mode and Branches. Presentational and controlled.
+ */
+export interface WritingDraftCompareProps {
+  /** Alternative takes on the same passage, side by side. */
+  variations: VariationItem[];
+  selectedVariationId?: string;
+  onSelectVariation: (variationId: string) => void;
+  /** The saved versions of the document, oldest first. */
+  drafts: DraftItem[];
+  activeDraftId?: string;
+  onSelectDraft: (draftId: string) => void;
+  onRevertToDraft: (draftId: string) => void;
+  onBranchFromDraft?: (draftId: string) => void;
+  /** The lines of editing the document has split into. */
+  branches: BranchItem[];
+  activeBranchId?: string;
+  onSelectBranch: (branchId: string) => void;
+  onCreateBranch: (fromBranchId: string) => void;
+}
+
 // ── Screens ──
 
 /** One conversation in the Chat assistant screen's sidebar. */
@@ -1150,4 +1220,20 @@ export interface AgentWorkspaceProps {
   planReview: AgentPlanReviewProps;
   runProgress: AgentRunProgressProps;
   memoryPanel: AgentMemoryPanelProps;
+}
+
+/**
+ * Writing editor screen: write in the middle, act on a selection, set the
+ * style and compare drafts, built from the Writing inline toolbar, Writing
+ * style panel and Writing draft compare blocks. One component that fills its
+ * container, with no routing. Presentational and controlled.
+ */
+export interface WritingEditorProps {
+  documentTitle: string;
+  /** The text being written. */
+  content: string;
+  onContentChange: (content: string) => void;
+  inlineToolbar: WritingInlineToolbarProps;
+  stylePanel: WritingStylePanelProps;
+  draftCompare: WritingDraftCompareProps;
 }
