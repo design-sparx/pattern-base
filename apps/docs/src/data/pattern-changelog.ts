@@ -24,6 +24,24 @@ export interface PatternChangelogEntry {
 export const patternChangelog: Readonly<
   Record<string, readonly PatternChangelogEntry[]>
 > = {
+  regenerate: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds RegenerateButton, RegenerateIcon and RegenerateDropdown parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  consent: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds ConsentModal, ConsentInline and ConsentBanner parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
   disclosure: [
     {
       version: "unreleased",
