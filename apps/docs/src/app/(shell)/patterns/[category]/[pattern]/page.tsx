@@ -14,6 +14,7 @@ import type { RelatedPatternLink } from "@/components/preview/docs-card";
 import { DocsCard } from "@/components/preview/docs-card";
 import { PropsTable } from "@/components/preview/props-table";
 import { TableOfContents } from "@/components/preview/table-of-contents";
+import { UsedInSection } from "@/components/preview/used-in-section";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -24,6 +25,7 @@ import {
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { PreviewSection } from "@/components/workbench/preview-section";
+import { getUsedIn } from "@/data/blocks";
 import { patternExplanations } from "@/data/pattern-explanations";
 import { getCategoryById, getPatternBySlug, patterns } from "@/data/patterns";
 import { propsData } from "@/data/props-data";
@@ -95,9 +97,12 @@ export default async function PatternPage({
       })
     : [];
 
+  const usedIn = getUsedIn(pattern.id);
+
   const tocItems = [
     { id: "overview", label: "Overview" },
     { id: "demo", label: "Interactive Demo" },
+    ...(usedIn.length ? [{ id: "used-in", label: "Used in" }] : []),
     { id: "updates", label: "Updates" },
     ...(propDefinitions?.length ? [{ id: "props", label: "Props" }] : []),
     ...(explanation ? [{ id: "docs", label: "Docs" }] : []),
@@ -167,6 +172,13 @@ export default async function PatternPage({
               <PreviewSection patternId={pattern.id} sources={sources} />
             </section>
           )}
+
+          {/* Used in: hidden when no block or screen uses the pattern */}
+          {usedIn.length ? (
+            <section id="used-in" className="scroll-mt-24">
+              <UsedInSection entries={usedIn} />
+            </section>
+          ) : null}
 
           {/* Changelog and update guidance, beneath the Install/Source tabs */}
           <section id="updates" className="scroll-mt-24">

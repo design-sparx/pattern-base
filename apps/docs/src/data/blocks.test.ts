@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 
 import {
   blocks,
+  filterBlocks,
   getBlockBySlug,
   getBlocksByUseCase,
   getBlocksUsingPattern,
+  getUseCaseById,
   getUsedIn,
   getVisibleUseCases,
-  filterBlocks,
-  getUseCaseById,
   useCases,
 } from "./blocks";
 import { getPatternBySlug } from "./patterns";
