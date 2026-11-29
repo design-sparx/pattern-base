@@ -15,13 +15,20 @@ import {
 
 export function OpenInput({
   placeholder = "Ask anything...",
+  value: controlledValue,
+  onChange,
   onSubmit,
   isLoading = false,
   suggestions = [],
   maxLength,
   // TODO: multiModal & acceptedFileTypes are intentional no-ops (mantine parity).
 }: OpenInputProps) {
-  const [value, setValue] = useState("");
+  const [uncontrolledValue, setUncontrolledValue] = useState("");
+  const value = controlledValue ?? uncontrolledValue;
+  const setValue = (next: string) => {
+    if (controlledValue === undefined) setUncontrolledValue(next);
+    onChange?.(next);
+  };
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const handleSubmit = () => {

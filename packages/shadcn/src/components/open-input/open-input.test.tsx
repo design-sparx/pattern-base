@@ -35,4 +35,23 @@ describe("OpenInput", () => {
     await userEvent.keyboard("{Enter}");
     expect(onSubmit).toHaveBeenCalledWith("line1\nline2");
   });
+
+  it("is controlled when given a value: shows it and reports changes", async () => {
+    const onChange = vi.fn();
+    render(<OpenInput onSubmit={vi.fn()} value="draft" onChange={onChange} />);
+    const textarea = screen.getByPlaceholderText("Ask anything...");
+    expect(textarea).toHaveValue("draft");
+    await userEvent.type(textarea, "!");
+    expect(onChange).toHaveBeenLastCalledWith("draft!");
+    expect(textarea).toHaveValue("draft");
+  });
+
+  it("asks a controlled parent to clear the field after submitting", async () => {
+    const onSubmit = vi.fn();
+    const onChange = vi.fn();
+    render(<OpenInput onSubmit={onSubmit} value="hello" onChange={onChange} />);
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(onSubmit).toHaveBeenCalledWith("hello");
+    expect(onChange).toHaveBeenLastCalledWith("");
+  });
 });

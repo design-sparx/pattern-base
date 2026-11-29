@@ -14,6 +14,20 @@ export const propsData: Record<string, PropDefinition[]> = {
       description: "Placeholder text for the input field",
     },
     {
+      name: "value",
+      type: "string",
+      default: "undefined",
+      description:
+        "Makes the field controlled. Leave unset for the field to keep its own text",
+    },
+    {
+      name: "onChange",
+      type: "(value: string) => void",
+      default: "undefined",
+      description:
+        'Called with the new text on every edit, and with "" after a submit',
+    },
+    {
       name: "onSubmit",
       type: "(prompt: string) => void",
       description: "Callback fired when the user submits a prompt",

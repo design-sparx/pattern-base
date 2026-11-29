@@ -26,6 +26,10 @@ export interface SuggestionsProps {
 
 export interface OpenInputProps {
   placeholder?: string;
+  /** Makes the field controlled. Leave unset for the field to keep its own text. */
+  value?: string;
+  /** Called with the new text on every edit, and with "" after a submit. */
+  onChange?: (value: string) => void;
   onSubmit: (prompt: string) => void;
   isLoading?: boolean;
   suggestions?: string[];

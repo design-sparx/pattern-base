@@ -24,6 +24,15 @@ export interface PatternChangelogEntry {
 export const patternChangelog: Readonly<
   Record<string, readonly PatternChangelogEntry[]>
 > = {
+  "open-input": [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "New optional value and onChange props make the field controlled, so a parent can own the text.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
   "follow-up": [
     {
       version: "unreleased",
