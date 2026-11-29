@@ -35,9 +35,11 @@ export interface ScreenMeta {
   /** Install name stem and URL segment: `/screens/<slug>`, `<slug>-<ui library>`. */
   slug: string;
   name: string;
+  /** One line on what the screen is. */
+  description: string;
   /** A use case id. */
   useCase: string;
-  /** Slugs of the blocks the screen is built from. */
+  /** Slugs of the blocks the screen is built from, in the order they appear. */
   blocks: string[];
 }
 
@@ -124,8 +126,16 @@ export const blocks: BlockMeta[] = [
   },
 ];
 
-/** No screen is declared yet; they arrive with the Chat assistant screen. */
-export const screens: ScreenMeta[] = [];
+export const screens: ScreenMeta[] = [
+  {
+    slug: "chat-assistant",
+    name: "Chat assistant",
+    description:
+      "A conversation list, the thread and the composer in one responsive screen",
+    useCase: "chat-assistant",
+    blocks: ["chat-welcome", "chat-response", "chat-composer"],
+  },
+];
 
 export function getUseCaseById(id: string): UseCase | undefined {
   return useCases.find((u) => u.id === id);
@@ -137,6 +147,49 @@ export function getBlockBySlug(slug: string): BlockMeta | undefined {
 
 export function getBlocksByUseCase(useCaseId: string): BlockMeta[] {
   return blocks.filter((b) => b.useCase === useCaseId);
+}
+
+export function getScreenBySlug(slug: string): ScreenMeta | undefined {
+  return screens.find((s) => s.slug === slug);
+}
+
+export function getScreensByUseCase(useCaseId: string): ScreenMeta[] {
+  return screens.filter((s) => s.useCase === useCaseId);
+}
+
+/** The screens built from a block. */
+export function getScreensUsingBlock(blockSlug: string): ScreenMeta[] {
+  return screens.filter((s) => s.blocks.includes(blockSlug));
+}
+
+/** A pattern in a screen's pattern list, with the block that brings it in. */
+export interface ScreenPattern extends BlockPattern {
+  blockSlug: string;
+}
+
+/**
+ * Every pattern of the screen's blocks, in block order. A pattern two blocks
+ * share is listed once, under the first block.
+ */
+export function getScreenPatterns(
+  screen: ScreenMeta,
+  source: { blocks: BlockMeta[] } = { blocks },
+): ScreenPattern[] {
+  const seen = new Set<string>();
+  return screen.blocks.flatMap((slug) => {
+    const block = source.blocks.find((b) => b.slug === slug);
+    return (block?.patterns ?? []).flatMap(({ id, role }) => {
+      if (seen.has(id)) return [];
+      seen.add(id);
+      return [{ id, role, blockSlug: slug }];
+    });
+  });
+}
+
+/** Text a search matches a screen against: name, description and use case name. */
+export function getScreenSearchText(screen: ScreenMeta): string {
+  const useCase = getUseCaseById(screen.useCase);
+  return [screen.name, screen.description, useCase?.name ?? ""].join(" ");
 }
 
 /** Use cases that have at least one block; empty ones are not shown. */
