@@ -24,6 +24,42 @@ export interface PatternChangelogEntry {
 export const patternChangelog: Readonly<
   Record<string, readonly PatternChangelogEntry[]>
 > = {
+  restyle: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds RestylePresets, RestyleGallery and RestyleSlider parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  expand: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds ExpandButton, ExpandAccordion and ExpandInline parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  summary: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds SummaryCard, SummaryInline and SummaryCollapsible parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  describe: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds DescribePanel and DescribeInline parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
   regenerate: [
     {
       version: "unreleased",
