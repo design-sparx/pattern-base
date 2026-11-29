@@ -114,6 +114,16 @@ Canonical repo: `https://github.com/design-sparx/pattern-base` (`origin` points 
 3. Registry: nothing to add. `apps/docs/scripts/lib/registry.ts` derives one `<pattern>-<ui library>` item per pattern in `data/patterns.ts` x {shadcn, antd, mantine}, and generation (and `preview-catalog-parity.test.ts`) fails naming any missing implementation. shadcn patterns must import `cn` from `@/lib/utils` and only primitives/variants that exist upstream in shadcn/ui. Mantine Dropzone items (attachments) need `@mantine/dropzone/styles.css` in the host app.
 4. Docs app: metadata in `apps/docs/src/data/patterns.ts`; demo data in `data/demo-data.ts`; preview catalog entry in each of `src/lib/preview-catalog/{mantine,antd,shadcn}.tsx` (the pattern is dropped from docs unless all three include it); explanation in `data/pattern-explanations.ts`; prop table in `data/props-data.ts`. Install/Source tabs are generated (run `pnpm generate-registry`).
 
+## Variant parts
+
+Decision: `docs/adr/0002-keep-variant-prop-export-parts.md`. A pattern whose Variants render a separate tree is "split": each structural Variant is also a named export (a part), and the main component is a thin switch on `variant`. Style-only Variants (a ternary swapping a class or prop) stay unsplit.
+
+- **Naming rule:** `<Pattern><Variant>` in PascalCase, e.g. `DisclosureBanner`. Part props are `Omit<<Pattern>Props, "variant">`, declared in the file; add nothing to `@patternbase/core`.
+- **State rule:** each part owns the state it uses so it works when copied alone. Logic shared by several parts goes in an unexported hook in the same file; the switch holds no state for the parts.
+- **Export-parity rule:** antd, Mantine and shadcn export identical part names from the implementation file, the pattern's `index.ts` and the package `src/index.ts`. Register every split pattern in `SPLIT_PATTERNS` in `apps/docs/src/lib/variant-parts-parity.test.ts`; the test fails on any missing or extra part.
+- **Equivalence test (shadcn):** in the pattern's component test call `describeVariantParts` from `packages/shadcn/src/test/variant-parts.tsx` (see `disclosure.test.tsx`); it asserts `<Pattern variant="x" />` and `<PatternX />` render identical DOM.
+- Add a changelog entry naming the new parts and run `pnpm generate-registry`.
+
 ## Pattern changelog
 
 The "Updates" section on each pattern page lists recent changes from one maintained source, `apps/docs/src/data/pattern-changelog.ts` (keyed by pattern id, newest first). It is not derived from git history: commits carry no per-pattern scope and Netlify shallow clones can truncate history. Patterns without entries show "No changes since release".
