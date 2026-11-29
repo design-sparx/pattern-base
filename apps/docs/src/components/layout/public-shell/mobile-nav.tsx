@@ -19,6 +19,7 @@ import {
 import {
   getNavCategories,
   getNavResources,
+  getNavUseCases,
   isHomePath,
   isPatternsPath,
   isResourcePath,
@@ -32,6 +33,7 @@ const navIdle = "text-muted-foreground hover:bg-muted hover:text-foreground";
 export function MobileNav() {
   const pathname = usePathname();
   const categories = getNavCategories();
+  const useCases = getNavUseCases();
   const resources = getNavResources();
   const [open, setOpen] = useState(false);
 
@@ -89,6 +91,31 @@ export function MobileNav() {
                   <span>{cat.name}</span>
                   <span className="text-muted-foreground font-mono text-xs">
                     {cat.count}
+                  </span>
+                </Link>
+              </DrawerClose>
+            ))}
+
+            <DrawerClose asChild>
+              <Link
+                href="/blocks"
+                className={linkClass(pathname === "/blocks")}
+              >
+                All Blocks
+              </Link>
+            </DrawerClose>
+            <p className="text-muted-foreground px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider">
+              Use cases
+            </p>
+            {useCases.map((useCase) => (
+              <DrawerClose asChild key={useCase.id}>
+                <Link
+                  href={useCase.href}
+                  className={linkClass(pathname === useCase.href)}
+                >
+                  <span>{useCase.name}</span>
+                  <span className="text-muted-foreground font-mono text-xs">
+                    {useCase.count}
                   </span>
                 </Link>
               </DrawerClose>

@@ -1,5 +1,6 @@
 "use client";
 
+import { IconStack2 } from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
 import {
   createContext,
@@ -19,6 +20,7 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
+import { blocks, getBlockSearchText } from "@/data/blocks";
 import { categories, patterns } from "@/data/patterns";
 import { getCategoryIcon } from "@/lib/category-icons";
 
@@ -88,11 +90,11 @@ export function SpotlightProvider({
       <CommandDialog
         open={open}
         onOpenChange={setOpen}
-        title="Search patterns"
-        description="Search for a pattern, category, or tag"
+        title="Search patterns and blocks"
+        description="Search for a pattern, block, category, or tag"
       >
         <Command>
-          <CommandInput autoFocus placeholder="Search patterns..." />
+          <CommandInput autoFocus placeholder="Search patterns and blocks..." />
           <CommandList>
             <CommandEmpty>No results found.</CommandEmpty>
             {groups.map(({ category, items }) => {
@@ -123,6 +125,27 @@ export function SpotlightProvider({
                 </CommandGroup>
               );
             })}
+            <CommandGroup heading="Blocks">
+              {blocks.map((block) => (
+                <CommandItem
+                  key={block.slug}
+                  value={getBlockSearchText(block)}
+                  onSelect={() => {
+                    router.push(`/blocks/${block.slug}`);
+                    closeSpotlight();
+                  }}
+                  className="py-2"
+                >
+                  <IconStack2 className="text-muted-foreground shrink-0" />
+                  <div className="flex flex-col">
+                    <span>{block.name}</span>
+                    <span className="text-muted-foreground text-xs">
+                      {block.job}
+                    </span>
+                  </div>
+                </CommandItem>
+              ))}
+            </CommandGroup>
           </CommandList>
         </Command>
       </CommandDialog>

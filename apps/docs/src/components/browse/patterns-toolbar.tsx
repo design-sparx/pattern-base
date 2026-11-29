@@ -2,7 +2,9 @@
 
 import { IconSearch } from "@tabler/icons-react";
 import { cn } from "cn";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
+
+import { useToolbarShortcuts } from "./use-toolbar-shortcuts";
 
 import { Input } from "@/components/ui/input";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -26,30 +28,9 @@ export function PatternsToolbar({
 }: PatternsToolbarProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement;
-      const editing =
-        target instanceof HTMLInputElement ||
-        target instanceof HTMLTextAreaElement ||
-        target.isContentEditable;
-
-      if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey && !editing) {
-        e.preventDefault();
-        inputRef.current?.focus();
-      }
-      if (e.key === "Escape" && document.activeElement === inputRef.current) {
-        e.preventDefault();
-        inputRef.current?.blur();
-        onQueryChange("");
-      }
-    };
-
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [onQueryChange]);
+  useToolbarShortcuts(inputRef, () => {
+    onQueryChange("");
+  });
 
   return (
     <div
