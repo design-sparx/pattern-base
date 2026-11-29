@@ -1,5 +1,6 @@
 import { registrySchema } from "shadcn/schema";
 
+import { blocks as blockMetadata } from "../../src/data/blocks";
 import { patterns } from "../../src/data/patterns";
 import { REGISTRY_BASE_URL } from "../../src/lib/install-commands";
 import {
@@ -9,7 +10,9 @@ import {
   type RegistryItemRequest,
 } from "./registry-item";
 import {
+  blockImplementationFile,
   implementationFile,
+  listImplementedBlockSlugs,
   listImplementedPatternIds,
   PACKAGES_DIR,
   UI_LIBRARIES,
@@ -18,21 +21,53 @@ import {
 export interface RegistryEntryOptions {
   /** Pattern ids to publish. Defaults to the docs pattern metadata. */
   patternIds?: readonly string[];
+  /** Blocks to publish, with their declared patterns. Defaults to the docs block metadata. */
+  blocks?: readonly {
+    slug: string;
+    patterns: readonly { id: string }[];
+  }[];
   packagesDir?: string;
 }
 
 /**
- * One entry per pattern x UI library. The parity gate: throws, naming every
- * gap, when a pattern lacks an implementation in any UI library, or when an
- * implementation has no pattern metadata.
+ * One entry per pattern or block x UI library. The parity gate: throws,
+ * naming every gap, when a pattern or block lacks an implementation in any UI
+ * library, when an implementation has no metadata, or when a slug is used
+ * by both a pattern and a block (items would overwrite each other).
  */
 export function listRegistryEntries({
   patternIds = patterns.map((p) => p.id),
+  blocks = blockMetadata,
   packagesDir = PACKAGES_DIR,
 }: RegistryEntryOptions = {}): RegistryItemRequest[] {
   const gaps: string[] = [];
   const entries: RegistryItemRequest[] = [];
+  for (const { slug } of blocks) {
+    if (patternIds.includes(slug)) gaps.push(`  slug collision: ${slug}`);
+  }
   for (const uiLibrary of UI_LIBRARIES) {
+    const implementedBlocks = new Set(
+      listImplementedBlockSlugs(uiLibrary, packagesDir),
+    );
+    for (const { slug, patterns: used } of blocks) {
+      if (implementedBlocks.delete(slug)) {
+        entries.push({
+          blockSlug: slug,
+          patterns: used.map((p) => p.id),
+          uiLibrary,
+        });
+      } else {
+        gaps.push(
+          `  missing implementation: ${uiLibrary}/${slug} (${blockImplementationFile(uiLibrary, slug, packagesDir)})`,
+        );
+      }
+    }
+    for (const slug of implementedBlocks) {
+      gaps.push(
+        `  implementation without block metadata: ${uiLibrary}/${slug}`,
+      );
+    }
+
     const implemented = new Set(
       listImplementedPatternIds(uiLibrary, packagesDir),
     );
