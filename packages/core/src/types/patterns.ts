@@ -989,3 +989,45 @@ export interface ChatComposerProps {
   /** Asks the parent to rewrite the prompt; the result comes back as `enhancedPrompt`. */
   onEnhance: (prompt: string) => void;
 }
+
+/**
+ * Chat welcome block: the empty state before the first message. Initial CTA,
+ * Suggestions, Templates and Disclosure. Presentational and controlled.
+ */
+export interface ChatWelcomeProps {
+  title: string;
+  subtitle?: string;
+  /** The main calls to action, such as "Start a chat". */
+  actions: InitialCtaAction[];
+  onAction: (action: InitialCtaAction) => void;
+  suggestions: StarterPrompt[];
+  onSelectSuggestion: (prompt: StarterPrompt) => void;
+  templates: TemplateItem[];
+  onSelectTemplate: (
+    template: TemplateItem,
+    variables?: Record<string, string>,
+  ) => void;
+  /** The model named in the AI disclosure. */
+  model?: string;
+}
+
+/**
+ * Chat response block: one assistant message. Stream of Thought, Citation,
+ * Regenerate, Controls, Caveat and Follow-up. Presentational and controlled.
+ */
+export interface ChatResponseProps {
+  /** The answer text. */
+  content: string;
+  /** The reasoning behind the answer. */
+  steps: ThoughtStep[];
+  isStreaming?: boolean;
+  citations: CitationItem[];
+  onRegenerate: () => void;
+  isRegenerating?: boolean;
+  controls: ControlCapability[];
+  onToggleControl: (controlId: string, enabled: boolean) => void;
+  /** A warning about the answer, such as its limits. Hidden when unset. */
+  caveat?: string;
+  followUps: FollowUpItem[];
+  onSelectFollowUp: (followUp: FollowUpItem) => void;
+}
