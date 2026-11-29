@@ -1,10 +1,16 @@
-import { useEffect, type RefObject } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
 /** `/` focuses the search input; `Escape` in it clears the query and blurs. */
 export function useToolbarShortcuts(
   inputRef: RefObject<HTMLInputElement | null>,
   onClear: () => void,
 ) {
+  // Callers pass inline closures; a ref keeps the listener attached once.
+  const onClearRef = useRef(onClear);
+  useEffect(() => {
+    onClearRef.current = onClear;
+  });
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement;
@@ -20,7 +26,7 @@ export function useToolbarShortcuts(
       if (e.key === "Escape" && document.activeElement === inputRef.current) {
         e.preventDefault();
         inputRef.current?.blur();
-        onClear();
+        onClearRef.current();
       }
     };
 
@@ -28,5 +34,5 @@ export function useToolbarShortcuts(
     return () => {
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [inputRef, onClear]);
+  }, [inputRef]);
 }
