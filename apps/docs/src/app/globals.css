@@ -108,6 +108,17 @@
   }
 }
 
+/*
+ * @mantine/core/styles.css sets an un-layered `body { background-color:
+ * var(--mantine-color-body) }` that beats the @layer base rule above. Without
+ * a mounted MantineProvider that variable is undefined and the body paints
+ * nothing. `html body` outranks it, so the docs surface always uses its tokens.
+ */
+html body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
 @utility app-container {
   margin-inline: auto;
   width: 100%;
