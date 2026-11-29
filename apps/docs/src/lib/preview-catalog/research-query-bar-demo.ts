@@ -4,7 +4,7 @@ import type {
   ModeOption,
   ResearchQueryBarProps,
 } from "@patternbase/core";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const demoFilterGroups: FilterGroup[] = [
   {
@@ -78,6 +78,14 @@ export function useResearchQueryBarDemo(): ResearchQueryBarProps {
   const [filterValues, setFilterValues] = useState<Record<string, unknown>>({});
   const [sources, setSources] = useState<ConnectorSource[]>(demoSources);
   const [selectedModeId, setSelectedModeId] = useState("quick");
+  const searchTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(
+    () => () => {
+      clearTimeout(searchTimer.current);
+    },
+    [],
+  );
 
   const setStatus = (
     sourceId: string,
@@ -96,7 +104,8 @@ export function useResearchQueryBarDemo(): ResearchQueryBarProps {
     onQueryChange: setQuery,
     onSubmit: () => {
       setIsSearching(true);
-      setTimeout(() => {
+      clearTimeout(searchTimer.current);
+      searchTimer.current = setTimeout(() => {
         setIsSearching(false);
       }, 1200);
     },
