@@ -66,7 +66,7 @@ node scripts/smoke-test-registry.mjs --keep               # keep temp apps to in
 | `fixtures/next-antd`    | Ant Design, no Tailwind, no `components.json` | `-antd`     |
 | `fixtures/next-shadcn`  | shadcn, committed `components.json`           | `-shadcn`   |
 
-Default items are chosen to cover every import shape: `citation`, `disclosure`, `follow-up`, `attachments` (Mantine dropzone, antd icons), `color` (`cn` via `@/lib/utils`), `action-plan` (icon libraries). The script uses the shadcn CLI version resolved in `pnpm-lock.yaml`.
+Default items are chosen to cover every import shape: `citation`, `disclosure`, `follow-up`, `attachments` (Mantine dropzone, antd icons), `color` (`cn` via `@/lib/utils`), `action-plan` (icon libraries), `chat-composer` (a block: its pattern items install with it). The script uses the shadcn CLI version resolved in `pnpm-lock.yaml`.
 
 Pass criteria: every fixture prints success and the process exits 0. CI runs the same script in the `registry-install` job (after `verify`).
 
