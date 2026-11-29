@@ -67,6 +67,15 @@ import {
   Watermark as MaWatermark,
 } from "@patternbase/mantine";
 
+import { useAgentMemoryPanelDemo } from "./agent-memory-panel-demo";
+import { useAgentPlanReviewDemo } from "./agent-plan-review-demo";
+import { useAgentRunProgressDemo } from "./agent-run-progress-demo";
+import { useAgentWorkspaceDemo } from "./agent-workspace-demo";
+import { useChatAssistantDemo } from "./chat-assistant-demo";
+import { useChatComposerDemo } from "./chat-composer-demo";
+import { useChatResponseDemo } from "./chat-response-demo";
+import { useChatWelcomeDemo } from "./chat-welcome-demo";
+
 import {
   demoActionPlanSteps,
   demoAttachments,
@@ -129,15 +138,6 @@ import {
   demoVoiceToneAxes,
   demoWatermark,
 } from "@/data/demo-data";
-
-import { useAgentMemoryPanelDemo } from "./agent-memory-panel-demo";
-import { useAgentPlanReviewDemo } from "./agent-plan-review-demo";
-import { useAgentRunProgressDemo } from "./agent-run-progress-demo";
-import { useAgentWorkspaceDemo } from "./agent-workspace-demo";
-import { useChatAssistantDemo } from "./chat-assistant-demo";
-import { useChatComposerDemo } from "./chat-composer-demo";
-import { useChatResponseDemo } from "./chat-response-demo";
-import { useChatWelcomeDemo } from "./chat-welcome-demo";
 
 function AgentPlanReviewPreview() {
   return <MaAgentPlanReview {...useAgentPlanReviewDemo()} />;
