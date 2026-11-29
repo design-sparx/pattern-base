@@ -24,9 +24,7 @@ describe("FollowUp", () => {
       render(
         <FollowUp followUps={items} onSelect={onSelect} variant={variant} />,
       );
-      if (variant !== "chip") {
-        expect(screen.getByTestId("icon-1")).toBeInTheDocument();
-      }
+      expect(screen.getByTestId("icon-1")).toBeInTheDocument();
       await userEvent.click(
         screen.getByRole("button", { name: /Give an example/ }),
       );
