@@ -21,7 +21,7 @@ export function MantineSlot({ patternId }: SlotProps) {
 
   return (
     <MantineProvider
-      defaultColorScheme={colorScheme}
+      forceColorScheme={colorScheme}
       theme={
         getMantineTheme({ tokens, colorScheme }) as Parameters<
           typeof MantineProvider
