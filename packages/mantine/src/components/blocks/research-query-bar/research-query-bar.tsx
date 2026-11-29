@@ -1,4 +1,4 @@
-import { Stack } from "@mantine/core";
+import { Box, Group, Stack } from "@mantine/core";
 
 import type { ResearchQueryBarProps } from "@patternbase/core";
 
@@ -40,20 +40,26 @@ export function ResearchQueryBar({
         selectedModeId={selectedModeId}
         onModeChange={onModeChange}
       />
-      <Filters
-        title="Filters"
-        groups={filterGroups}
-        values={filterValues}
-        onChange={onChangeFilter}
-        onClear={onClearFilters}
-      />
-      <Connectors
-        title="Sources to search"
-        sources={connectors}
-        onConnect={onConnect}
-        onDisconnect={onDisconnect}
-        onSync={onSyncConnector}
-      />
+      <Group align="flex-start" gap="md" wrap="wrap">
+        <Box style={{ flex: "1 1 16rem", minWidth: 0 }}>
+          <Filters
+            title="Filters"
+            groups={filterGroups}
+            values={filterValues}
+            onChange={onChangeFilter}
+            onClear={onClearFilters}
+          />
+        </Box>
+        <Box style={{ flex: "1 1 16rem", minWidth: 0 }}>
+          <Connectors
+            title="Sources to search"
+            sources={connectors}
+            onConnect={onConnect}
+            onDisconnect={onDisconnect}
+            onSync={onSyncConnector}
+          />
+        </Box>
+      </Group>
     </Stack>
   );
 }

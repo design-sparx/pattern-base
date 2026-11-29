@@ -38,20 +38,26 @@ export function ResearchQueryBar({
         selectedModeId={selectedModeId}
         onModeChange={onModeChange}
       />
-      <Filters
-        title="Filters"
-        groups={filterGroups}
-        values={filterValues}
-        onChange={onChangeFilter}
-        onClear={onClearFilters}
-      />
-      <Connectors
-        title="Sources to search"
-        sources={connectors}
-        onConnect={onConnect}
-        onDisconnect={onDisconnect}
-        onSync={onSyncConnector}
-      />
+      <div className="flex flex-wrap items-start gap-4">
+        <div className="min-w-64 flex-1">
+          <Filters
+            title="Filters"
+            groups={filterGroups}
+            values={filterValues}
+            onChange={onChangeFilter}
+            onClear={onClearFilters}
+          />
+        </div>
+        <div className="min-w-64 flex-1">
+          <Connectors
+            title="Sources to search"
+            sources={connectors}
+            onConnect={onConnect}
+            onDisconnect={onDisconnect}
+            onSync={onSyncConnector}
+          />
+        </div>
+      </div>
     </div>
   );
 }
