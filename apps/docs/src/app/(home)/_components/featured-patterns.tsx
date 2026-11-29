@@ -3,6 +3,7 @@
 import Link from "next/link";
 
 import type { FeaturedPatternsProps } from "./home-props";
+import { FeaturedPatternPreview } from "./featured-pattern-preview";
 
 import { Badge } from "@/components/ui/badge";
 import {
@@ -31,27 +32,33 @@ export function FeaturedPatterns({
       {patternsProp.map((pattern) => {
         const category = getCategoryById(pattern.category);
         return (
-          <Link
+          <Card
             key={pattern.id}
-            href={getHref(pattern.slug, pattern.category)}
-            className="h-full"
+            variant="interactive"
+            className="group relative h-full overflow-hidden pt-0"
           >
-            <Card variant="interactive" className="group h-full">
-              <CardHeader>
-                <CardAction>
-                  <Badge variant="outline" className="font-mono">
-                    {category?.name ?? pattern.category}
-                  </Badge>
-                </CardAction>
-                <CardTitle className="text-primary group-hover:underline">
+            <FeaturedPatternPreview patternId={pattern.id} />
+            <CardHeader>
+              <CardAction>
+                <Badge variant="outline" className="font-mono">
+                  {category?.name ?? pattern.category}
+                </Badge>
+              </CardAction>
+              {/* Stretched link: the whole card is clickable, but the live
+                  preview stays a sibling so its own links never nest in an <a>. */}
+              <CardTitle className="text-primary group-hover:underline">
+                <Link
+                  href={getHref(pattern.slug, pattern.category)}
+                  className="after:absolute after:inset-0 after:z-10"
+                >
                   {pattern.name}
-                </CardTitle>
-                <CardDescription className="leading-relaxed">
-                  {pattern.description}
-                </CardDescription>
-              </CardHeader>
-            </Card>
-          </Link>
+                </Link>
+              </CardTitle>
+              <CardDescription className="leading-relaxed">
+                {pattern.description}
+              </CardDescription>
+            </CardHeader>
+          </Card>
         );
       })}
     </div>
