@@ -24,6 +24,42 @@ export interface PatternChangelogEntry {
 export const patternChangelog: Readonly<
   Record<string, readonly PatternChangelogEntry[]>
 > = {
+  "shared-vision": [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds SharedVisionBoard and SharedVisionCompact parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  "sample-response": [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds SampleResponseCard and SampleResponseInline parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  "draft-mode": [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds DraftModeList and DraftModeTimeline parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  branches: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds BranchesTree and BranchesList parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
   randomize: [
     {
       version: "unreleased",
