@@ -174,6 +174,68 @@ export const blocks: BlockMeta[] = [
       },
     ],
   },
+  {
+    slug: "writing-inline-toolbar",
+    name: "Writing inline toolbar",
+    job: "Act on selected text: quick actions, rewrite, expand, summarise and restyle",
+    useCase: "writing-tool",
+    patterns: [
+      {
+        id: "inline-action",
+        role: "Offers quick actions on the selection, such as copy or delete",
+      },
+      {
+        id: "transform",
+        role: "Rewrites the selection, for example shorter or more formal",
+      },
+      { id: "expand", role: "Grows the selection into fuller text" },
+      { id: "summary", role: "Condenses the selection into a short summary" },
+      {
+        id: "restyle",
+        role: "Rewrites the selection in another writing style",
+      },
+    ],
+  },
+  {
+    slug: "writing-style-panel",
+    name: "Writing style panel",
+    job: "Set how the tool writes: voice, preset styles and styles you saved",
+    useCase: "writing-tool",
+    patterns: [
+      {
+        id: "voice-and-tone",
+        role: "Sets the voice with sliders such as formality and warmth",
+      },
+      {
+        id: "preset-styles",
+        role: "Applies a ready-made style in one click",
+      },
+      {
+        id: "saved-styles",
+        role: "Keeps the user's own styles to reuse later",
+      },
+    ],
+  },
+  {
+    slug: "writing-draft-compare",
+    name: "Writing draft compare",
+    job: "Compare versions of a text and pick the one to keep",
+    useCase: "writing-tool",
+    patterns: [
+      {
+        id: "variations",
+        role: "Shows alternative takes side by side to choose from",
+      },
+      {
+        id: "draft-mode",
+        role: "Lists saved drafts, to open, revert to or branch from",
+      },
+      {
+        id: "branches",
+        role: "Tracks the lines of editing the document has split into",
+      },
+    ],
+  },
 ];
 
 export const screens: ScreenMeta[] = [
@@ -192,6 +254,18 @@ export const screens: ScreenMeta[] = [
       "Review the plan, watch the run and manage memory in one responsive screen",
     useCase: "agent",
     blocks: ["agent-plan-review", "agent-run-progress", "agent-memory-panel"],
+  },
+  {
+    slug: "writing-editor",
+    name: "Writing editor",
+    description:
+      "Write, act on a selection, set the style and compare drafts in one responsive screen",
+    useCase: "writing-tool",
+    blocks: [
+      "writing-inline-toolbar",
+      "writing-draft-compare",
+      "writing-style-panel",
+    ],
   },
 ];
 

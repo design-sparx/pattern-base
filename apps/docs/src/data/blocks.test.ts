@@ -87,6 +87,23 @@ describe("blocks", () => {
     ]);
   });
 
+  it("declares the three writing blocks with their patterns in order", () => {
+    expect(
+      getBlockBySlug("writing-inline-toolbar")?.patterns.map((p) => p.id),
+    ).toEqual(["inline-action", "transform", "expand", "summary", "restyle"]);
+    expect(
+      getBlockBySlug("writing-style-panel")?.patterns.map((p) => p.id),
+    ).toEqual(["voice-and-tone", "preset-styles", "saved-styles"]);
+    expect(
+      getBlockBySlug("writing-draft-compare")?.patterns.map((p) => p.id),
+    ).toEqual(["variations", "draft-mode", "branches"]);
+    expect(getBlocksByUseCase("writing-tool").map((b) => b.slug)).toEqual([
+      "writing-inline-toolbar",
+      "writing-style-panel",
+      "writing-draft-compare",
+    ]);
+  });
+
   it("returns undefined for an unknown slug", () => {
     expect(getBlockBySlug("nope")).toBeUndefined();
   });
@@ -150,6 +167,21 @@ describe("screens", () => {
     ]);
     expect(getScreensByUseCase("agent").map((s) => s.slug)).toEqual([
       "agent-workspace",
+    ]);
+  });
+
+  it("declares the writing editor screen, built from the three writing blocks", () => {
+    const screen = getScreenBySlug("writing-editor");
+    expect(screen?.name).toBe("Writing editor");
+    expect(screen?.useCase).toBe("writing-tool");
+    expect(screen?.description).toBeTruthy();
+    expect(screen?.blocks).toEqual([
+      "writing-inline-toolbar",
+      "writing-draft-compare",
+      "writing-style-panel",
+    ]);
+    expect(getScreensByUseCase("writing-tool").map((s) => s.slug)).toEqual([
+      "writing-editor",
     ]);
   });
 
@@ -265,7 +297,11 @@ describe("browsing blocks", () => {
     for (const useCase of visible) {
       expect(getBlocksByUseCase(useCase.id).length).toBeGreaterThan(0);
     }
-    expect(visible.map((u) => u.id)).toEqual(["chat-assistant", "agent"]);
+    expect(visible.map((u) => u.id)).toEqual([
+      "chat-assistant",
+      "agent",
+      "writing-tool",
+    ]);
   });
 
   it("filters by block name, job and use case name", () => {
@@ -331,6 +367,13 @@ describe("used in", () => {
       "block:agent-plan-review",
       "block:agent-run-progress",
       "screen:agent-workspace",
+    ]);
+  });
+
+  it("lists the draft compare block and the editor screen for Variations", () => {
+    expect(getUsedIn("variations").map((e) => `${e.kind}:${e.slug}`)).toEqual([
+      "block:writing-draft-compare",
+      "screen:writing-editor",
     ]);
   });
 

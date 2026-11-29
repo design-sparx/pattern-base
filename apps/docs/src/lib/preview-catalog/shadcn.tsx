@@ -65,6 +65,10 @@ import {
   Verification as ShVerification,
   VoiceAndTone as ShVoiceAndTone,
   Watermark as ShWatermark,
+  WritingDraftCompare as ShWritingDraftCompare,
+  WritingEditor as ShWritingEditor,
+  WritingInlineToolbar as ShWritingInlineToolbar,
+  WritingStylePanel as ShWritingStylePanel,
 } from "@patternbase/shadcn";
 
 import { useAgentMemoryPanelDemo } from "./agent-memory-panel-demo";
@@ -75,6 +79,10 @@ import { useChatAssistantDemo } from "./chat-assistant-demo";
 import { useChatComposerDemo } from "./chat-composer-demo";
 import { useChatResponseDemo } from "./chat-response-demo";
 import { useChatWelcomeDemo } from "./chat-welcome-demo";
+import { useWritingDraftCompareDemo } from "./writing-draft-compare-demo";
+import { useWritingEditorDemo } from "./writing-editor-demo";
+import { useWritingInlineToolbarDemo } from "./writing-inline-toolbar-demo";
+import { useWritingStylePanelDemo } from "./writing-style-panel-demo";
 
 import {
   demoActionPlanSteps,
@@ -156,6 +164,27 @@ function AgentWorkspacePreview() {
   return (
     <div style={{ height: "min(40rem, 75svh)" }}>
       <ShAgentWorkspace {...useAgentWorkspaceDemo()} />
+    </div>
+  );
+}
+
+function WritingInlineToolbarPreview() {
+  return <ShWritingInlineToolbar {...useWritingInlineToolbarDemo()} />;
+}
+
+function WritingStylePanelPreview() {
+  return <ShWritingStylePanel {...useWritingStylePanelDemo()} />;
+}
+
+function WritingDraftComparePreview() {
+  return <ShWritingDraftCompare {...useWritingDraftCompareDemo()} />;
+}
+
+/** Fills a preview frame the way an app's page would. */
+function WritingEditorPreview() {
+  return (
+    <div style={{ height: "min(40rem, 75svh)" }}>
+      <ShWritingEditor {...useWritingEditorDemo()} />
     </div>
   );
 }
@@ -748,4 +777,8 @@ export const shadcnPreviewCatalog: Record<
   "agent-run-progress": AgentRunProgressPreview,
   "agent-memory-panel": AgentMemoryPanelPreview,
   "agent-workspace": AgentWorkspacePreview,
+  "writing-inline-toolbar": WritingInlineToolbarPreview,
+  "writing-style-panel": WritingStylePanelPreview,
+  "writing-draft-compare": WritingDraftComparePreview,
+  "writing-editor": WritingEditorPreview,
 };

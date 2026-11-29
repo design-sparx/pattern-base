@@ -1484,4 +1484,262 @@ export const propsData: Record<string, PropDefinition[]> = {
         "Props for the Agent memory panel block: memories, stored data and incognito",
     },
   ],
+  "writing-inline-toolbar": [
+    {
+      name: "selectedText",
+      type: "string",
+      description: "The passage the user selected in the editor",
+    },
+    {
+      name: "actions",
+      type: "InlineActionItem[]",
+      description: "Quick actions on the selection, such as copy or delete",
+    },
+    {
+      name: "onAction",
+      type: "(actionId: string) => void",
+      description: "Called when the user picks a quick action",
+    },
+    {
+      name: "transformOptions",
+      type: "TransformOption[]",
+      description:
+        "Ways to rewrite the selection, such as shorter or more formal",
+    },
+    {
+      name: "onTransform",
+      type: "(optionId: string) => void",
+      description: "Called when the user picks a transformation",
+    },
+    {
+      name: "transformedText",
+      type: "string",
+      default: "undefined",
+      description: "The rewritten selection, shown in place of the original",
+    },
+    {
+      name: "isTransforming",
+      type: "boolean",
+      default: "false",
+      description: "Shows that a transformation is running",
+    },
+    {
+      name: "onExpand",
+      type: "() => void",
+      description: "Called when the user asks to expand the selection",
+    },
+    {
+      name: "expandedText",
+      type: "string",
+      default: "undefined",
+      description: "The expanded selection",
+    },
+    {
+      name: "isExpanding",
+      type: "boolean",
+      default: "false",
+      description: "Shows that the expansion is running",
+    },
+    {
+      name: "summary",
+      type: "string",
+      description: "A short summary of the selection",
+    },
+    {
+      name: "onRegenerateSummary",
+      type: "() => void",
+      default: "undefined",
+      description: "Called when the user asks for a new summary",
+    },
+    {
+      name: "onCopySummary",
+      type: "() => void",
+      default: "undefined",
+      description: "Called when the user copies the summary",
+    },
+    {
+      name: "isSummarizing",
+      type: "boolean",
+      default: "false",
+      description: "Shows that the summary is being written",
+    },
+    {
+      name: "restyleOptions",
+      type: "RestyleOption[]",
+      description: "Writing styles the selection can be rewritten in",
+    },
+    {
+      name: "onRestyle",
+      type: "(optionId: string) => void",
+      description: "Called when the user picks a style",
+    },
+    {
+      name: "restyledText",
+      type: "string",
+      default: "undefined",
+      description: "The selection rewritten in the chosen style",
+    },
+    {
+      name: "isRestyling",
+      type: "boolean",
+      default: "false",
+      description: "Shows that the restyle is running",
+    },
+  ],
+  "writing-style-panel": [
+    {
+      name: "axes",
+      type: "VoiceToneAxis[]",
+      description: "Voice and tone sliders; each axis carries its own value",
+    },
+    {
+      name: "onChangeAxis",
+      type: "(axisId: string, value: number) => void",
+      description: "Called when the user moves a slider",
+    },
+    {
+      name: "presets",
+      type: "PresetStyle[]",
+      description: "Ready-made styles the user can apply",
+    },
+    {
+      name: "selectedPresetId",
+      type: "string",
+      default: "undefined",
+      description: "The preset currently applied",
+    },
+    {
+      name: "onApplyPreset",
+      type: "(presetId: string, values: Record<string, unknown>) => void",
+      description: "Called when the user applies a preset",
+    },
+    {
+      name: "savedStyles",
+      type: "SavedStyleItem[]",
+      description: "Styles the user saved",
+    },
+    {
+      name: "selectedStyleId",
+      type: "string",
+      default: "undefined",
+      description: "The saved style currently in use",
+    },
+    {
+      name: "onSelectStyle",
+      type: "(styleId: string) => void",
+      description: "Called when the user picks a saved style",
+    },
+    {
+      name: "onSaveStyle",
+      type: "(name: string) => void",
+      description: "Called with the name the user gives the current style",
+    },
+    {
+      name: "onDeleteStyle",
+      type: "(styleId: string) => void",
+      default: "undefined",
+      description: "Called when the user deletes a saved style",
+    },
+  ],
+  "writing-draft-compare": [
+    {
+      name: "variations",
+      type: "VariationItem[]",
+      description: "Alternative takes on the same passage, side by side",
+    },
+    {
+      name: "selectedVariationId",
+      type: "string",
+      default: "undefined",
+      description: "The variation the user picked",
+    },
+    {
+      name: "onSelectVariation",
+      type: "(variationId: string) => void",
+      description: "Called when the user picks a variation",
+    },
+    {
+      name: "drafts",
+      type: "DraftItem[]",
+      description: "The saved versions of the document, oldest first",
+    },
+    {
+      name: "activeDraftId",
+      type: "string",
+      default: "undefined",
+      description: "The draft currently open",
+    },
+    {
+      name: "onSelectDraft",
+      type: "(draftId: string) => void",
+      description: "Called when the user opens a draft",
+    },
+    {
+      name: "onRevertToDraft",
+      type: "(draftId: string) => void",
+      description: "Called when the user reverts the document to a draft",
+    },
+    {
+      name: "onBranchFromDraft",
+      type: "(draftId: string) => void",
+      default: "undefined",
+      description: "Called when the user branches from a draft",
+    },
+    {
+      name: "branches",
+      type: "BranchItem[]",
+      description: "The lines of editing the document has split into",
+    },
+    {
+      name: "activeBranchId",
+      type: "string",
+      default: "undefined",
+      description: "The branch currently open",
+    },
+    {
+      name: "onSelectBranch",
+      type: "(branchId: string) => void",
+      description: "Called when the user switches branch",
+    },
+    {
+      name: "onCreateBranch",
+      type: "(fromBranchId: string) => void",
+      description: "Called when the user branches from a branch",
+    },
+  ],
+  "writing-editor": [
+    {
+      name: "documentTitle",
+      type: "string",
+      description: "The title shown above the document",
+    },
+    {
+      name: "content",
+      type: "string",
+      description: "The text being written",
+    },
+    {
+      name: "onContentChange",
+      type: "(content: string) => void",
+      description: "Called when the user edits the text",
+    },
+    {
+      name: "inlineToolbar",
+      type: "WritingInlineToolbarProps",
+      description:
+        "Props for the Writing inline toolbar block: actions on the selection",
+    },
+    {
+      name: "stylePanel",
+      type: "WritingStylePanelProps",
+      description:
+        "Props for the Writing style panel block: voice, presets and saved styles",
+    },
+    {
+      name: "draftCompare",
+      type: "WritingDraftCompareProps",
+      description:
+        "Props for the Writing draft compare block: variations, drafts and branches",
+    },
+  ],
 };

@@ -26,4 +26,12 @@ describe("BlocksIndex", () => {
     expect(html).toContain('href="/screens/agent-workspace"');
     expect(html).not.toContain('href="/screens/chat-assistant"');
   });
+
+  it("shows only the writing editor link when filtered to the Writing tool use case", () => {
+    const html = renderToStaticMarkup(
+      <BlocksIndex initialUseCase="writing-tool" />,
+    );
+    expect(html).toContain('href="/screens/writing-editor"');
+    expect(html).not.toContain('href="/screens/agent-workspace"');
+  });
 });
