@@ -1,1 +1,6 @@
-export { Disclosure } from "./disclosure";
+export {
+  Disclosure,
+  DisclosureBadge,
+  DisclosureBanner,
+  DisclosureInline,
+} from "./disclosure";

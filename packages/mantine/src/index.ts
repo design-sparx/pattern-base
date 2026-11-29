@@ -13,7 +13,12 @@ export { Controls } from "./components/controls";
 export { CostEstimate } from "./components/cost-estimate";
 export { DataOwnership } from "./components/data-ownership";
 export { Describe } from "./components/describe";
-export { Disclosure } from "./components/disclosure";
+export {
+  Disclosure,
+  DisclosureBadge,
+  DisclosureBanner,
+  DisclosureInline,
+} from "./components/disclosure";
 export { DraftMode } from "./components/draft-mode";
 export { Expand } from "./components/expand";
 export { Filters } from "./components/filters";
