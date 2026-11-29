@@ -51,6 +51,24 @@ export const patternChangelog: Readonly<
       uiLibraries: ["mantine", "antd", "shadcn"],
     },
   ],
+  avatar: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds AvatarInline, AvatarCompact and AvatarCard parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  "data-ownership": [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        'Adds DataOwnershipList and DataOwnershipTable parts you can use or copy on their own; the variant prop renders the same output as before in Mantine and shadcn/ui. In Ant Design the variant prop is now honoured: variant="table" renders a table instead of the list.',
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
   "shared-vision": [
     {
       version: "unreleased",
@@ -187,6 +205,13 @@ export const patternChangelog: Readonly<
     },
   ],
   color: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds ColorSwatches, ColorChips and ColorCard parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
     {
       version: "unreleased",
       date: "2026-11-28",
