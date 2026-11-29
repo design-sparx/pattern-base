@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -80,7 +80,82 @@ const SPLIT_PATTERNS: readonly {
     component: "PromptDetails",
     parts: ["Card", "Inline"],
   },
+  {
+    id: "shared-vision",
+    component: "SharedVision",
+    parts: ["Board", "Compact"],
+  },
+  {
+    id: "sample-response",
+    component: "SampleResponse",
+    parts: ["Card", "Inline"],
+  },
+  {
+    id: "draft-mode",
+    component: "DraftMode",
+    parts: ["List", "Timeline"],
+  },
+  {
+    id: "branches",
+    component: "Branches",
+    parts: ["Tree", "List"],
+  },
+  {
+    id: "watermark",
+    component: "Watermark",
+    parts: ["Badge", "Inline", "Banner"],
+  },
+  {
+    id: "incognito-mode",
+    component: "IncognitoMode",
+    parts: ["Card", "Banner", "Inline"],
+  },
+  {
+    id: "footprints",
+    component: "Footprints",
+    parts: ["Timeline", "List", "Compact"],
+  },
+  {
+    id: "color",
+    component: "Color",
+    parts: ["Swatches", "Chips", "Card"],
+  },
+  {
+    id: "avatar",
+    component: "Avatar",
+    parts: ["Inline", "Compact", "Card"],
+  },
+  {
+    id: "data-ownership",
+    component: "DataOwnership",
+    parts: ["List", "Table"],
+  },
 ];
+
+/**
+ * Patterns that accept `variant` but are intentionally NOT split: the Variants
+ * only swap a class, a prop or one small branch, so parts would be one-liners.
+ * Do not "fix" these. If one grows a separate tree, move it to SPLIT_PATTERNS.
+ */
+const UNSPLIT_STYLE_ONLY_PATTERNS: readonly string[] = [
+  "caveat",
+  "connectors",
+  "controls",
+  "follow-up",
+  "inpainting",
+  "modes",
+  "preset-styles",
+  "references",
+  "restructure",
+  "saved-styles",
+  "voice-and-tone",
+];
+
+/**
+ * Patterns that export extra components sharing the pattern's name prefix
+ * (citation: `CitationsList`) which are not Variant parts.
+ */
+const NOT_SPLIT_COMPONENTS: readonly string[] = ["citation"];
 
 /** Names exported as values (functions, consts, classes) by a source file. */
 function exportedNames(source: string): string[] {
@@ -167,6 +242,37 @@ describe("part export parity across UI libraries", () => {
           partGap(where("package barrel"), expected, partsOf(component, names)),
         ).toBe("");
       });
+    });
+  });
+
+  describe("completeness", () => {
+    const splitIds = SPLIT_PATTERNS.map((p) => p.id);
+    const patternDirs = readdirSync(
+      join(PACKAGES_DIR, "shadcn", "src", "components"),
+    ).filter((d) => d !== "ui");
+
+    it("registers every shadcn pattern that exports parts", () => {
+      const unregistered = patternDirs.filter((id) => {
+        if (splitIds.includes(id) || NOT_SPLIT_COMPONENTS.includes(id))
+          return false;
+        const names = exportedNames(readImplementationSource("shadcn", id));
+        return names.some((n) =>
+          names.some(
+            (other) => other !== n && n.startsWith(other) && /^[A-Z]/.test(n),
+          ),
+        );
+      });
+      expect(unregistered.join(", ")).toBe("");
+    });
+
+    it("keeps unsplit patterns out of the split list", () => {
+      const both = UNSPLIT_STYLE_ONLY_PATTERNS.filter((id) =>
+        splitIds.includes(id),
+      );
+      expect(both.join(", ")).toBe("");
+      for (const id of UNSPLIT_STYLE_ONLY_PATTERNS) {
+        expect(patternDirs).toContain(id);
+      }
     });
   });
 

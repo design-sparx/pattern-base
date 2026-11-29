@@ -8,16 +8,18 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 
-export function IncognitoMode({
+type IncognitoModePartProps = Omit<IncognitoModeProps, "variant">;
+
+/** Content shared by every part; unexported so each part stays a thin wrapper. */
+function IncognitoModeBody({
   enabled,
   onToggle,
   onEndSession,
   title = "Incognito Mode",
   description,
   retentionNotice,
-  variant = "card",
-}: IncognitoModeProps) {
-  const inner = (
+}: IncognitoModePartProps) {
+  return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
@@ -60,23 +62,42 @@ export function IncognitoMode({
       ) : null}
     </div>
   );
+}
 
-  if (variant === "banner") {
-    return (
-      <Alert>
-        <EyeOff aria-hidden="true" className="size-4" />
-        <AlertDescription>{inner}</AlertDescription>
-      </Alert>
-    );
-  }
-
-  if (variant === "inline") {
-    return <div className="flex flex-col gap-3">{inner}</div>;
-  }
-
+export function IncognitoModeCard(props: IncognitoModePartProps) {
   return (
     <Card className="p-4">
-      <CardContent className="p-0">{inner}</CardContent>
+      <CardContent className="p-0">
+        <IncognitoModeBody {...props} />
+      </CardContent>
     </Card>
   );
+}
+
+export function IncognitoModeBanner(props: IncognitoModePartProps) {
+  return (
+    <Alert>
+      <EyeOff aria-hidden="true" className="size-4" />
+      <AlertDescription>
+        <IncognitoModeBody {...props} />
+      </AlertDescription>
+    </Alert>
+  );
+}
+
+export function IncognitoModeInline(props: IncognitoModePartProps) {
+  return (
+    <div className="flex flex-col gap-3">
+      <IncognitoModeBody {...props} />
+    </div>
+  );
+}
+
+export function IncognitoMode({
+  variant = "card",
+  ...props
+}: IncognitoModeProps) {
+  if (variant === "banner") return <IncognitoModeBanner {...props} />;
+  if (variant === "inline") return <IncognitoModeInline {...props} />;
+  return <IncognitoModeCard {...props} />;
 }

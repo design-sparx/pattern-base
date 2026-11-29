@@ -1,12 +1,22 @@
 export { ActionPlan } from "./components/action-plan";
 export { Attachments } from "./components/attachments";
 export { AutoFill } from "./components/auto-fill";
-export { Avatar } from "./components/avatar";
-export { Branches } from "./components/branches";
+export {
+  Avatar,
+  AvatarCard,
+  AvatarCompact,
+  AvatarInline,
+} from "./components/avatar";
+export { Branches, BranchesList, BranchesTree } from "./components/branches";
 export { Caveat } from "./components/caveat";
 export { ChainedAction } from "./components/chained-action";
 export { Citation, CitationsList, InlineCitation } from "./components/citation";
-export { Color } from "./components/color";
+export {
+  Color,
+  ColorCard,
+  ColorChips,
+  ColorSwatches,
+} from "./components/color";
 export { Connectors } from "./components/connectors";
 export {
   Consent,
@@ -16,7 +26,11 @@ export {
 } from "./components/consent";
 export { Controls } from "./components/controls";
 export { CostEstimate } from "./components/cost-estimate";
-export { DataOwnership } from "./components/data-ownership";
+export {
+  DataOwnership,
+  DataOwnershipList,
+  DataOwnershipTable,
+} from "./components/data-ownership";
 export { Describe, DescribeInline, DescribePanel } from "./components/describe";
 export {
   Disclosure,
@@ -24,7 +38,11 @@ export {
   DisclosureBanner,
   DisclosureInline,
 } from "./components/disclosure";
-export { DraftMode } from "./components/draft-mode";
+export {
+  DraftMode,
+  DraftModeList,
+  DraftModeTimeline,
+} from "./components/draft-mode";
 export {
   Expand,
   ExpandAccordion,
@@ -33,9 +51,19 @@ export {
 } from "./components/expand";
 export { Filters } from "./components/filters";
 export { FollowUp } from "./components/follow-up";
-export { Footprints } from "./components/footprints";
+export {
+  Footprints,
+  FootprintsCompact,
+  FootprintsList,
+  FootprintsTimeline,
+} from "./components/footprints";
 export { Gallery } from "./components/gallery";
-export { IncognitoMode } from "./components/incognito-mode";
+export {
+  IncognitoMode,
+  IncognitoModeBanner,
+  IncognitoModeCard,
+  IncognitoModeInline,
+} from "./components/incognito-mode";
 export {
   InitialCta,
   InitialCtaCards,
@@ -78,9 +106,17 @@ export {
   RestylePresets,
   RestyleSlider,
 } from "./components/restyle";
-export { SampleResponse } from "./components/sample-response";
+export {
+  SampleResponse,
+  SampleResponseCard,
+  SampleResponseInline,
+} from "./components/sample-response";
 export { SavedStyles } from "./components/saved-styles";
-export { SharedVision } from "./components/shared-vision";
+export {
+  SharedVision,
+  SharedVisionBoard,
+  SharedVisionCompact,
+} from "./components/shared-vision";
 export { StreamOfThought } from "./components/stream-of-thought";
 export {
   Suggestions,
@@ -99,5 +135,10 @@ export { Transform } from "./components/transform";
 export { Variations } from "./components/variations";
 export { Verification } from "./components/verification";
 export { VoiceAndTone } from "./components/voice-and-tone";
-export { Watermark } from "./components/watermark";
+export {
+  Watermark,
+  WatermarkBadge,
+  WatermarkBanner,
+  WatermarkInline,
+} from "./components/watermark";
 export { getMantineTheme } from "./lib/theme";

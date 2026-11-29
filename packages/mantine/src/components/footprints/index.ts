@@ -1,1 +1,6 @@
-export { Footprints } from "./footprints";
+export {
+  Footprints,
+  FootprintsCompact,
+  FootprintsList,
+  FootprintsTimeline,
+} from "./footprints";

@@ -1,1 +1,6 @@
-export { IncognitoMode } from "./incognito-mode";
+export {
+  IncognitoMode,
+  IncognitoModeBanner,
+  IncognitoModeCard,
+  IncognitoModeInline,
+} from "./incognito-mode";

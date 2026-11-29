@@ -24,6 +24,87 @@ export interface PatternChangelogEntry {
 export const patternChangelog: Readonly<
   Record<string, readonly PatternChangelogEntry[]>
 > = {
+  watermark: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds WatermarkBadge, WatermarkInline and WatermarkBanner parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  "incognito-mode": [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds IncognitoModeCard, IncognitoModeBanner and IncognitoModeInline parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  footprints: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds FootprintsTimeline, FootprintsList and FootprintsCompact parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  avatar: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds AvatarInline, AvatarCompact and AvatarCard parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  "data-ownership": [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        'Adds DataOwnershipList and DataOwnershipTable parts you can use or copy on their own; the variant prop renders the same output as before in Mantine and shadcn/ui. In Ant Design the variant prop is now honoured: variant="table" renders a table instead of the list.',
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  "shared-vision": [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds SharedVisionBoard and SharedVisionCompact parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  "sample-response": [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds SampleResponseCard and SampleResponseInline parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  "draft-mode": [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds DraftModeList and DraftModeTimeline parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  branches: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds BranchesTree and BranchesList parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
   randomize: [
     {
       version: "unreleased",
@@ -124,6 +205,13 @@ export const patternChangelog: Readonly<
     },
   ],
   color: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds ColorSwatches, ColorChips and ColorCard parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
     {
       version: "unreleased",
       date: "2026-11-28",

@@ -1,1 +1,5 @@
-export { SharedVision } from "./shared-vision";
+export {
+  SharedVision,
+  SharedVisionBoard,
+  SharedVisionCompact,
+} from "./shared-vision";

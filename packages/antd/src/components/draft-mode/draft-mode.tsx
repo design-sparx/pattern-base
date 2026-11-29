@@ -4,15 +4,18 @@ import type { DraftModeProps } from "@patternbase/core";
 
 const { Text } = Typography;
 
-export function DraftMode({
+type DraftModePartProps = Readonly<Omit<DraftModeProps, "variant">>;
+
+/** Shared by both parts; the Variants differ only in each row's left offset. */
+function DraftModeBody({
   drafts,
   activeDraftId,
   onSelectDraft,
   onRevertToDraft,
   onBranchFromDraft,
   title = "Draft Mode",
-  variant = "list",
-}: Readonly<DraftModeProps>) {
+  offset,
+}: DraftModePartProps & { offset: (draftNumber: number) => number }) {
   return (
     <Card title={title} size="small">
       <List
@@ -28,8 +31,7 @@ export function DraftMode({
                   : "transparent",
               borderRadius: 6,
               paddingInline: 8,
-              marginLeft:
-                variant === "timeline" ? Math.max(draft.number - 1, 0) * 8 : 0,
+              marginLeft: offset(draft.number),
             }}
             onClick={() => {
               onSelectDraft(draft.id);
@@ -81,4 +83,20 @@ export function DraftMode({
       />
     </Card>
   );
+}
+
+export function DraftModeList(props: DraftModePartProps) {
+  return <DraftModeBody {...props} offset={() => 0} />;
+}
+
+export function DraftModeTimeline(props: DraftModePartProps) {
+  return <DraftModeBody {...props} offset={(n) => Math.max(n - 1, 0) * 8} />;
+}
+
+export function DraftMode({
+  variant = "list",
+  ...props
+}: Readonly<DraftModeProps>) {
+  if (variant === "timeline") return <DraftModeTimeline {...props} />;
+  return <DraftModeList {...props} />;
 }

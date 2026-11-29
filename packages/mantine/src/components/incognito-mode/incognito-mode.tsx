@@ -12,16 +12,18 @@ import { IconEyeOff } from "@tabler/icons-react";
 
 import type { IncognitoModeProps } from "@patternbase/core";
 
-export function IncognitoMode({
+type IncognitoModePartProps = Omit<IncognitoModeProps, "variant">;
+
+/** Content shared by every part; unexported so each part stays a thin wrapper. */
+function IncognitoModeBody({
   enabled,
   onToggle,
   onEndSession,
   title = "Incognito Mode",
   description,
   retentionNotice,
-  variant = "card",
-}: IncognitoModeProps) {
-  const inner = (
+}: IncognitoModePartProps) {
+  return (
     <Stack gap="sm">
       <Group justify="space-between" align="center">
         <Group gap="sm">
@@ -68,26 +70,41 @@ export function IncognitoMode({
       ) : null}
     </Stack>
   );
+}
 
-  if (variant === "banner") {
-    return (
-      <Alert
-        icon={<IconEyeOff aria-hidden="true" size={16} />}
-        color={enabled ? "green" : "gray"}
-        variant="light"
-      >
-        {inner}
-      </Alert>
-    );
-  }
-
-  if (variant === "inline") {
-    return <Stack gap="sm">{inner}</Stack>;
-  }
-
+export function IncognitoModeCard(props: IncognitoModePartProps) {
   return (
     <Card withBorder padding="md">
-      {inner}
+      <IncognitoModeBody {...props} />
     </Card>
   );
+}
+
+export function IncognitoModeBanner(props: IncognitoModePartProps) {
+  return (
+    <Alert
+      icon={<IconEyeOff aria-hidden="true" size={16} />}
+      color={props.enabled ? "green" : "gray"}
+      variant="light"
+    >
+      <IncognitoModeBody {...props} />
+    </Alert>
+  );
+}
+
+export function IncognitoModeInline(props: IncognitoModePartProps) {
+  return (
+    <Stack gap="sm">
+      <IncognitoModeBody {...props} />
+    </Stack>
+  );
+}
+
+export function IncognitoMode({
+  variant = "card",
+  ...props
+}: IncognitoModeProps) {
+  if (variant === "banner") return <IncognitoModeBanner {...props} />;
+  if (variant === "inline") return <IncognitoModeInline {...props} />;
+  return <IncognitoModeCard {...props} />;
 }

@@ -1,1 +1,6 @@
-export { Watermark } from "./watermark";
+export {
+  Watermark,
+  WatermarkBadge,
+  WatermarkBanner,
+  WatermarkInline,
+} from "./watermark";

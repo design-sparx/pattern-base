@@ -12,73 +12,39 @@ const DEFAULT_DESCRIPTION_OFF =
 const DEFAULT_NOTICE =
   "Prompts, uploads, and outputs are discarded when the incognito session ends.";
 
-export function IncognitoMode({
+type IncognitoModePartProps = Readonly<Omit<IncognitoModeProps, "variant">>;
+
+/** Shared derived copy; unexported so each part works when copied alone. */
+function incognitoCopy({
+  enabled,
+  description,
+  retentionNotice,
+}: Pick<
+  IncognitoModePartProps,
+  "enabled" | "description" | "retentionNotice"
+>) {
+  return {
+    statusLabel: enabled ? "Incognito On" : "Incognito Off",
+    summaryText:
+      description ??
+      (enabled ? DEFAULT_DESCRIPTION_ON : DEFAULT_DESCRIPTION_OFF),
+    noticeText: retentionNotice ?? DEFAULT_NOTICE,
+  };
+}
+
+export function IncognitoModeCard({
   enabled,
   onToggle,
   onEndSession,
   title = "Incognito Mode",
   description,
   retentionNotice,
-  variant = "card",
-}: Readonly<IncognitoModeProps>) {
-  const statusLabel = enabled ? "Incognito On" : "Incognito Off";
-  const summaryText =
-    description ?? (enabled ? DEFAULT_DESCRIPTION_ON : DEFAULT_DESCRIPTION_OFF);
-  const noticeText = retentionNotice ?? DEFAULT_NOTICE;
-
-  if (variant === "inline") {
-    return (
-      <Space size={8}>
-        <Tag
-          color={enabled ? "green" : "default"}
-          icon={<EyeInvisibleOutlined aria-hidden="true" />}
-        >
-          {statusLabel}
-        </Tag>
-        {onToggle ? (
-          <Switch
-            size="small"
-            checked={enabled}
-            onChange={(checked) => {
-              onToggle(checked);
-            }}
-          />
-        ) : null}
-        <Text type="secondary" style={{ fontSize: 12 }}>
-          {summaryText}
-        </Text>
-      </Space>
-    );
-  }
-
-  if (variant === "banner") {
-    return (
-      <Alert
-        type={enabled ? "success" : "info"}
-        showIcon
-        icon={<EyeInvisibleOutlined aria-hidden="true" />}
-        message={title}
-        description={
-          <Space direction="vertical" size={2}>
-            <Text>{summaryText}</Text>
-            <Text type="secondary" style={{ fontSize: 12 }}>
-              {noticeText}
-            </Text>
-          </Space>
-        }
-        action={
-          onToggle ? (
-            <Switch
-              checked={enabled}
-              onChange={(checked) => {
-                onToggle(checked);
-              }}
-            />
-          ) : undefined
-        }
-      />
-    );
-  }
+}: IncognitoModePartProps) {
+  const { statusLabel, summaryText, noticeText } = incognitoCopy({
+    enabled,
+    description,
+    retentionNotice,
+  });
 
   return (
     <Card
@@ -114,4 +80,88 @@ export function IncognitoMode({
       </Space>
     </Card>
   );
+}
+
+export function IncognitoModeBanner({
+  enabled,
+  onToggle,
+  title = "Incognito Mode",
+  description,
+  retentionNotice,
+}: IncognitoModePartProps) {
+  const { summaryText, noticeText } = incognitoCopy({
+    enabled,
+    description,
+    retentionNotice,
+  });
+
+  return (
+    <Alert
+      type={enabled ? "success" : "info"}
+      showIcon
+      icon={<EyeInvisibleOutlined aria-hidden="true" />}
+      message={title}
+      description={
+        <Space direction="vertical" size={2}>
+          <Text>{summaryText}</Text>
+          <Text type="secondary" style={{ fontSize: 12 }}>
+            {noticeText}
+          </Text>
+        </Space>
+      }
+      action={
+        onToggle ? (
+          <Switch
+            checked={enabled}
+            onChange={(checked) => {
+              onToggle(checked);
+            }}
+          />
+        ) : undefined
+      }
+    />
+  );
+}
+
+export function IncognitoModeInline({
+  enabled,
+  onToggle,
+  description,
+}: IncognitoModePartProps) {
+  const { statusLabel, summaryText } = incognitoCopy({
+    enabled,
+    description,
+  });
+
+  return (
+    <Space size={8}>
+      <Tag
+        color={enabled ? "green" : "default"}
+        icon={<EyeInvisibleOutlined aria-hidden="true" />}
+      >
+        {statusLabel}
+      </Tag>
+      {onToggle ? (
+        <Switch
+          size="small"
+          checked={enabled}
+          onChange={(checked) => {
+            onToggle(checked);
+          }}
+        />
+      ) : null}
+      <Text type="secondary" style={{ fontSize: 12 }}>
+        {summaryText}
+      </Text>
+    </Space>
+  );
+}
+
+export function IncognitoMode({
+  variant = "card",
+  ...props
+}: Readonly<IncognitoModeProps>) {
+  if (variant === "inline") return <IncognitoModeInline {...props} />;
+  if (variant === "banner") return <IncognitoModeBanner {...props} />;
+  return <IncognitoModeCard {...props} />;
 }
