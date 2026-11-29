@@ -36,7 +36,11 @@ export function FollowUp({
                     {item.icon ? <span>{item.icon}</span> : null}
                     <Text size="sm">{item.text}</Text>
                   </Group>
-                  <IconArrowRight size={14} style={{ opacity: 0.4 }} />
+                  <IconArrowRight
+                    aria-hidden="true"
+                    size={14}
+                    style={{ opacity: 0.4 }}
+                  />
                 </Group>
               </Card>
             </UnstyledButton>
@@ -54,7 +58,7 @@ export function FollowUp({
               variant="default"
               size="sm"
               leftSection={item.icon ? <span>{item.icon}</span> : undefined}
-              rightSection={<IconArrowRight size={14} />}
+              rightSection={<IconArrowRight aria-hidden="true" size={14} />}
               onClick={() => {
                 onSelect(item);
               }}
@@ -73,7 +77,7 @@ export function FollowUp({
             key={item.id}
             variant="light"
             size="compact-sm"
-            rightSection={<IconArrowRight size={12} />}
+            rightSection={<IconArrowRight aria-hidden="true" size={12} />}
             onClick={() => {
               onSelect(item);
             }}

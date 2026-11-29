@@ -37,7 +37,9 @@ export function DraftMode({
                     size="sm"
                     fw={activeDraftId === draft.id ? 600 : 400}
                     style={{ cursor: "pointer" }}
-                    onClick={() => { onSelectDraft(draft.id); }}
+                    onClick={() => {
+                      onSelectDraft(draft.id);
+                    }}
                   >
                     {draft.label ?? `Draft ${String(draft.number)}`}
                   </Text>
@@ -49,29 +51,39 @@ export function DraftMode({
                 </Group>
               }
             >
-              {draft.preview ? <Text size="xs" c="dimmed" lineClamp={1}>
+              {draft.preview ? (
+                <Text size="xs" c="dimmed" lineClamp={1}>
                   {draft.preview}
-                </Text> : null}
-              {draft.createdAt ? <Text size="xs" c="dimmed">
+                </Text>
+              ) : null}
+              {draft.createdAt ? (
+                <Text size="xs" c="dimmed">
                   {draft.createdAt.toLocaleString()}
-                </Text> : null}
+                </Text>
+              ) : null}
               <Group gap="xs" mt={4}>
                 <Button
                   variant="subtle"
                   size="compact-xs"
-                  leftSection={<IconArrowBack size={12} />}
-                  onClick={() => { onRevertToDraft(draft.id); }}
+                  leftSection={<IconArrowBack aria-hidden="true" size={12} />}
+                  onClick={() => {
+                    onRevertToDraft(draft.id);
+                  }}
                 >
                   Revert
                 </Button>
-                {onBranchFromDraft ? <Button
+                {onBranchFromDraft ? (
+                  <Button
                     variant="subtle"
                     size="compact-xs"
-                    leftSection={<IconGitBranch size={12} />}
-                    onClick={() => { onBranchFromDraft(draft.id); }}
+                    leftSection={<IconGitBranch aria-hidden="true" size={12} />}
+                    onClick={() => {
+                      onBranchFromDraft(draft.id);
+                    }}
                   >
                     Branch
-                  </Button> : null}
+                  </Button>
+                ) : null}
               </Group>
             </Timeline.Item>
           ))}
@@ -90,7 +102,9 @@ export function DraftMode({
                     ? "2px solid var(--mantine-color-violet-6)"
                     : undefined,
               }}
-              onClick={() => { onSelectDraft(draft.id); }}
+              onClick={() => {
+                onSelectDraft(draft.id);
+              }}
             >
               <Group justify="space-between" align="flex-start">
                 <Stack gap={2} style={{ flex: 1 }}>
@@ -104,18 +118,22 @@ export function DraftMode({
                       </Badge>
                     )}
                   </Group>
-                  {draft.preview ? <Text size="xs" c="dimmed" lineClamp={1}>
+                  {draft.preview ? (
+                    <Text size="xs" c="dimmed" lineClamp={1}>
                       {draft.preview}
-                    </Text> : null}
-                  {draft.createdAt ? <Text size="xs" c="dimmed">
+                    </Text>
+                  ) : null}
+                  {draft.createdAt ? (
+                    <Text size="xs" c="dimmed">
                       {draft.createdAt.toLocaleString()}
-                    </Text> : null}
+                    </Text>
+                  ) : null}
                 </Stack>
                 <Group gap="xs">
                   <Button
                     variant="subtle"
                     size="compact-xs"
-                    leftSection={<IconArrowBack size={12} />}
+                    leftSection={<IconArrowBack aria-hidden="true" size={12} />}
                     onClick={(e) => {
                       e.stopPropagation();
                       onRevertToDraft(draft.id);
@@ -123,17 +141,21 @@ export function DraftMode({
                   >
                     Revert
                   </Button>
-                  {onBranchFromDraft ? <Button
+                  {onBranchFromDraft ? (
+                    <Button
                       variant="subtle"
                       size="compact-xs"
-                      leftSection={<IconGitBranch size={12} />}
+                      leftSection={
+                        <IconGitBranch aria-hidden="true" size={12} />
+                      }
                       onClick={(e) => {
                         e.stopPropagation();
                         onBranchFromDraft(draft.id);
                       }}
                     >
                       Branch
-                    </Button> : null}
+                    </Button>
+                  ) : null}
                 </Group>
               </Group>
             </Card>

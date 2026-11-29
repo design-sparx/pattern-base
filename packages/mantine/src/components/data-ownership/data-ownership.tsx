@@ -28,23 +28,27 @@ export function DataOwnership({
             {title}
           </Text>
           <Group gap="xs">
-            {onExport ? <Button
+            {onExport ? (
+              <Button
                 variant="default"
                 size="compact-sm"
-                leftSection={<IconDownload size={14} />}
+                leftSection={<IconDownload aria-hidden="true" size={14} />}
                 onClick={onExport}
               >
                 Export
-              </Button> : null}
-            {onDeleteAll ? <Button
+              </Button>
+            ) : null}
+            {onDeleteAll ? (
+              <Button
                 variant="subtle"
                 color="red"
                 size="compact-sm"
-                leftSection={<IconTrash size={14} />}
+                leftSection={<IconTrash aria-hidden="true" size={14} />}
                 onClick={onDeleteAll}
               >
                 Delete All
-              </Button> : null}
+              </Button>
+            ) : null}
           </Group>
         </Group>
         <Table>
@@ -63,25 +67,33 @@ export function DataOwnership({
                     <Text size="sm" fw={500}>
                       {item.dataType}
                     </Text>
-                    {item.description ? <Text size="xs" c="dimmed">
+                    {item.description ? (
+                      <Text size="xs" c="dimmed">
                         {item.description}
-                      </Text> : null}
+                      </Text>
+                    ) : null}
                   </Stack>
                 </Table.Td>
                 <Table.Td>
-                  {item.retention ? <Badge size="xs" variant="light">
+                  {item.retention ? (
+                    <Badge size="xs" variant="light">
                       {item.retention}
-                    </Badge> : null}
+                    </Badge>
+                  ) : null}
                 </Table.Td>
                 <Table.Td>
-                  {item.deletable && onDelete ? <ActionIcon
+                  {item.deletable && onDelete ? (
+                    <ActionIcon
                       variant="subtle"
                       color="red"
                       size="sm"
-                      onClick={() => { onDelete(item.id); }}
+                      onClick={() => {
+                        onDelete(item.id);
+                      }}
                     >
-                      <IconTrash size={14} />
-                    </ActionIcon> : null}
+                      <IconTrash aria-hidden="true" size={14} />
+                    </ActionIcon>
+                  ) : null}
                 </Table.Td>
               </Table.Tr>
             ))}
@@ -98,22 +110,26 @@ export function DataOwnership({
           {title}
         </Text>
         <Group gap="xs">
-          {onExport ? <Button
+          {onExport ? (
+            <Button
               variant="default"
               size="compact-sm"
-              leftSection={<IconDownload size={14} />}
+              leftSection={<IconDownload aria-hidden="true" size={14} />}
               onClick={onExport}
             >
               Export
-            </Button> : null}
-          {onDeleteAll ? <Button
+            </Button>
+          ) : null}
+          {onDeleteAll ? (
+            <Button
               variant="subtle"
               color="red"
               size="compact-sm"
               onClick={onDeleteAll}
             >
               Delete All
-            </Button> : null}
+            </Button>
+          ) : null}
         </Group>
       </Group>
 
@@ -125,21 +141,29 @@ export function DataOwnership({
                 <Text size="sm" fw={500}>
                   {item.dataType}
                 </Text>
-                {item.description ? <Text size="xs" c="dimmed">
+                {item.description ? (
+                  <Text size="xs" c="dimmed">
                     {item.description}
-                  </Text> : null}
-                {item.retention ? <Badge size="xs" variant="light" color="gray">
+                  </Text>
+                ) : null}
+                {item.retention ? (
+                  <Badge size="xs" variant="light" color="gray">
                     Retention: {item.retention}
-                  </Badge> : null}
+                  </Badge>
+                ) : null}
               </Stack>
-              {item.deletable && onDelete ? <ActionIcon
+              {item.deletable && onDelete ? (
+                <ActionIcon
                   variant="subtle"
                   color="red"
                   size="sm"
-                  onClick={() => { onDelete(item.id); }}
+                  onClick={() => {
+                    onDelete(item.id);
+                  }}
                 >
-                  <IconTrash size={14} />
-                </ActionIcon> : null}
+                  <IconTrash aria-hidden="true" size={14} />
+                </ActionIcon>
+              ) : null}
             </Group>
           </Card>
         ))}

@@ -59,7 +59,7 @@ export function DraftMode({
                 onRevertToDraft(draft.id);
               }}
             >
-              <RotateCcw className="size-3" />
+              <RotateCcw aria-hidden="true" className="size-3" />
               Revert
             </Button>
             {onBranchFromDraft ? (
@@ -71,7 +71,7 @@ export function DraftMode({
                   onBranchFromDraft(draft.id);
                 }}
               >
-                <GitBranch className="size-3" />
+                <GitBranch aria-hidden="true" className="size-3" />
                 Branch
               </Button>
             ) : null}
@@ -120,7 +120,7 @@ export function DraftMode({
                   onRevertToDraft(draft.id);
                 }}
               >
-                <RotateCcw className="size-3" />
+                <RotateCcw aria-hidden="true" className="size-3" />
                 Revert
               </Button>
               {onBranchFromDraft ? (
@@ -133,7 +133,7 @@ export function DraftMode({
                     onBranchFromDraft(draft.id);
                   }}
                 >
-                  <GitBranch className="size-3" />
+                  <GitBranch aria-hidden="true" className="size-3" />
                   Branch
                 </Button>
               ) : null}

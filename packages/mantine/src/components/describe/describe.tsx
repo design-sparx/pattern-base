@@ -44,23 +44,35 @@ export function Describe({
           {title}
         </Text>
         <Group gap={4}>
-          {model ? <Badge size="xs" variant="light">
+          {model ? (
+            <Badge size="xs" variant="light">
               {model}
-            </Badge> : null}
-          {seed ? <Badge size="xs" variant="light" color="gray">
+            </Badge>
+          ) : null}
+          {seed ? (
+            <Badge size="xs" variant="light" color="gray">
               seed: {seed}
-            </Badge> : null}
-          {onCopy ? <Tooltip label="Copy">
-              <ActionIcon variant="subtle" size="sm" onClick={onCopy}>
-                <IconCopy size={14} />
+            </Badge>
+          ) : null}
+          {onCopy ? (
+            <Tooltip label="Copy">
+              <ActionIcon
+                variant="subtle"
+                size="sm"
+                onClick={onCopy}
+                aria-label="Copy"
+              >
+                <IconCopy aria-hidden="true" size={14} />
               </ActionIcon>
-            </Tooltip> : null}
+            </Tooltip>
+          ) : null}
         </Group>
       </Group>
 
       <Text size="sm">{output}</Text>
 
-      {inferredPrompt ? <Stack gap={4}>
+      {inferredPrompt ? (
+        <Stack gap={4}>
           <Text size="xs" fw={500} c="dimmed" tt="uppercase">
             Inferred Prompt
           </Text>
@@ -69,18 +81,23 @@ export function Describe({
               <Text size="xs" style={{ fontStyle: "italic", flex: 1 }}>
                 &ldquo;{inferredPrompt}&rdquo;
               </Text>
-              {onReuse ? <Badge
+              {onReuse ? (
+                <Badge
                   size="xs"
                   variant="light"
                   color="violet"
                   style={{ cursor: "pointer" }}
-                  onClick={() => { onReuse(inferredPrompt); }}
+                  onClick={() => {
+                    onReuse(inferredPrompt);
+                  }}
                 >
                   Reuse
-                </Badge> : null}
+                </Badge>
+              ) : null}
             </Group>
           </Card>
-        </Stack> : null}
+        </Stack>
+      ) : null}
 
       {details.length > 0 && (
         <Stack gap={4}>

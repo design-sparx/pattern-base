@@ -66,7 +66,7 @@ export function Variations({
                   <Badge
                     size="xs"
                     color="violet"
-                    leftSection={<IconCheck size={10} />}
+                    leftSection={<IconCheck aria-hidden="true" size={10} />}
                   >
                     Selected
                   </Badge>
@@ -105,7 +105,7 @@ export function Variations({
                 <Badge
                   size="xs"
                   color="violet"
-                  leftSection={<IconCheck size={10} />}
+                  leftSection={<IconCheck aria-hidden="true" size={10} />}
                 >
                   Selected
                 </Badge>

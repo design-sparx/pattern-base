@@ -25,7 +25,11 @@ export function DataOwnership({
         {title ? <Text strong>{title}</Text> : null}
         <Space>
           {onExport ? (
-            <Button size="small" icon={<ExportOutlined />} onClick={onExport}>
+            <Button
+              size="small"
+              icon={<ExportOutlined aria-hidden="true" />}
+              onClick={onExport}
+            >
               Export data
             </Button>
           ) : null}
@@ -50,7 +54,8 @@ export function DataOwnership({
                       variant="text"
                       danger
                       size="small"
-                      icon={<DeleteOutlined />}
+                      aria-label="Delete"
+                      icon={<DeleteOutlined aria-hidden="true" />}
                       onClick={() => {
                         onDelete(item.id);
                       }}

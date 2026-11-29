@@ -23,7 +23,7 @@ export function Disclosure({
   if (variant === "badge") {
     return (
       <Badge variant="secondary">
-        <Bot className="size-3" />
+        <Bot aria-hidden="true" className="size-3" />
         {label}
         {model ? ` (${model})` : ""}
       </Badge>
@@ -33,7 +33,7 @@ export function Disclosure({
   if (variant === "banner") {
     return (
       <Alert className="mb-2">
-        <Bot className="size-4" />
+        <Bot aria-hidden="true" className="size-4" />
         <AlertDescription>
           <span className="text-sm">
             {label}
@@ -51,7 +51,7 @@ export function Disclosure({
 
   return (
     <span className="text-muted-foreground flex items-center gap-1 text-xs">
-      <Bot className="size-3" />
+      <Bot aria-hidden="true" className="size-3" />
       {label}
       {model ? ` (${model})` : ""}
     </span>

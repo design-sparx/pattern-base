@@ -40,7 +40,7 @@ export function Attachments({
           className="text-muted-foreground hover:bg-accent flex min-h-[60px] cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed p-4 text-sm"
           onClick={handleFileInput}
         >
-          <Upload className="size-5 opacity-40" />
+          <Upload aria-hidden="true" className="size-5 opacity-40" />
           Drop files here or click to upload
         </button>
       ) : null}
@@ -66,7 +66,7 @@ export function Attachments({
                 }}
                 aria-label={`Remove ${a.name}`}
               >
-                <Trash2 className="size-3.5" />
+                <Trash2 aria-hidden="true" className="size-3.5" />
               </Button>
             </div>
             <div className="flex items-center gap-2">

@@ -54,7 +54,7 @@ export function Memory({
                       <Button
                         variant="text"
                         size="small"
-                        icon={<SaveOutlined />}
+                        icon={<SaveOutlined aria-hidden="true" />}
                         onClick={() => {
                           onEditMemory(memory.id, draftValue);
                           setEditingId(null);
@@ -67,7 +67,7 @@ export function Memory({
                       <Button
                         variant="text"
                         size="small"
-                        icon={<EditOutlined />}
+                        icon={<EditOutlined aria-hidden="true" />}
                         onClick={() => {
                           setEditingId(memory.id);
                           setDraftValue(memory.value);
@@ -80,7 +80,7 @@ export function Memory({
                       variant="text"
                       size="small"
                       danger
-                      icon={<DeleteOutlined />}
+                      icon={<DeleteOutlined aria-hidden="true" />}
                       disabled={memory.locked}
                       onClick={() => {
                         onDeleteMemory(memory.id);

@@ -50,7 +50,11 @@ export function Describe({
                     aria-label="Copy"
                     onClick={onCopy}
                   >
-                    <Copy data-icon="inline-start" className="size-3.5" />
+                    <Copy
+                      aria-hidden="true"
+                      data-icon="inline-start"
+                      className="size-3.5"
+                    />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent>Copy</TooltipContent>

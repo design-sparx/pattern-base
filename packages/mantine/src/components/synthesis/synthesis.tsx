@@ -45,15 +45,17 @@ export function Synthesis({
             </Badge>
           )}
         </Group>
-        {onRegenerate ? <Button
+        {onRegenerate ? (
+          <Button
             variant="subtle"
             size="compact-sm"
-            leftSection={<IconRefresh size={14} />}
+            leftSection={<IconRefresh aria-hidden="true" size={14} />}
             onClick={onRegenerate}
             disabled={isProcessing}
           >
             Regenerate
-          </Button> : null}
+          </Button>
+        ) : null}
       </Group>
 
       {insights.length > 0 && (
@@ -65,16 +67,19 @@ export function Synthesis({
             <Card key={insight.id} padding="sm" withBorder>
               <Stack gap="xs">
                 <Group gap="xs">
-                  {insight.type ? <Badge
+                  {insight.type ? (
+                    <Badge
                       size="xs"
                       color={insightTypeColor(insight.type)}
                       variant="light"
                     >
                       {insight.type}
-                    </Badge> : null}
+                    </Badge>
+                  ) : null}
                   <Text size="sm">{insight.text}</Text>
                 </Group>
-                {showConfidence && insight.confidence !== undefined ? <Group gap="xs" align="center">
+                {showConfidence && insight.confidence !== undefined ? (
+                  <Group gap="xs" align="center">
                     <Text size="xs" c="dimmed">
                       Confidence:
                     </Text>
@@ -86,7 +91,8 @@ export function Synthesis({
                     <Text size="xs" c="dimmed">
                       {Math.round(insight.confidence * 100)}%
                     </Text>
-                  </Group> : null}
+                  </Group>
+                ) : null}
                 {insight.sourceIds.length > 0 && (
                   <Group gap={4} wrap="wrap">
                     {insight.sourceIds.map((id) => {
@@ -113,7 +119,8 @@ export function Synthesis({
         </Stack>
       )}
 
-      {showSources && sources.length > 0 ? <Stack gap="xs">
+      {showSources && sources.length > 0 ? (
+        <Stack gap="xs">
           <Text size="xs" fw={500} c="dimmed" tt="uppercase">
             Sources
           </Text>
@@ -130,20 +137,26 @@ export function Synthesis({
                   <Text size="xs" fw={500}>
                     {source.title}
                   </Text>
-                  {source.content ? <Text size="xs" c="dimmed" lineClamp={2}>
+                  {source.content ? (
+                    <Text size="xs" c="dimmed" lineClamp={2}>
                       {source.content}
-                    </Text> : null}
-                  {source.url ? <Anchor
+                    </Text>
+                  ) : null}
+                  {source.url ? (
+                    <Anchor
                       href={source.url}
                       target="_blank"
                       size="xs"
                       rel="noopener noreferrer"
-                      onClick={(e) => { e.stopPropagation(); }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                      }}
                     >
                       {source.url.length > 50
                         ? `${source.url.substring(0, 50)}...`
                         : source.url}
-                    </Anchor> : null}
+                    </Anchor>
+                  ) : null}
                 </Stack>
                 {source.relevance !== undefined && (
                   <Badge size="xs" variant="light" color="gray">
@@ -153,7 +166,8 @@ export function Synthesis({
               </Group>
             </Card>
           ))}
-        </Stack> : null}
+        </Stack>
+      ) : null}
     </Stack>
   );
 }

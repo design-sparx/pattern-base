@@ -110,7 +110,10 @@ export function Templates({
     <div className="flex flex-col gap-3">
       {searchable ? (
         <div className="relative">
-          <Search className="text-muted-foreground absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2" />
+          <Search
+            aria-hidden="true"
+            className="text-muted-foreground absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2"
+          />
           <Input
             placeholder="Search templates..."
             value={query}

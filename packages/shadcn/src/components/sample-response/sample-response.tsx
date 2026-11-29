@@ -41,7 +41,7 @@ export function SampleResponse({
                 onClick={onRegenerateSample}
                 disabled={isGenerating}
               >
-                <RefreshCw className="size-3.5" />
+                <RefreshCw aria-hidden="true" className="size-3.5" />
                 Regenerate
               </Button>
             ) : null}
@@ -51,7 +51,7 @@ export function SampleResponse({
                 onClick={onAcceptSample}
                 disabled={isGenerating}
               >
-                <Check className="size-3.5" />
+                <Check aria-hidden="true" className="size-3.5" />
                 Accept
               </Button>
             ) : null}
@@ -67,7 +67,7 @@ export function SampleResponse({
           {isGenerating ? (
             <Spinner className="size-3.5" />
           ) : (
-            <Wand2 className="size-3.5" />
+            <Wand2 aria-hidden="true" className="size-3.5" />
           )}
           Generate Sample
         </Button>

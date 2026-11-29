@@ -29,7 +29,7 @@ export function Disclosure({
     return (
       <Badge
         color={color}
-        leftSection={<IconRobot size={10} />}
+        leftSection={<IconRobot aria-hidden="true" size={10} />}
         variant="light"
       >
         {label}
@@ -40,13 +40,19 @@ export function Disclosure({
 
   if (variant === "banner") {
     return (
-      <Alert icon={<IconRobot size={16} />} color="blue" mb="xs">
+      <Alert
+        icon={<IconRobot aria-hidden="true" size={16} />}
+        color="blue"
+        mb="xs"
+      >
         <Text size="sm">
           {label}
           {model ? ` — ${model}` : ""}
-          {timestamp ? <Text component="span" size="xs" c="dimmed" ml="xs">
+          {timestamp ? (
+            <Text component="span" size="xs" c="dimmed" ml="xs">
               {new Date(timestamp).toLocaleDateString()}
-            </Text> : null}
+            </Text>
+          ) : null}
         </Text>
       </Alert>
     );
@@ -55,6 +61,7 @@ export function Disclosure({
   return (
     <Text size="xs" c="dimmed">
       <IconRobot
+        aria-hidden="true"
         size={12}
         style={{ marginRight: 4, verticalAlign: "middle" }}
       />

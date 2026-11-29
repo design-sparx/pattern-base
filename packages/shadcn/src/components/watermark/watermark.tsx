@@ -20,7 +20,7 @@ export function Watermark({
   if (variant === "inline") {
     return (
       <div className="flex items-center gap-2">
-        <Droplet className="size-3 opacity-50" />
+        <Droplet aria-hidden="true" className="size-3 opacity-50" />
         <span className="text-muted-foreground text-xs">{label}</span>
         {confidence !== undefined ? (
           <span className="text-muted-foreground text-xs">
@@ -40,7 +40,7 @@ export function Watermark({
     return (
       <div className="bg-muted flex flex-col gap-2 rounded p-2">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="size-4" />
+          <ShieldCheck aria-hidden="true" className="size-4" />
           <span className="text-sm font-medium">{label}</span>
           {confidence !== undefined ? (
             <Badge variant="secondary" className="text-xs">
@@ -55,7 +55,7 @@ export function Watermark({
         ) : null}
         {onVerify ? (
           <Button variant="secondary" size="sm" onClick={onVerify}>
-            <ShieldCheck className="size-3" />
+            <ShieldCheck aria-hidden="true" className="size-3" />
             Verify
           </Button>
         ) : null}
@@ -66,7 +66,7 @@ export function Watermark({
   return (
     <div className="flex items-center gap-2">
       <Badge variant="secondary">
-        <Droplet className="size-2.5" />
+        <Droplet aria-hidden="true" className="size-2.5" />
         {label}
         {confidence !== undefined
           ? ` · ${String(Math.round(confidence * 100))}%`

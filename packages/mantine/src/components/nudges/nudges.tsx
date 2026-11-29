@@ -23,9 +23,11 @@ export function Nudges({
   if (visible.length === 0) return null;
 
   const getIcon = (type?: string) => {
-    if (type === "reminder") return <IconAlertTriangle size={16} />;
-    if (type === "suggestion") return <IconInfoCircle size={16} />;
-    return <IconBulb size={16} />;
+    if (type === "reminder")
+      return <IconAlertTriangle aria-hidden="true" size={16} />;
+    if (type === "suggestion")
+      return <IconInfoCircle aria-hidden="true" size={16} />;
+    return <IconBulb aria-hidden="true" size={16} />;
   };
 
   const getColor = (type?: string) => {
@@ -48,14 +50,16 @@ export function Nudges({
           }}
         >
           {nudge.message}
-          {nudge.actionLabel && nudge.onAction ? <Button
+          {nudge.actionLabel && nudge.onAction ? (
+            <Button
               variant="subtle"
               size="compact-xs"
               mt="xs"
               onClick={nudge.onAction}
             >
               {nudge.actionLabel}
-            </Button> : null}
+            </Button>
+          ) : null}
         </Alert>
       ))}
     </Stack>

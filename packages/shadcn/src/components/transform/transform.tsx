@@ -10,12 +10,12 @@ function renderLeadingIcon(
   isTransforming: boolean,
 ) {
   if (isTransforming) {
-    return <Loader2 className="size-3.5 animate-spin" />;
+    return <Loader2 aria-hidden="true" className="size-3.5 animate-spin" />;
   }
   if (icon) {
     return <span>{icon}</span>;
   }
-  return <Wand2 className="size-3.5" />;
+  return <Wand2 aria-hidden="true" className="size-3.5" />;
 }
 
 export function Transform({

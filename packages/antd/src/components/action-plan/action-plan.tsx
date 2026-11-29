@@ -32,11 +32,26 @@ export function ActionPlan({
 }: Readonly<ActionPlanProps>) {
   const { token } = theme.useToken();
   const statusIcon: Record<ActionPlanStep["status"], React.ReactNode> = {
-    pending: <ClockCircleOutlined />,
-    "in-progress": <LoadingOutlined />,
-    completed: <CheckCircleOutlined style={{ color: token.colorSuccess }} />,
-    failed: <CloseCircleOutlined style={{ color: token.colorError }} />,
-    skipped: <MinusCircleOutlined style={{ color: token.colorTextTertiary }} />,
+    pending: <ClockCircleOutlined aria-hidden="true" />,
+    "in-progress": <LoadingOutlined aria-hidden="true" />,
+    completed: (
+      <CheckCircleOutlined
+        aria-hidden="true"
+        style={{ color: token.colorSuccess }}
+      />
+    ),
+    failed: (
+      <CloseCircleOutlined
+        aria-hidden="true"
+        style={{ color: token.colorError }}
+      />
+    ),
+    skipped: (
+      <MinusCircleOutlined
+        aria-hidden="true"
+        style={{ color: token.colorTextTertiary }}
+      />
+    ),
   };
 
   return (

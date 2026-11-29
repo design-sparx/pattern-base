@@ -43,7 +43,7 @@ export function Summary({
         key="regen"
         variant="text"
         size="small"
-        icon={<ReloadOutlined />}
+        icon={<ReloadOutlined aria-hidden="true" />}
         disabled={isGenerating}
         onClick={onRegenerate}
       >
@@ -57,7 +57,7 @@ export function Summary({
         key="copy"
         variant="text"
         size="small"
-        icon={<CopyOutlined />}
+        icon={<CopyOutlined aria-hidden="true" />}
         onClick={onCopy}
       >
         Copy
@@ -84,7 +84,7 @@ export function Summary({
         key="expand"
         variant="link"
         size="small"
-        icon={<ExpandOutlined />}
+        icon={<ExpandOutlined aria-hidden="true" />}
         onClick={onExpand}
       >
         View full

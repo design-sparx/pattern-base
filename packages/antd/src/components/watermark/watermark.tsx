@@ -27,7 +27,10 @@ export function Watermark({
   if (variant === "inline") {
     return (
       <Text type="secondary" style={{ fontSize: 12 }}>
-        <SafetyCertificateOutlined style={{ marginRight: 4 }} />
+        <SafetyCertificateOutlined
+          aria-hidden="true"
+          style={{ marginRight: 4 }}
+        />
         {label} ({modeLabel}){confidenceLabel ? ` · ${confidenceLabel}` : null}
       </Text>
     );
@@ -38,7 +41,7 @@ export function Watermark({
       <Alert
         type="info"
         showIcon
-        icon={<SafetyCertificateOutlined />}
+        icon={<SafetyCertificateOutlined aria-hidden="true" />}
         message={label}
         description={
           <Space direction="vertical" size={2}>

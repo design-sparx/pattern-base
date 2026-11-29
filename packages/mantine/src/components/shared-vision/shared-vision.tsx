@@ -92,13 +92,17 @@ export function SharedVision({
                   <Text size="sm" fw={500}>
                     {p.name}
                   </Text>
-                  {p.role ? <Text size="xs" c="dimmed">
+                  {p.role ? (
+                    <Text size="xs" c="dimmed">
                       {p.role}
-                    </Text> : null}
+                    </Text>
+                  ) : null}
                 </Stack>
-                {p.isActive ? <Badge size="xs" color="green" variant="dot">
+                {p.isActive ? (
+                  <Badge size="xs" color="green" variant="dot">
                     active
-                  </Badge> : null}
+                  </Badge>
+                ) : null}
               </Group>
             ))}
           </Stack>
@@ -123,11 +127,14 @@ export function SharedVision({
                 </Text>
               </Group>
             ))}
-            {onAddGoal ? <Group gap="xs">
+            {onAddGoal ? (
+              <Group gap="xs">
                 <TextInput
                   placeholder="Add goal..."
                   value={newGoal}
-                  onChange={(e) => { setNewGoal(e.currentTarget.value); }}
+                  onChange={(e) => {
+                    setNewGoal(e.currentTarget.value);
+                  }}
                   size="xs"
                   style={{ flex: 1 }}
                   onKeyDown={(e) => {
@@ -147,9 +154,10 @@ export function SharedVision({
                   }}
                   disabled={!newGoal.trim()}
                 >
-                  <IconPlus size={12} />
+                  <IconPlus aria-hidden="true" size={12} />
                 </Button>
-              </Group> : null}
+              </Group>
+            ) : null}
           </Stack>
         </Card>
 

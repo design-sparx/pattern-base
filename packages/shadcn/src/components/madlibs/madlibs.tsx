@@ -159,9 +159,13 @@ export function Madlibs({
           size="sm"
         >
           {isGenerating ? (
-            <Loader2 className="size-3.5 animate-spin" />
+            <Loader2 aria-hidden="true" className="size-3.5 animate-spin" />
           ) : (
-            <Send data-icon="inline-start" className="size-3.5" />
+            <Send
+              aria-hidden="true"
+              data-icon="inline-start"
+              className="size-3.5"
+            />
           )}
           Submit
         </Button>

@@ -50,9 +50,13 @@ export function Expand({
           disabled={isExpanding}
         >
           {isExpanding ? (
-            <Loader2 className="size-3.5 animate-spin" />
+            <Loader2 aria-hidden="true" className="size-3.5 animate-spin" />
           ) : (
-            <ChevronDown data-icon="inline-start" className="size-3.5" />
+            <ChevronDown
+              aria-hidden="true"
+              data-icon="inline-start"
+              className="size-3.5"
+            />
           )}
           Expand
         </Button>
@@ -74,7 +78,9 @@ export function Expand({
         onClick={onExpand}
         disabled={isExpanding}
       >
-        {isExpanding ? <Loader2 className="size-3.5 animate-spin" /> : null}
+        {isExpanding ? (
+          <Loader2 aria-hidden="true" className="size-3.5 animate-spin" />
+        ) : null}
         Expand
       </Button>
     </div>

@@ -127,7 +127,7 @@ export function Footprints({
             className="flex items-start gap-2 border-l-2 pl-3"
           >
             <div className="mt-1 flex items-center justify-center">
-              <Activity className="size-3" />
+              <Activity aria-hidden="true" className="size-3" />
             </div>
             <div className="flex flex-1 flex-col gap-0.5">
               <div

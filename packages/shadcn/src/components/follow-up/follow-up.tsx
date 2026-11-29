@@ -37,7 +37,7 @@ export function FollowUp({
                 {item.icon ? <span>{item.icon}</span> : null}
                 <span className="text-sm">{item.text}</span>
               </div>
-              <ArrowRight className="size-3.5 opacity-40" />
+              <ArrowRight aria-hidden="true" className="size-3.5 opacity-40" />
             </button>
           ))}
         </div>
@@ -56,7 +56,7 @@ export function FollowUp({
             >
               {item.icon ? <span>{item.icon}</span> : null}
               {item.text}
-              <ArrowRight className="size-3.5" />
+              <ArrowRight aria-hidden="true" className="size-3.5" />
             </Button>
           ))}
         </div>
@@ -82,7 +82,7 @@ export function FollowUp({
               }}
             >
               {item.text}
-              <ArrowRight className="size-3" />
+              <ArrowRight aria-hidden="true" className="size-3" />
             </Badge>
           ))}
         </div>

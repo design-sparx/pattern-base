@@ -25,19 +25,23 @@ export function IncognitoMode({
     <Stack gap="sm">
       <Group justify="space-between" align="center">
         <Group gap="sm">
-          <IconEyeOff size={20} style={{ opacity: 0.7 }} />
+          <IconEyeOff aria-hidden="true" size={20} style={{ opacity: 0.7 }} />
           <Stack gap={2}>
             <Group gap="xs">
               <Text fw={600} size="sm">
                 {title}
               </Text>
-              {enabled ? <Badge size="xs" color="green" variant="light">
+              {enabled ? (
+                <Badge size="xs" color="green" variant="light">
                   Active
-                </Badge> : null}
+                </Badge>
+              ) : null}
             </Group>
-            {description ? <Text size="xs" c="dimmed">
+            {description ? (
+              <Text size="xs" c="dimmed">
                 {description}
-              </Text> : null}
+              </Text>
+            ) : null}
           </Stack>
         </Group>
         <Switch
@@ -47,20 +51,28 @@ export function IncognitoMode({
         />
       </Group>
 
-      {enabled && retentionNotice ? <Alert icon={<IconEyeOff size={14} />} color="gray" variant="light">
+      {enabled && retentionNotice ? (
+        <Alert
+          icon={<IconEyeOff aria-hidden="true" size={14} />}
+          color="gray"
+          variant="light"
+        >
           <Text size="xs">{retentionNotice}</Text>
-        </Alert> : null}
+        </Alert>
+      ) : null}
 
-      {enabled && onEndSession ? <Button variant="subtle" color="gray" size="sm" onClick={onEndSession}>
+      {enabled && onEndSession ? (
+        <Button variant="subtle" color="gray" size="sm" onClick={onEndSession}>
           End Session
-        </Button> : null}
+        </Button>
+      ) : null}
     </Stack>
   );
 
   if (variant === "banner") {
     return (
       <Alert
-        icon={<IconEyeOff size={16} />}
+        icon={<IconEyeOff aria-hidden="true" size={16} />}
         color={enabled ? "green" : "gray"}
         variant="light"
       >

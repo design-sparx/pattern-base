@@ -43,7 +43,7 @@ export function Synthesis({
             onClick={onRegenerate}
             disabled={isProcessing}
           >
-            <RefreshCw className="size-3.5" />
+            <RefreshCw aria-hidden="true" className="size-3.5" />
             Regenerate
           </Button>
         ) : null}

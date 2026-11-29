@@ -37,7 +37,7 @@ export function Attachments({
           style={{ marginBottom: 16 }}
         >
           <p className="ant-upload-drag-icon">
-            <InboxOutlined />
+            <InboxOutlined aria-hidden="true" />
           </p>
           <p className="ant-upload-text">Drop files here or click to upload</p>
         </Upload.Dragger>
@@ -90,7 +90,8 @@ export function Attachments({
             variant="text"
             danger
             size="small"
-            icon={<DeleteOutlined />}
+            aria-label="Remove attachment"
+            icon={<DeleteOutlined aria-hidden="true" />}
             onClick={() => {
               onRemove(a.id);
             }}

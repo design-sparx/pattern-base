@@ -60,7 +60,9 @@ export function Inpainting({
                 key={region.id}
                 variant={selectedRegionId === region.id ? "filled" : "light"}
                 style={{ cursor: "pointer" }}
-                onClick={() => { onRegionSelect(region.id); }}
+                onClick={() => {
+                  onRegionSelect(region.id);
+                }}
               >
                 {region.label ?? region.id}
               </Badge>
@@ -69,21 +71,25 @@ export function Inpainting({
         </Stack>
       )}
 
-      {selectedRegion ? <Text size="xs" c="dimmed">
+      {selectedRegion ? (
+        <Text size="xs" c="dimmed">
           Selected: <strong>{selectedRegion.label ?? selectedRegion.id}</strong>
-        </Text> : null}
+        </Text>
+      ) : null}
 
       <Textarea
         placeholder="Describe what to replace in the selected region..."
         value={localPrompt}
-        onChange={(e) => { handlePromptChange(e.currentTarget.value); }}
+        onChange={(e) => {
+          handlePromptChange(e.currentTarget.value);
+        }}
         minRows={2}
         autosize
         disabled={!selectedRegionId}
       />
 
       <Button
-        leftSection={<IconBrush size={14} />}
+        leftSection={<IconBrush aria-hidden="true" size={14} />}
         onClick={() => {
           if (selectedRegionId && localPrompt.trim()) {
             onApply(selectedRegionId, localPrompt.trim());

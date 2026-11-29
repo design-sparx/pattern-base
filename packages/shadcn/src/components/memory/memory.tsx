@@ -46,7 +46,7 @@ export function Memory({
                   onEditMemory(entry.id, entry.value);
                 }}
               >
-                <Pencil className="size-3.5" />
+                <Pencil aria-hidden="true" className="size-3.5" />
               </Button>
             ) : null}
             {!entry.locked ? (
@@ -59,7 +59,7 @@ export function Memory({
                   onDeleteMemory(entry.id);
                 }}
               >
-                <Trash2 className="size-3.5" />
+                <Trash2 aria-hidden="true" className="size-3.5" />
               </Button>
             ) : null}
           </div>

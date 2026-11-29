@@ -30,7 +30,7 @@ export function SharedVision({
           {participants.map((participant) => (
             <Tag
               key={participant.id}
-              icon={<TeamOutlined />}
+              icon={<TeamOutlined aria-hidden="true" />}
               color={participant.isActive ? "green" : "default"}
               style={{ cursor: onSelectParticipant ? "pointer" : "default" }}
               onClick={() => {
@@ -77,7 +77,7 @@ export function SharedVision({
               />
               <Button
                 size="small"
-                icon={<PlusOutlined />}
+                icon={<PlusOutlined aria-hidden="true" />}
                 onClick={() => {
                   if (!goalDraft.trim()) return;
                   onAddGoal(goalDraft.trim());

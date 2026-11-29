@@ -47,7 +47,7 @@ export function Synthesis({
         onRegenerate ? (
           <Button
             size="small"
-            icon={<ReloadOutlined />}
+            icon={<ReloadOutlined aria-hidden="true" />}
             loading={isProcessing}
             onClick={onRegenerate}
           >

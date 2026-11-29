@@ -33,9 +33,10 @@ export function Verification({
   };
 
   const statusIcon = (status?: string) => {
-    if (status === "verified") return <IconCheck size={12} />;
-    if (status === "disputed") return <IconX size={12} />;
-    return <IconHelp size={12} />;
+    if (status === "verified")
+      return <IconCheck aria-hidden="true" size={12} />;
+    if (status === "disputed") return <IconX aria-hidden="true" size={12} />;
+    return <IconHelp aria-hidden="true" size={12} />;
   };
 
   return (
@@ -44,9 +45,11 @@ export function Verification({
         <Text fw={600} size="sm">
           {title}
         </Text>
-        {onRunVerification ? <Button variant="light" size="compact-sm" onClick={onRunVerification}>
+        {onRunVerification ? (
+          <Button variant="light" size="compact-sm" onClick={onRunVerification}>
             Run Verification
-          </Button> : null}
+          </Button>
+        ) : null}
       </Group>
 
       <Stack gap="xs">
@@ -87,20 +90,24 @@ export function Verification({
                 </Text>
               </Group>
 
-              {showSources && claim.url ? <Anchor
+              {showSources && claim.url ? (
+                <Anchor
                   href={claim.url}
                   target="_blank"
                   size="xs"
                   rel="noopener noreferrer"
                 >
                   <Group gap={4}>
-                    <IconExternalLink size={10} />
+                    <IconExternalLink aria-hidden="true" size={10} />
                     {claim.source ?? "Source"}
                   </Group>
-                </Anchor> : null}
-              {showSources && claim.source && !claim.url ? <Text size="xs" c="dimmed">
+                </Anchor>
+              ) : null}
+              {showSources && claim.source && !claim.url ? (
+                <Text size="xs" c="dimmed">
                   {claim.source}
-                </Text> : null}
+                </Text>
+              ) : null}
             </Stack>
           </Card>
         ))}

@@ -37,9 +37,11 @@ export function Footprints({
                 {showTimestamps ? entry.timestamp.toLocaleTimeString() : ""}
               </Text>
               <Text size="xs">{entry.action}</Text>
-              {entry.model ? <Badge size="xs" variant="light">
+              {entry.model ? (
+                <Badge size="xs" variant="light">
                   {entry.model}
-                </Badge> : null}
+                </Badge>
+              ) : null}
             </Group>
           ))}
         </Stack>
@@ -63,17 +65,23 @@ export function Footprints({
                     <Text size="sm" fw={500}>
                       {entry.action}
                     </Text>
-                    {entry.model ? <Badge size="xs" variant="light">
+                    {entry.model ? (
+                      <Badge size="xs" variant="light">
                         {entry.model}
-                      </Badge> : null}
+                      </Badge>
+                    ) : null}
                   </Group>
-                  {entry.inputPreview ? <Text size="xs" c="dimmed" lineClamp={1}>
+                  {entry.inputPreview ? (
+                    <Text size="xs" c="dimmed" lineClamp={1}>
                       {entry.inputPreview}
-                    </Text> : null}
+                    </Text>
+                  ) : null}
                 </Stack>
-                {showTimestamps ? <Text size="xs" c="dimmed">
+                {showTimestamps ? (
+                  <Text size="xs" c="dimmed">
                     {entry.timestamp.toLocaleString()}
-                  </Text> : null}
+                  </Text>
+                ) : null}
               </Group>
             </Card>
           ))}
@@ -86,7 +94,7 @@ export function Footprints({
         {displayed.map((entry) => (
           <Timeline.Item
             key={entry.id}
-            bullet={<IconActivity size={10} />}
+            bullet={<IconActivity aria-hidden="true" size={10} />}
             title={
               <Group
                 gap="xs"
@@ -96,24 +104,34 @@ export function Footprints({
                 <Text size="sm" fw={500}>
                   {entry.action}
                 </Text>
-                {entry.model ? <Badge size="xs" variant="light">
+                {entry.model ? (
+                  <Badge size="xs" variant="light">
                     {entry.model}
-                  </Badge> : null}
+                  </Badge>
+                ) : null}
               </Group>
             }
           >
-            {entry.inputPreview ? <Text size="xs" c="dimmed" lineClamp={1}>
+            {entry.inputPreview ? (
+              <Text size="xs" c="dimmed" lineClamp={1}>
                 {entry.inputPreview}
-              </Text> : null}
-            {entry.outputPreview ? <Text size="xs" c="dimmed" lineClamp={1}>
+              </Text>
+            ) : null}
+            {entry.outputPreview ? (
+              <Text size="xs" c="dimmed" lineClamp={1}>
                 {entry.outputPreview}
-              </Text> : null}
-            {showTimestamps ? <Text size="xs" c="dimmed">
+              </Text>
+            ) : null}
+            {showTimestamps ? (
+              <Text size="xs" c="dimmed">
                 {entry.timestamp.toLocaleString()}
-              </Text> : null}
-            {entry.metadata && Object.keys(entry.metadata).length > 0 ? <Badge size="xs" variant="light" mt={2}>
+              </Text>
+            ) : null}
+            {entry.metadata && Object.keys(entry.metadata).length > 0 ? (
+              <Badge size="xs" variant="light" mt={2}>
                 {Object.keys(entry.metadata).length} details
-              </Badge> : null}
+              </Badge>
+            ) : null}
           </Timeline.Item>
         ))}
       </Timeline>
@@ -126,14 +144,16 @@ export function Footprints({
         <Text fw={600} size="sm">
           {title}
         </Text>
-        {onClear ? <Button
+        {onClear ? (
+          <Button
             variant="subtle"
             color="gray"
             size="compact-xs"
             onClick={onClear}
           >
             Clear
-          </Button> : null}
+          </Button>
+        ) : null}
       </Group>
 
       {renderEntries()}

@@ -59,7 +59,7 @@ export function Connectors({
                 onSync(source.id);
               }}
             >
-              <RefreshCw className="size-3" />
+              <RefreshCw aria-hidden="true" className="size-3" />
               Sync
             </Button>
           ) : null}

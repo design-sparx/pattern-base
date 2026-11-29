@@ -41,7 +41,7 @@ export function PromptEnhancer({
         }}
         disabled={isEnhancing}
       >
-        <Sparkles className="size-3.5" />
+        <Sparkles aria-hidden="true" className="size-3.5" />
         Enhance Prompt
       </Button>
 

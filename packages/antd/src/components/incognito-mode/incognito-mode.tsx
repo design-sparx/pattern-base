@@ -31,7 +31,7 @@ export function IncognitoMode({
       <Space size={8}>
         <Tag
           color={enabled ? "green" : "default"}
-          icon={<EyeInvisibleOutlined />}
+          icon={<EyeInvisibleOutlined aria-hidden="true" />}
         >
           {statusLabel}
         </Tag>
@@ -56,7 +56,7 @@ export function IncognitoMode({
       <Alert
         type={enabled ? "success" : "info"}
         showIcon
-        icon={<EyeInvisibleOutlined />}
+        icon={<EyeInvisibleOutlined aria-hidden="true" />}
         message={title}
         description={
           <Space direction="vertical" size={2}>
@@ -98,7 +98,7 @@ export function IncognitoMode({
       <Space direction="vertical" size={8} style={{ width: "100%" }}>
         <Tag
           color={enabled ? "green" : "default"}
-          icon={<EyeInvisibleOutlined />}
+          icon={<EyeInvisibleOutlined aria-hidden="true" />}
         >
           {statusLabel}
         </Tag>
