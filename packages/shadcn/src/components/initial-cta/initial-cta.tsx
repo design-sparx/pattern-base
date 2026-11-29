@@ -11,70 +11,80 @@ function cardGridCols(count: number) {
   return "grid-cols-1";
 }
 
-export function InitialCta({
+type InitialCtaPartProps = Omit<InitialCtaProps, "variant">;
+
+export function InitialCtaCards({
   title,
   subtitle,
   actions,
   onAction,
-  variant = "centered",
-}: InitialCtaProps) {
-  if (variant === "cards") {
-    return (
-      <div className="flex flex-col items-center gap-4 py-6">
-        <h3 className="text-center text-lg font-semibold">{title}</h3>
-        {subtitle ? (
-          <p className="text-muted-foreground max-w-[480px] text-center text-sm">
-            {subtitle}
-          </p>
-        ) : null}
-        <div className={cn("grid gap-3", cardGridCols(actions.length))}>
-          {actions.map((action) => (
-            <Card
-              key={action.id}
-              className="cursor-pointer text-center"
-              onClick={() => {
-                onAction(action);
-              }}
-            >
-              <CardContent className="flex flex-col items-center gap-2 p-4">
-                {action.icon ? (
-                  <span className="text-2xl">{action.icon}</span>
-                ) : null}
-                <span className="text-sm font-semibold">{action.label}</span>
-                {action.description ? (
-                  <span className="text-muted-foreground text-xs">
-                    {action.description}
-                  </span>
-                ) : null}
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  if (variant === "minimal") {
-    return (
-      <div className="flex flex-wrap items-center gap-3">
-        <span className="text-sm font-medium">{title}</span>
+}: InitialCtaPartProps) {
+  return (
+    <div className="flex flex-col items-center gap-4 py-6">
+      <h3 className="text-center text-lg font-semibold">{title}</h3>
+      {subtitle ? (
+        <p className="text-muted-foreground max-w-[480px] text-center text-sm">
+          {subtitle}
+        </p>
+      ) : null}
+      <div className={cn("grid gap-3", cardGridCols(actions.length))}>
         {actions.map((action) => (
-          <Button
+          <Card
             key={action.id}
-            variant="ghost"
-            size="sm"
+            className="cursor-pointer text-center"
             onClick={() => {
               onAction(action);
             }}
           >
-            {action.icon ? <span>{action.icon}</span> : null}
-            {action.label}
-          </Button>
+            <CardContent className="flex flex-col items-center gap-2 p-4">
+              {action.icon ? (
+                <span className="text-2xl">{action.icon}</span>
+              ) : null}
+              <span className="text-sm font-semibold">{action.label}</span>
+              {action.description ? (
+                <span className="text-muted-foreground text-xs">
+                  {action.description}
+                </span>
+              ) : null}
+            </CardContent>
+          </Card>
         ))}
       </div>
-    );
-  }
+    </div>
+  );
+}
 
+export function InitialCtaMinimal({
+  title,
+  actions,
+  onAction,
+}: InitialCtaPartProps) {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <span className="text-sm font-medium">{title}</span>
+      {actions.map((action) => (
+        <Button
+          key={action.id}
+          variant="ghost"
+          size="sm"
+          onClick={() => {
+            onAction(action);
+          }}
+        >
+          {action.icon ? <span>{action.icon}</span> : null}
+          {action.label}
+        </Button>
+      ))}
+    </div>
+  );
+}
+
+export function InitialCtaCentered({
+  title,
+  subtitle,
+  actions,
+  onAction,
+}: InitialCtaPartProps) {
   return (
     <div className="flex flex-col items-center gap-4 py-6 text-center">
       <h3 className="text-lg font-semibold">{title}</h3>
@@ -99,4 +109,13 @@ export function InitialCta({
       </div>
     </div>
   );
+}
+
+export function InitialCta({
+  variant = "centered",
+  ...props
+}: InitialCtaProps) {
+  if (variant === "cards") return <InitialCtaCards {...props} />;
+  if (variant === "minimal") return <InitialCtaMinimal {...props} />;
+  return <InitialCtaCentered {...props} />;
 }
