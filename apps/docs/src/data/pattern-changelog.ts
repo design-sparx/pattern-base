@@ -24,6 +24,33 @@ export interface PatternChangelogEntry {
 export const patternChangelog: Readonly<
   Record<string, readonly PatternChangelogEntry[]>
 > = {
+  watermark: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds WatermarkBadge, WatermarkInline and WatermarkBanner parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  "incognito-mode": [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds IncognitoModeCard, IncognitoModeBanner and IncognitoModeInline parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  footprints: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds FootprintsTimeline, FootprintsList and FootprintsCompact parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
   "shared-vision": [
     {
       version: "unreleased",
