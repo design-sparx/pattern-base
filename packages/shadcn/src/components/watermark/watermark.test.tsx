@@ -17,6 +17,11 @@ describe("Watermark parts", () => {
     expect(inline.container).toBeEmptyDOMElement();
   });
 
+  it("separates the badge label and confidence with a middle dot", () => {
+    const { container } = render(<WatermarkBadge confidence={0.92} />);
+    expect(container.textContent).toContain("AI Generated · 92%");
+  });
+
   it("still shows the banner part when the watermark is invisible", () => {
     const { container } = render(<WatermarkBanner visibility="invisible" />);
     expect(container).not.toBeEmptyDOMElement();

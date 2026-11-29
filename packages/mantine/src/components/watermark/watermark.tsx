@@ -109,7 +109,7 @@ export function WatermarkBanner({
 }
 
 export function Watermark({ variant = "badge", ...props }: WatermarkProps) {
-  if (variant === "badge") return <WatermarkBadge {...props} />;
+  if (variant === "banner") return <WatermarkBanner {...props} />;
   if (variant === "inline") return <WatermarkInline {...props} />;
-  return <WatermarkBanner {...props} />;
+  return <WatermarkBadge {...props} />;
 }

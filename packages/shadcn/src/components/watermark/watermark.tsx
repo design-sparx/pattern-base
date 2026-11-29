@@ -23,7 +23,7 @@ export function WatermarkBadge({
         <Droplet aria-hidden="true" className="size-2.5" />
         {label}
         {confidence !== undefined
-          ? ` � ${String(Math.round(confidence * 100))}%`
+          ? ` · ${String(Math.round(confidence * 100))}%`
           : null}
       </Badge>
       {onVerify ? (
@@ -96,7 +96,7 @@ export function WatermarkBanner({
 }
 
 export function Watermark({ variant = "badge", ...props }: WatermarkProps) {
-  if (variant === "badge") return <WatermarkBadge {...props} />;
+  if (variant === "banner") return <WatermarkBanner {...props} />;
   if (variant === "inline") return <WatermarkInline {...props} />;
-  return <WatermarkBanner {...props} />;
+  return <WatermarkBadge {...props} />;
 }
