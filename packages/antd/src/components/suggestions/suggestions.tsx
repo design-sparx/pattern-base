@@ -4,32 +4,36 @@ import type { SuggestionsProps } from "@patternbase/core";
 
 const { Text } = Typography;
 
-export function Suggestions({
+type SuggestionsPartProps = Omit<SuggestionsProps, "variant">;
+
+export function SuggestionsChip({
+  suggestions,
+  onSelect,
+}: SuggestionsPartProps) {
+  return (
+    <Space wrap>
+      {suggestions.map((s) => (
+        <Tag
+          key={s.id}
+          color="blue"
+          style={{ cursor: "pointer", padding: "4px 12px", fontSize: "14px" }}
+          onClick={() => {
+            onSelect(s);
+          }}
+        >
+          {s.icon ? <span style={{ marginRight: 4 }}>{s.icon}</span> : null}
+          {s.title}
+        </Tag>
+      ))}
+    </Space>
+  );
+}
+
+export function SuggestionsCard({
   suggestions,
   onSelect,
   columns = 2,
-  variant = "card",
-}: SuggestionsProps) {
-  if (variant === "chip") {
-    return (
-      <Space wrap>
-        {suggestions.map((s) => (
-          <Tag
-            key={s.id}
-            color="blue"
-            style={{ cursor: "pointer", padding: "4px 12px", fontSize: "14px" }}
-            onClick={() => {
-              onSelect(s);
-            }}
-          >
-            {s.icon ? <span style={{ marginRight: 4 }}>{s.icon}</span> : null}
-            {s.title}
-          </Tag>
-        ))}
-      </Space>
-    );
-  }
-
+}: SuggestionsPartProps) {
   return (
     <Row gutter={[16, 16]}>
       {suggestions.map((s) => (
@@ -60,4 +64,9 @@ export function Suggestions({
       ))}
     </Row>
   );
+}
+
+export function Suggestions({ variant = "card", ...props }: SuggestionsProps) {
+  if (variant === "chip") return <SuggestionsChip {...props} />;
+  return <SuggestionsCard {...props} />;
 }
