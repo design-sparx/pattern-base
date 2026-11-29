@@ -2,7 +2,7 @@
 
 How to check that PatternBase patterns install and work for a real developer. Terms (registry, registry item, preview catalog, UI library) are defined in `GLOSSARY.md`; the design is in `docs/adr/0001-distribute-via-shadcn-registry.md`.
 
-The registry is generated from `packages/{shadcn,antd,mantine}` into `apps/docs/public/r/` (gitignored). One item per implementation, named `<pattern>-<ui library>`, 162 today (54 patterns x 3 UI libraries).
+The registry is generated from `packages/{shadcn,antd,mantine}` into `apps/docs/public/r/` (gitignored). One item per implementation, named `<slug>-<ui library>` for patterns, blocks and screens: 171 today (54 patterns plus 3 blocks, x 3 UI libraries).
 
 ## 0. Prerequisites
 
@@ -28,10 +28,11 @@ pnpm --filter @patternbase/docs type-check
 
 What these cover:
 
-- every pattern yields exactly three items named `<pattern>-<ui library>`
+- every pattern, block and screen yields exactly three items named `<slug>-<ui library>`
+- shadcn block items list exactly their pattern items in `registryDependencies` (screens list their blocks), and a block's declared patterns equal what it imports in every UI library
 - every item has a `types.ts`, and no generated file imports `@patternbase/*`
 - every relative import resolves inside the item
-- antd and Mantine items are universal items: all files `registry:file`, target `~/src/components/patternbase/<pattern>/`, `"use client"`, no bare shadcn names in `registryDependencies`
+- antd and Mantine items are universal items: all files `registry:file`, target `~/src/components/patternbase/<pattern>/` (blocks: `.../blocks/<slug>/`, screens: `.../screens/<slug>/`), `"use client"`, no bare shadcn names in `registryDependencies`
 - shadcn items declare their primitives and npm dependencies
 - parity: implementations, registry items and preview catalog entries all match the pattern metadata
 - Source tab data (`src/data/registry-sources.ts`) equals the registry item files
@@ -43,7 +44,7 @@ What these cover:
 pnpm --filter @patternbase/docs generate-registry
 ```
 
-Expect `apps/docs/public/r/registry.json` plus 162 `<item>.json` files, and `src/data/registry-sources.ts` unchanged (`git status` clean). If `registry-sources.ts` shows as modified, regenerate and commit it, since the Source tab reads it. A diff of only line endings is noise: `git checkout -- apps/docs/src/data/registry-sources.ts`.
+Expect `apps/docs/public/r/registry.json` plus 171 `<item>.json` files, and `src/data/registry-sources.ts` unchanged (`git status` clean). If `registry-sources.ts` shows as modified, regenerate and commit it, since the Source tab reads it. A diff of only line endings is noise: `git checkout -- apps/docs/src/data/registry-sources.ts`.
 
 Generation builds into `public/.r-next` and swaps it over `public/r` only on success, so a failed run leaves the previous output.
 
@@ -107,7 +108,7 @@ Use this to see exactly what a developer sees, or to test a pattern outside the 
    ```
 
 3. Check:
-   - Files land in `src/components/patternbase/<pattern>/` (`<pattern>.tsx` and `types.ts`). Apps with no `src/` folder get one; the docs tell users they can move the folder.
+   - Files land in `src/components/patternbase/<pattern>/` (a block lands in `src/components/patternbase/blocks/<slug>/` and its patterns beside it) (`<pattern>.tsx` and `types.ts`). Apps with no `src/` folder get one; the docs tell users they can move the folder.
    - npm dependencies are added to `package.json` and installed (`antd`, `@mantine/core`, icon sets and so on).
    - The app type-checks and renders the pattern. Mantine needs the usual `MantineProvider` and `@mantine/core/styles.css`; attachments also needs `@mantine/dropzone/styles.css`.
    - The folder keeps working after you move it.
@@ -129,6 +130,7 @@ Always test a production build, not `dev`. Open a pattern page, for example `/pa
 - The Source tab shows the implementation and `types.ts`, matching what the registry item contains, with no `@patternbase/` import anywhere on the page.
 - The Updates section shows `--diff` (review) and `--overwrite` (apply) for shadcn/ui only; Mantine and Ant Design show copy-and-compare guidance. The changelog (or "No changes since release") shows for all.
 - The old `?tab=code` links open the Source tab.
+- Repeat on a block page, `/blocks/chat-composer`: the Install tab for Mantine and Ant Design also tells users to install each listed pattern; Updates, Props and the AI SDK guide link are present and in the table of contents; `/blocks/guides/ai-sdk` loads.
 - No page, including about, privacy and the preview pane, mentions npm packages or `@patternbase/*`.
 
 Stop the server when done.

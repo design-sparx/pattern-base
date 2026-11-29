@@ -114,14 +114,21 @@ Canonical repo: `https://github.com/design-sparx/pattern-base` (`origin` points 
 3. Registry: nothing to add. `apps/docs/scripts/lib/registry.ts` derives one `<pattern>-<ui library>` item per pattern in `data/patterns.ts` x {shadcn, antd, mantine}, and generation (and `preview-catalog-parity.test.ts`) fails naming any missing implementation. shadcn patterns must import `cn` from `@/lib/utils` and only primitives/variants that exist upstream in shadcn/ui. Mantine Dropzone items (attachments) need `@mantine/dropzone/styles.css` in the host app.
 4. Docs app: metadata in `apps/docs/src/data/patterns.ts`; demo data in `data/demo-data.ts`; preview catalog entry in each of `src/lib/preview-catalog/{mantine,antd,shadcn}.tsx` (the pattern is dropped from docs unless all three include it); explanation in `data/pattern-explanations.ts`; prop table in `data/props-data.ts`. Install/Source tabs are generated (run `pnpm generate-registry`).
 
-## Adding a block
+## Adding a block or screen
 
-Blocks are defined in `GLOSSARY.md` and ADR-0003. A block is a presentational, controlled composition of 2 to 5 patterns (e.g. `chat-composer`), installed as `<slug>-<ui library>`.
+Blocks and screens are defined in `GLOSSARY.md` and ADR-0003. A block is a presentational, controlled composition of 2 to 5 patterns (e.g. `chat-composer`); a screen is a whole AI interface built from blocks. Both install as `<slug>-<ui library>`, like patterns. Follow "Adding a pattern", with these differences:
 
-1. `packages/core/src/types/patterns.ts` � the block's props interface (a "Blocks" section); it is exported from core and sliced into each item's `types.ts`.
-2. `packages/{antd,mantine,shadcn}/src/components/blocks/<slug>/` � `<slug>.tsx` + `index.ts`, re-exported from each package `src/index.ts`. Import each pattern relatively as `../../<pattern>/<pattern>` (the installed layout is `components/patternbase/blocks/<slug>/` beside `components/patternbase/<pattern>/`). A variant part counts as its pattern.
-3. Docs: declare the block in `apps/docs/src/data/blocks.ts` (slug, name, job, use case, ordered patterns with a role each); a preview entry keyed by the slug in each `src/lib/preview-catalog/*.tsx`; a props table in `data/props-data.ts`. Then run `pnpm generate-registry`.
-4. Gates: generation fails on a missing implementation or metadata, on a slug shared by a pattern and a block, and when the declared patterns differ from the imports in any UI library. Add a shadcn render test next to the block.
+1. **Core types:** `packages/core/src/types/patterns.ts` has the props interface (in its "Blocks" section); export it from core. It is sliced into each item's `types.ts`.
+2. **Three implementations:** `packages/{antd,mantine,shadcn}/src/components/blocks/<slug>/` (screens: `screens/<slug>/`) with `<slug>.tsx` + `index.ts`, re-exported from each package `src/index.ts`. Import each pattern relatively as `../../<pattern>/<pattern>`: the installed layout is `components/patternbase/blocks/<slug>/` beside `components/patternbase/<pattern>/`. A variant part counts as its pattern. Blocks take data as props and call back on actions, with no AI SDK or network code.
+3. **Data module entry:** declare the item in `apps/docs/src/data/blocks.ts` (block: slug, name, job, use case, ordered patterns with a role each; screen: slug, name, use case, blocks used).
+4. **Preview catalog:** an entry keyed by the slug in each `src/lib/preview-catalog/*.tsx`, with demo data in `data/demo-data.ts` or next to the entry (the item is dropped from docs unless all three include it).
+5. **Props data:** a props table in `data/props-data.ts`, keyed by the slug. Block pages show it as "Props".
+6. **Changelog:** the "Updates" section on the item's page reads `data/item-changelog.ts` (see "Item changelog"). Add an entry when the item's own files change, not when a pattern it uses changes. No entry shows "No changes since release".
+7. **Registry:** run `pnpm generate-registry` (commit `src/data/registry-sources.ts` only if it changes).
+8. **Gates:** generation fails on a missing implementation or metadata, on a slug shared by a pattern, block or screen, and when a block's declared patterns differ from its imports in any UI library. Add a shadcn render test next to the item.
+9. **Chat blocks:** if the item has callbacks a chat app wires to a model, mention it in the AI SDK guide at `apps/docs/src/app/(shell)/blocks/guides/ai-sdk/page.tsx` (documentation only, no installed code). Block pages link to it.
+
+Block pages (`/blocks/<slug>`) already render Updates, Props and the guide link from the data above. Screen routes should reuse `ItemUpdates` (`components/preview/item-updates.tsx`, takes any item slug) and `PropsTable` rather than copying them.
 
 ## Variant parts
 
