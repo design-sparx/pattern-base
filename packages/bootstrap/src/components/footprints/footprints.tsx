@@ -35,6 +35,14 @@ export function Footprints({
                 className="small d-flex align-items-center gap-2"
                 style={{ cursor: onEntryClick ? "pointer" : undefined }}
                 onClick={() => onEntryClick?.(e.id)}
+                role={onEntryClick ? "button" : undefined}
+                tabIndex={onEntryClick ? 0 : undefined}
+                onKeyDown={(ev) => {
+                  if (onEntryClick && (ev.key === "Enter" || ev.key === " ")) {
+                    ev.preventDefault();
+                    onEntryClick(e.id);
+                  }
+                }}
               >
                 <span className="text-muted">
                   {showTimestamps ? e.timestamp.toLocaleTimeString() : null}
@@ -51,6 +59,14 @@ export function Footprints({
                 key={e.id}
                 action={Boolean(onEntryClick)}
                 onClick={() => onEntryClick?.(e.id)}
+                role={onEntryClick ? "button" : undefined}
+                tabIndex={onEntryClick ? 0 : undefined}
+                onKeyDown={(ev) => {
+                  if (onEntryClick && (ev.key === "Enter" || ev.key === " ")) {
+                    ev.preventDefault();
+                    onEntryClick(e.id);
+                  }
+                }}
               >
                 <div className="d-flex justify-content-between">
                   <span className="fw-semibold small">{e.action}</span>

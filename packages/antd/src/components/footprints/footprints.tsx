@@ -46,6 +46,14 @@ export function Footprints({
                 cursor: onEntryClick ? "pointer" : undefined,
               }}
               onClick={() => onEntryClick?.(e.id)}
+              role={onEntryClick ? "button" : undefined}
+              tabIndex={onEntryClick ? 0 : undefined}
+              onKeyDown={(ev) => {
+                if (onEntryClick && (ev.key === "Enter" || ev.key === " ")) {
+                  ev.preventDefault();
+                  onEntryClick(e.id);
+                }
+              }}
             >
               {showTimestamps ? (
                 <Text type="secondary" style={{ fontSize: 12 }}>
@@ -65,6 +73,14 @@ export function Footprints({
             <List.Item
               style={{ cursor: onEntryClick ? "pointer" : undefined }}
               onClick={() => onEntryClick?.(e.id)}
+              role={onEntryClick ? "button" : undefined}
+              tabIndex={onEntryClick ? 0 : undefined}
+              onKeyDown={(ev) => {
+                if (onEntryClick && (ev.key === "Enter" || ev.key === " ")) {
+                  ev.preventDefault();
+                  onEntryClick(e.id);
+                }
+              }}
             >
               <List.Item.Meta
                 title={

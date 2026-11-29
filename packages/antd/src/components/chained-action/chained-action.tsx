@@ -48,6 +48,14 @@ export function ChainedAction({
             <span
               style={{ cursor: onStepClick ? "pointer" : undefined }}
               onClick={() => onStepClick?.(step.id)}
+              role={onStepClick ? "button" : undefined}
+              tabIndex={onStepClick ? 0 : undefined}
+              onKeyDown={(e) => {
+                if (onStepClick && (e.key === "Enter" || e.key === " ")) {
+                  e.preventDefault();
+                  onStepClick(step.id);
+                }
+              }}
             >
               {step.label}
             </span>
