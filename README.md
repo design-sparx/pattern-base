@@ -1,10 +1,33 @@
 # PatternBase
 
-A multi-framework React component library for AI user experience patterns.
+**AI UX patterns you can copy-paste today.** 54 working React implementations of the [shapeof.ai](https://www.shapeof.ai) patterns, built for shadcn/ui first, with Mantine and Ant Design versions that share the same props.
+
+[![CI](https://github.com/design-sparx/pattern-base/actions/workflows/ci.yml/badge.svg)](https://github.com/design-sparx/pattern-base/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/github/license/design-sparx/pattern-base)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/design-sparx/pattern-base?style=flat)](https://github.com/design-sparx/pattern-base/stargazers)
+
+### [Live demo: pattern-base.netlify.app](https://pattern-base.netlify.app)
+
+## Quick start
+
+```bash
+npx shadcn@latest add https://pattern-base.netlify.app/r/citation-shadcn.json
+```
+
+The pattern lands in your project as source you own. Swap `citation` for any pattern name. Mantine and Ant Design users copy files from the docs site (see [Usage](#usage)).
+
+## Why PatternBase
+
+shapeof.ai catalogues AI interface patterns as design guidance. PatternBase adds working, copy-paste implementations of them.
+
+- **Patterns, not a component kit.** Each item is a UX pattern (citations, disclosure, follow-ups, action plans), not a generic chat widget. Libraries like [Vercel AI Elements](https://ai-sdk.dev/elements), [assistant-ui](https://www.assistant-ui.com) and [prompt-kit](https://www.prompt-kit.com) cover chat primitives well and pair fine with these.
+- **You own the code.** Nothing to install at runtime, no upgrade treadmill, no API to fight when you want to restyle.
+- **shadcn/ui first.** Installs through the shadcn CLI and follows its theming. Mantine and Ant Design are there if that is your stack, with identical props, so switching libraries only changes the import.
+- **Tested for parity.** CI fails if any pattern is missing from any library.
 
 ## Overview
 
-PatternBase provides 54 ready-to-use AI UX pattern components (based on [shapeof.ai](https://www.shapeof.ai) patterns), implemented in **Ant Design**, **Mantine**, and **shadcn/ui**, sharing one set of prop types so the implementations stay interchangeable.
+PatternBase provides 54 ready-to-use AI UX pattern components, implemented in **shadcn/ui**, **Mantine** and **Ant Design**, sharing one set of prop types so the implementations stay interchangeable.
 
 ### AI UX Patterns
 
@@ -113,6 +136,14 @@ pnpm clean                            # Remove all dist folders
 - **Testing:** Vitest + @testing-library/react
 - **Docs:** Next.js 16, Mantine UI (v7)
 - **Linting:** ESLint, commitlint (conventional commits), husky + lint-staged
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [roadmap](ROADMAP.md). Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Credits
+
+The patterns come from [shapeof.ai](https://www.shapeof.ai). PatternBase is an independent project and is not affiliated with it.
 
 ## License
 
