@@ -1,7 +1,28 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
-import { Regenerate } from "./regenerate";
+import { describeVariantParts } from "@/test/variant-parts";
+
+import {
+  Regenerate,
+  RegenerateButton,
+  RegenerateDropdown,
+  RegenerateIcon,
+} from "./regenerate";
+
+describeVariantParts(
+  "Regenerate",
+  Regenerate,
+  {
+    button: RegenerateButton,
+    icon: RegenerateIcon,
+    dropdown: RegenerateDropdown,
+  },
+  {
+    onRegenerate: vi.fn(),
+    options: [{ label: "Shorter", onSelect: vi.fn() }],
+  },
+);
 
 describe("Regenerate", () => {
   it("renders and triggers the action", async () => {
