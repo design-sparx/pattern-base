@@ -54,10 +54,10 @@ const FRAMEWORK_SLOTS: Record<Framework, React.ElementType> = {
 };
 
 const pillItem =
-  "text-muted-foreground data-[state=on]:text-foreground rounded-full px-3";
+  "text-muted-foreground data-[state=on]:text-foreground max-md:h-10 max-md:flex-1 rounded-full px-3";
 
 const viewerItem =
-  "text-muted-foreground data-[state=on]:bg-primary data-[state=on]:text-primary-foreground rounded-full px-4";
+  "text-muted-foreground data-[state=on]:bg-primary data-[state=on]:text-primary-foreground max-md:h-10 max-md:flex-1 rounded-full px-4";
 
 interface PreviewPaneProps {
   patternId: string;
@@ -92,7 +92,7 @@ export function PreviewPane({
               if (value) setFramework(value as Framework);
             }}
             variant="outline"
-            className="w-fit gap-1"
+            className="w-full gap-1 md:w-fit"
             aria-label="Framework"
           >
             <ToggleGroupItem value="mantine" className={pillItem}>
@@ -118,7 +118,7 @@ export function PreviewPane({
                 setTab(value);
             }}
             variant="outline"
-            className="w-fit gap-1"
+            className="w-full gap-1 md:w-fit"
             aria-label="Preview, install or source view"
           >
             <ToggleGroupItem value="preview" className={viewerItem}>
@@ -132,7 +132,8 @@ export function PreviewPane({
             </ToggleGroupItem>
           </ToggleGroup>
 
-          <ButtonGroup orientation="horizontal">
+          {/* A phone is already the viewport, so the device switcher only shows from md up. */}
+          <ButtonGroup orientation="horizontal" className="max-md:hidden">
             <TooltipProvider>
               {VIEWPORTS.map((vp) => {
                 const Icon = viewportIcons[vp];
