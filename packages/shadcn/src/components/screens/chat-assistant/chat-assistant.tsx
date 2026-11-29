@@ -19,7 +19,7 @@ interface ConversationListProps {
 
 /**
  * A row above the thread on narrow containers, a column beside it from the
- * `@2xl` container width up.
+ * `@[40rem]` container width up.
  */
 function ConversationList({
   conversations,
@@ -30,12 +30,12 @@ function ConversationList({
   return (
     <nav
       aria-label="Conversations"
-      className="@2xl:w-60 @2xl:flex-col @2xl:items-stretch @2xl:overflow-x-visible @2xl:overflow-y-auto @2xl:border-r @2xl:border-b-0 flex shrink-0 items-center gap-1 overflow-x-auto border-b p-2"
+      className="@[40rem]:w-60 @[40rem]:flex-col @[40rem]:items-stretch @[40rem]:overflow-x-visible @[40rem]:overflow-y-auto @[40rem]:border-r @[40rem]:border-b-0 flex shrink-0 items-center gap-1 overflow-x-auto border-b p-2"
     >
       <Button
         variant="outline"
         size="sm"
-        className="@2xl:w-full shrink-0"
+        className="@[40rem]:w-full shrink-0"
         onClick={onNewConversation}
       >
         New chat
@@ -50,7 +50,7 @@ function ConversationList({
           aria-current={
             conversation.id === activeConversationId ? "true" : undefined
           }
-          className="@2xl:w-full shrink-0 justify-start"
+          className="@[40rem]:w-full shrink-0 justify-start"
           onClick={() => {
             onSelectConversation(conversation.id);
           }}
@@ -77,7 +77,7 @@ export function ChatAssistant({
   // row/column switch lives on the inner wrapper.
   return (
     <div className="@container h-full min-h-0 w-full">
-      <div className="@2xl:flex-row flex h-full min-h-0 w-full flex-col">
+      <div className="@[40rem]:flex-row flex h-full min-h-0 w-full flex-col">
         <ConversationList
           conversations={conversations}
           activeConversationId={activeConversationId}

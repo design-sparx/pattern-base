@@ -19,7 +19,7 @@ export function AgentWorkspace({
       <ScrollArea className="h-full">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 p-4">
           <h2 className="text-lg font-semibold">{taskTitle}</h2>
-          <div className="@3xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_20rem] grid grid-cols-1 items-start gap-6">
+          <div className="@[60rem]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_20rem] grid grid-cols-1 items-start gap-6">
             <AgentPlanReview {...planReview} />
             <AgentRunProgress {...runProgress} />
             <AgentMemoryPanel {...memoryPanel} />
