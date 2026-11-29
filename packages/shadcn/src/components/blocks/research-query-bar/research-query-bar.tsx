@@ -29,6 +29,7 @@ export function ResearchQueryBar({
         placeholder={placeholder}
         value={query}
         onChange={onQueryChange}
+        clearOnSubmit={false}
         onSubmit={onSubmit}
         isLoading={isSearching}
       />

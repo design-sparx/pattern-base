@@ -28,6 +28,13 @@ export const itemChangelog: Readonly<
   "open-input": [
     {
       version: "unreleased",
+      date: "2026-11-30",
+      summary:
+        "New optional clearOnSubmit prop (default true) keeps the submitted text in the field when set to false.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+    {
+      version: "unreleased",
       date: "2026-11-29",
       summary:
         "New optional value and onChange props make the field controlled, so a parent can own the text.",

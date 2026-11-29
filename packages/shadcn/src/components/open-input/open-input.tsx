@@ -18,6 +18,7 @@ export function OpenInput({
   value: controlledValue,
   onChange,
   onSubmit,
+  clearOnSubmit = true,
   isLoading = false,
   suggestions = [],
   maxLength,
@@ -34,7 +35,7 @@ export function OpenInput({
   const handleSubmit = () => {
     if (value.trim()) {
       onSubmit(value.trim());
-      setValue("");
+      if (clearOnSubmit) setValue("");
     }
   };
 

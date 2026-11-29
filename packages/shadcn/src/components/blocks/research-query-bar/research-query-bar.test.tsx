@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 
 import type { ResearchQueryBarProps } from "@patternbase/core";
 
@@ -86,5 +87,24 @@ describe("ResearchQueryBar", () => {
     render(<ResearchQueryBar {...baseProps} onModeChange={onModeChange} />);
     await userEvent.click(screen.getByText("Deep"));
     expect(onModeChange).toHaveBeenCalledWith("deep");
+  });
+
+  it("keeps the submitted question in the field while the answer shows", async () => {
+    function Controlled() {
+      const [query, setQuery] = useState("");
+      return (
+        <ResearchQueryBar
+          {...baseProps}
+          placeholder="Ask a question"
+          query={query}
+          onQueryChange={setQuery}
+        />
+      );
+    }
+    render(<Controlled />);
+    const field = screen.getByPlaceholderText("Ask a question");
+    await userEvent.type(field, "Is coffee healthy?");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(field).toHaveValue("Is coffee healthy?");
   });
 });

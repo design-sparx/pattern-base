@@ -54,4 +54,26 @@ describe("OpenInput", () => {
     expect(onSubmit).toHaveBeenCalledWith("hello");
     expect(onChange).toHaveBeenLastCalledWith("");
   });
+
+  it("keeps the submitted text in a controlled field when clearOnSubmit is false", async () => {
+    const onChange = vi.fn();
+    render(
+      <OpenInput
+        onSubmit={vi.fn()}
+        value="hello"
+        onChange={onChange}
+        clearOnSubmit={false}
+      />,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("keeps the submitted text in an uncontrolled field when clearOnSubmit is false", async () => {
+    render(<OpenInput onSubmit={vi.fn()} clearOnSubmit={false} />);
+    const textarea = screen.getByPlaceholderText("Ask anything...");
+    await userEvent.type(textarea, "hello");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(textarea).toHaveValue("hello");
+  });
 });

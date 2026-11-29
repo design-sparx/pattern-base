@@ -28,9 +28,11 @@ export interface OpenInputProps {
   placeholder?: string;
   /** Makes the field controlled. Leave unset for the field to keep its own text. */
   value?: string;
-  /** Called with the new text on every edit, and with "" after a submit. */
+  /** Called with the new text on every edit, and with "" after a submit unless `clearOnSubmit` is false. */
   onChange?: (value: string) => void;
   onSubmit: (prompt: string) => void;
+  /** Empty the field after a submit. Defaults to true; set false to keep the submitted text. */
+  clearOnSubmit?: boolean;
   isLoading?: boolean;
   suggestions?: string[];
   multiModal?: boolean;
@@ -1169,11 +1171,8 @@ export interface WritingDraftCompareProps {
  * Research query bar block: ask with scope. Open Input, Filters, Connectors
  * and Modes. Presentational and controlled.
  */
-export interface ResearchQueryBarProps {
+interface ResearchQueryBarBaseProps {
   placeholder?: string;
-  /** The question being typed. Leave unset for the field to keep its own text. */
-  query?: string;
-  onQueryChange?: (query: string) => void;
   onSubmit: (query: string) => void;
   isSearching?: boolean;
   /** Ways to narrow the search, such as date range or source type. */
@@ -1191,6 +1190,17 @@ export interface ResearchQueryBarProps {
   selectedModeId: string;
   onModeChange: (modeId: string) => void;
 }
+
+/** Controlled: pass `query` with `onQueryChange`. Uncontrolled: pass neither. */
+export type ResearchQueryBarProps = ResearchQueryBarBaseProps &
+  (
+    | {
+        /** The question being typed. Leave unset for the field to keep its own text. */
+        query: string;
+        onQueryChange: (query: string) => void;
+      }
+    | { query?: undefined; onQueryChange?: (query: string) => void }
+  );
 
 /**
  * Research answer block: a sourced answer. Synthesis, Citation, Caveat and
