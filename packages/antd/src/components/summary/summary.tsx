@@ -10,7 +10,9 @@ import type { SummaryProps } from "@patternbase/core";
 
 const { Text } = Typography;
 
-export function Summary({
+type SummaryPartProps = Omit<SummaryProps, "variant">;
+
+function SummaryCardBody({
   content,
   originalLength,
   summaryLength,
@@ -19,22 +21,9 @@ export function Summary({
   onExpand,
   isGenerating = false,
   title,
-  variant = "card",
-}: Readonly<SummaryProps>) {
-  const [collapsed, setCollapsed] = useState(variant === "collapsible");
-
-  if (variant === "inline") {
-    return (
-      <div>
-        {title ? (
-          <Text strong style={{ marginRight: 4 }}>
-            {title}:
-          </Text>
-        ) : null}
-        {isGenerating ? <Spin size="small" /> : <Text>{content}</Text>}
-      </div>
-    );
-  }
+  collapsible = false,
+}: Readonly<SummaryPartProps & { collapsible?: boolean }>) {
+  const [collapsed, setCollapsed] = useState(collapsible);
 
   const actions = [];
   if (onRegenerate) {
@@ -64,7 +53,7 @@ export function Summary({
       </Button>,
     );
   }
-  if (variant === "collapsible") {
+  if (collapsible) {
     actions.push(
       <Button
         key="toggle"
@@ -78,7 +67,7 @@ export function Summary({
       </Button>,
     );
   }
-  if (onExpand && variant !== "collapsible") {
+  if (onExpand && !collapsible) {
     actions.push(
       <Button
         key="expand"
@@ -116,11 +105,45 @@ export function Summary({
         </div>
       ) : (
         <Text style={{ fontSize: 13 }}>
-          {variant === "collapsible" && collapsed
+          {collapsible && collapsed
             ? content.slice(0, 150) + (content.length > 150 ? "..." : "")
             : content}
         </Text>
       )}
     </Card>
   );
+}
+
+export function SummaryCard(props: Readonly<SummaryPartProps>) {
+  return <SummaryCardBody {...props} />;
+}
+
+export function SummaryCollapsible(props: Readonly<SummaryPartProps>) {
+  return <SummaryCardBody {...props} collapsible />;
+}
+
+export function SummaryInline({
+  content,
+  isGenerating = false,
+  title,
+}: Readonly<SummaryPartProps>) {
+  return (
+    <div>
+      {title ? (
+        <Text strong style={{ marginRight: 4 }}>
+          {title}:
+        </Text>
+      ) : null}
+      {isGenerating ? <Spin size="small" /> : <Text>{content}</Text>}
+    </div>
+  );
+}
+
+export function Summary({
+  variant = "card",
+  ...props
+}: Readonly<SummaryProps>) {
+  if (variant === "inline") return <SummaryInline {...props} />;
+  if (variant === "collapsible") return <SummaryCollapsible {...props} />;
+  return <SummaryCard {...props} />;
 }
