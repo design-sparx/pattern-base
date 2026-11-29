@@ -244,7 +244,7 @@ describe("buildRegistryItem (chat-composer block) dependencies", () => {
         patterns: CHAT_COMPOSER_PATTERNS.slice(1),
         uiLibrary: "mantine",
       }),
-    ).toThrow(/chat-composer.*mantine.*open-input/s);
+    ).toThrow(/chat-composer[\s\S]*mantine[\s\S]*open-input/);
     expect(() =>
       buildRegistryItem({
         blockSlug: "chat-composer",

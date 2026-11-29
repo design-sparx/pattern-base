@@ -14,6 +14,7 @@ import {
   preloadInactiveSlots,
 } from "./framework-slots";
 import { InstallPanel } from "./install-panel";
+import { type UsedPattern, UsedPatternLinks } from "./used-patterns";
 import { useWorkbench } from "./workbench-context";
 
 import { CodeBlock } from "@/components/preview/code-block";
@@ -63,11 +64,14 @@ interface PreviewPaneProps {
   patternId: string;
   /** The registry item files per UI library: exactly what the registry installs. */
   sources: PatternSources;
+  /** Set for a block: the patterns it uses, linked from Install and Source. */
+  usedPatterns?: readonly UsedPattern[];
 }
 
 export function PreviewPane({
   patternId,
   sources,
+  usedPatterns,
 }: Readonly<PreviewPaneProps>) {
   const { framework, viewport, tab, setFramework, setViewport, setTab } =
     useWorkbench();
@@ -170,11 +174,25 @@ export function PreviewPane({
             patternId={patternId}
             framework={framework}
             shown={sources[framework]}
+            usedPatterns={usedPatterns}
           />
         </CardContent>
       ) : viewer === "source" ? (
         <CardContent className="p-0">
           <div className="flex flex-col gap-4 p-4">
+            {usedPatterns ? (
+              <div className="flex flex-col gap-2">
+                <p className="text-muted-foreground text-sm">
+                  These are the block&apos;s own files. The patterns it uses
+                  have their own Source tabs:
+                </p>
+                <UsedPatternLinks
+                  patterns={usedPatterns}
+                  framework={framework}
+                  tab="source"
+                />
+              </div>
+            ) : null}
             {sources[framework].files.map((file) => (
               <CodeBlock
                 key={file.name}

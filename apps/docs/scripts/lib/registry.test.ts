@@ -273,7 +273,7 @@ describe("implementation parity gate", () => {
           blocks: [{ slug: "alpha", patterns: [{ id: "beta" }] }],
           packagesDir: fakePackagesWithBlocks(["alpha"]),
         }),
-      ).toThrow(/slug collision.*alpha/is);
+      ).toThrow(/slug collision: alpha/);
     });
   });
 });

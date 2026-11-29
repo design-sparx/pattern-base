@@ -1038,4 +1038,97 @@ export const propsData: Record<string, PropDefinition[]> = {
       description: "Visual presentation style for source items",
     },
   ],
+  "chat-composer": [
+    {
+      name: "value",
+      type: "string",
+      description: "The prompt text",
+    },
+    {
+      name: "onChange",
+      type: "(value: string) => void",
+      description: "Called when the prompt text changes",
+    },
+    {
+      name: "onSend",
+      type: "(prompt: string) => void",
+      description: "Called when the user sends the prompt",
+    },
+    {
+      name: "isLoading",
+      type: "boolean",
+      default: "false",
+      description: "Disables the input while a response is generated",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      default: '"Ask anything..."',
+      description: "Placeholder text for the prompt field",
+    },
+    {
+      name: "attachments",
+      type: "AttachmentItem[]",
+      description: "Files attached to the prompt",
+    },
+    {
+      name: "onAddFiles",
+      type: "(files: File[]) => void",
+      description: "Called with the files the user adds",
+    },
+    {
+      name: "onRemoveFile",
+      type: "(id: string) => void",
+      description: "Called with the id of the file the user removes",
+    },
+    {
+      name: "modes",
+      type: "ModeOption[]",
+      description: "The modes the user can choose between",
+    },
+    {
+      name: "selectedModeId",
+      type: "string",
+      description: "The id of the selected mode",
+    },
+    {
+      name: "onModeChange",
+      type: "(modeId: string) => void",
+      description: "Called when the user picks a mode",
+    },
+    {
+      name: "models",
+      type: "ModelInfo[]",
+      description: "The models the user can choose between",
+    },
+    {
+      name: "selectedModelId",
+      type: "string",
+      description: "The id of the selected model",
+    },
+    {
+      name: "onSelectModel",
+      type: "(modelId: string) => void",
+      description: "Called when the user picks a model",
+    },
+    {
+      name: "enhancedPrompt",
+      type: "string",
+      default: "undefined",
+      description:
+        "The suggested rewrite of the prompt, once your app has produced one",
+    },
+    {
+      name: "isEnhancing",
+      type: "boolean",
+      default: "false",
+      description: "Disables the Enhance button while a rewrite is generated",
+    },
+    {
+      name: "onEnhance",
+      type: "(prompt: string) => void",
+      description:
+        "Called when the user asks for a rewrite. Return it as enhancedPrompt",
+    },
+  ],
 };
