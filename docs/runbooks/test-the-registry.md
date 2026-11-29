@@ -2,7 +2,7 @@
 
 How to check that PatternBase patterns install and work for a real developer. Terms (registry, registry item, preview catalog, UI library) are defined in `GLOSSARY.md`; the design is in `docs/adr/0001-distribute-via-shadcn-registry.md`.
 
-The registry is generated from `packages/{shadcn,antd,mantine}` into `apps/docs/public/r/` (gitignored). One item per implementation, named `<slug>-<ui library>` for patterns, blocks and screens: 171 today (54 patterns plus 3 blocks, x 3 UI libraries).
+The registry is generated from `packages/{shadcn,antd,mantine}` into `apps/docs/public/r/` (gitignored). One item per implementation, named `<slug>-<ui library>` for patterns, blocks and screens: 174 today (54 patterns, 3 blocks and 1 screen, x 3 UI libraries).
 
 ## 0. Prerequisites
 
@@ -67,7 +67,7 @@ node scripts/smoke-test-registry.mjs --keep               # keep temp apps to in
 | `fixtures/next-antd`    | Ant Design, no Tailwind, no `components.json` | `-antd`     |
 | `fixtures/next-shadcn`  | shadcn, committed `components.json`           | `-shadcn`   |
 
-Default items are chosen to cover every import shape: `citation`, `disclosure`, `follow-up`, `attachments` (Mantine dropzone, antd icons), `color` (`cn` via `@/lib/utils`), `action-plan` (icon libraries), `chat-composer` (a block: its pattern items install with it). The script uses the shadcn CLI version resolved in `pnpm-lock.yaml`.
+Default items are chosen to cover every import shape: `citation`, `disclosure`, `follow-up`, `attachments` (Mantine dropzone, antd icons), `color` (`cn` via `@/lib/utils`), `action-plan` (icon libraries), `chat-composer` (a block: its pattern items install with it), `chat-assistant` (a screen: its block items, and their patterns, install with it). The script uses the shadcn CLI version resolved in `pnpm-lock.yaml`.
 
 Pass criteria: every fixture prints success and the process exits 0. CI runs the same script in the `registry-install` job (after `verify`).
 
@@ -130,7 +130,8 @@ Always test a production build, not `dev`. Open a pattern page, for example `/pa
 - The Source tab shows the implementation and `types.ts`, matching what the registry item contains, with no `@patternbase/` import anywhere on the page.
 - The Updates section shows `--diff` (review) and `--overwrite` (apply) for shadcn/ui only; Mantine and Ant Design show copy-and-compare guidance. The changelog (or "No changes since release") shows for all.
 - The old `?tab=code` links open the Source tab.
-- Repeat on a block page, `/blocks/chat-composer`: the Install tab for Mantine and Ant Design also tells users to install each listed pattern; Updates, Props and the AI SDK guide link are present and in the table of contents; `/blocks/guides/ai-sdk` loads.
+- Repeat on a block page, `/blocks/chat-composer`: the Install tab for Mantine and Ant Design also tells users to install each listed pattern; Updates, Props and the AI SDK guide link are present and in the table of contents; `/blocks/guides/ai-sdk` loads. Its "Used in screens" section links to `/screens/chat-assistant`.
+- Repeat on a screen page, `/screens/chat-assistant`: the preview fills its frame at desktop, tablet and mobile widths (conversation list beside the thread when wide, above it when narrow); the Install tab for Mantine and Ant Design tells users to install each block first; "Blocks used", the pattern list, Updates, Props and the AI SDK guide link are present. `/screens` lists it, and Screens shows in the sidebar, the header and Ctrl K.
 - No page, including about, privacy and the preview pane, mentions npm packages or `@patternbase/*`.
 
 Stop the server when done.
