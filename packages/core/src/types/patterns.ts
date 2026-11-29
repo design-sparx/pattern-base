@@ -1029,3 +1029,46 @@ export interface ChatResponseProps {
   followUps: FollowUpItem[];
   onSelectFollowUp: (followUp: FollowUpItem) => void;
 }
+
+// ── Screens ──
+
+/** One conversation in the Chat assistant screen's sidebar. */
+export interface ChatAssistantConversation {
+  id: string;
+  title: string;
+}
+
+/**
+ * One message in the thread. The fields after `content` apply to assistant
+ * messages only; they feed that message's Chat response block.
+ */
+export interface ChatAssistantMessage {
+  id: string;
+  role: "user" | "assistant";
+  content: string;
+  steps?: ThoughtStep[];
+  isStreaming?: boolean;
+  citations?: CitationItem[];
+  isRegenerating?: boolean;
+  caveat?: string;
+  followUps?: FollowUpItem[];
+}
+
+/**
+ * Chat assistant screen: a conversation sidebar, the thread and the composer,
+ * built from the Chat welcome, Chat response and Chat composer blocks. One
+ * component that fills its container, with no routing. Presentational and
+ * controlled.
+ */
+export interface ChatAssistantProps {
+  conversations: ChatAssistantConversation[];
+  activeConversationId?: string;
+  onSelectConversation: (conversationId: string) => void;
+  onNewConversation: () => void;
+  /** The thread. While it is empty the screen shows the welcome instead. */
+  messages: ChatAssistantMessage[];
+  welcome: ChatWelcomeProps;
+  composer: ChatComposerProps;
+  onRegenerate: (messageId: string) => void;
+  onSelectFollowUp: (messageId: string, followUp: FollowUpItem) => void;
+}

@@ -146,3 +146,4 @@ export {
 export { ChatComposer } from "./components/blocks/chat-composer";
 export { ChatResponse } from "./components/blocks/chat-response";
 export { ChatWelcome } from "./components/blocks/chat-welcome";
+export { ChatAssistant } from "./components/screens/chat-assistant";
