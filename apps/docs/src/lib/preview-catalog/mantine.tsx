@@ -10,6 +10,7 @@ import {
   Branches as MaBranches,
   Caveat as MaCaveat,
   ChainedAction as MaChainedAction,
+  ChatAssistant as MaChatAssistant,
   ChatComposer as MaChatComposer,
   ChatResponse as MaChatResponse,
   ChatWelcome as MaChatWelcome,
@@ -125,9 +126,19 @@ import {
   demoWatermark,
 } from "@/data/demo-data";
 
+import { useChatAssistantDemo } from "./chat-assistant-demo";
 import { useChatComposerDemo } from "./chat-composer-demo";
 import { useChatResponseDemo } from "./chat-response-demo";
 import { useChatWelcomeDemo } from "./chat-welcome-demo";
+
+/** Fills a preview frame the way an app's page would. */
+function ChatAssistantPreview() {
+  return (
+    <div style={{ height: "min(40rem, 75svh)" }}>
+      <MaChatAssistant {...useChatAssistantDemo()} />
+    </div>
+  );
+}
 
 function ChatComposerPreview() {
   return <MaChatComposer {...useChatComposerDemo()} />;
@@ -703,4 +714,5 @@ export const mantinePreviewCatalog: Record<
   "chat-composer": ChatComposerPreview,
   "chat-response": ChatResponsePreview,
   "chat-welcome": ChatWelcomePreview,
+  "chat-assistant": ChatAssistantPreview,
 };

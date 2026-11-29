@@ -5,10 +5,11 @@ import { buildRegistry } from "../../scripts/lib/registry";
 import {
   listImplementedBlockSlugs,
   listImplementedPatternIds,
+  listImplementedScreenSlugs,
   UI_LIBRARIES,
   type UiLibrary,
 } from "../../scripts/lib/sources";
-import { blocks } from "../data/blocks";
+import { blocks, screens } from "../data/blocks";
 import { patterns } from "../data/patterns";
 import { antdPreviewCatalog } from "./preview-catalog/antd";
 import { mantinePreviewCatalog } from "./preview-catalog/mantine";
@@ -22,8 +23,9 @@ const previewCatalogs: Record<UiLibrary, Record<string, unknown>> = {
 
 const patternIds = patterns.map((p) => p.id);
 const blockSlugs = blocks.map((b) => b.slug);
-/** Patterns and blocks share one preview catalog and one registry. */
-const itemIds = [...patternIds, ...blockSlugs];
+const screenSlugs = screens.map((s) => s.slug);
+/** Patterns, blocks and screens share one preview catalog and one registry. */
+const itemIds = [...patternIds, ...blockSlugs, ...screenSlugs];
 const registryItemNames = buildRegistry().items.map((i) => i.name);
 
 /** Ids in `expected` that `actual` lacks, and the other way round, as one readable gap. */
@@ -38,7 +40,7 @@ function gap(what: string, expected: string[], actual: string[]): string {
     .join("; ");
 }
 
-describe("pattern and block parity across implementations, registry and previews", () => {
+describe("pattern, block and screen parity across implementations, registry and previews", () => {
   it("has pattern metadata to check against", () => {
     expect(patternIds.length).toBeGreaterThan(0);
   });
@@ -58,12 +60,19 @@ describe("pattern and block parity across implementations, registry and previews
       ).toBe("");
     });
 
-    it("has a preview catalog entry for every pattern and block", () => {
+    it("implements every screen", () => {
+      const implemented = listImplementedScreenSlugs(uiLibrary);
+      expect(
+        gap(`${uiLibrary} screen implementations`, screenSlugs, implemented),
+      ).toBe("");
+    });
+
+    it("has a preview catalog entry for every pattern, block and screen", () => {
       const keys = Object.keys(previewCatalogs[uiLibrary]);
       expect(gap(`${uiLibrary} preview catalog`, itemIds, keys)).toBe("");
     });
 
-    it("publishes a registry item for every pattern and block", () => {
+    it("publishes a registry item for every pattern, block and screen", () => {
       const names = registryItemNames
         .filter((name) => name.endsWith(`-${uiLibrary}`))
         .map((name) => name.slice(0, -`-${uiLibrary}`.length));

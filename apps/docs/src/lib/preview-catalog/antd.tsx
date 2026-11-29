@@ -10,6 +10,7 @@ import {
   Branches as AntBranches,
   Caveat as AntCaveat,
   ChainedAction as AntChainedAction,
+  ChatAssistant as AntChatAssistant,
   ChatComposer as AntChatComposer,
   ChatResponse as AntChatResponse,
   ChatWelcome as AntChatWelcome,
@@ -125,9 +126,19 @@ import {
   demoWatermark,
 } from "@/data/demo-data";
 
+import { useChatAssistantDemo } from "./chat-assistant-demo";
 import { useChatComposerDemo } from "./chat-composer-demo";
 import { useChatResponseDemo } from "./chat-response-demo";
 import { useChatWelcomeDemo } from "./chat-welcome-demo";
+
+/** Fills a preview frame the way an app's page would. */
+function ChatAssistantPreview() {
+  return (
+    <div style={{ height: "min(40rem, 75svh)" }}>
+      <AntChatAssistant {...useChatAssistantDemo()} />
+    </div>
+  );
+}
 
 function ChatComposerPreview() {
   return <AntChatComposer {...useChatComposerDemo()} />;
@@ -707,4 +718,5 @@ export const antdPreviewCatalog: Record<
   "chat-composer": ChatComposerPreview,
   "chat-response": ChatResponsePreview,
   "chat-welcome": ChatWelcomePreview,
+  "chat-assistant": ChatAssistantPreview,
 };
