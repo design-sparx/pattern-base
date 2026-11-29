@@ -81,9 +81,9 @@ export function PreviewPane({
   }, []);
 
   return (
-    <Card className="overflow-hidden bg-[radial-gradient(#e8e8e8_1px,transparent_1px)] bg-[length:16px_16px] dark:bg-[radial-gradient(#3a3a3a_1px,transparent_1px)]">
+    <Card className="overflow-hidden">
       {/* Single-row toolbar: framework pills | preview/code toggle | devices */}
-      <div className="mx-2 rounded-lg border bg-white/80 p-2 shadow-xl backdrop-blur-md dark:bg-neutral-900/80">
+      <div className="mx-4 rounded-lg border p-2">
         <div className="flex w-full flex-wrap items-center justify-between gap-2">
           <ToggleGroup
             type="single"
@@ -195,18 +195,8 @@ export function PreviewPane({
               }}
             >
               <div
-                className={`preview-wrapper relative overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-2xl dark:border-neutral-700 dark:bg-neutral-900`}
+                className={`preview-wrapper relative overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm dark:border-neutral-700 dark:bg-neutral-900`}
               >
-                <div className="flex items-center gap-2 border-b border-neutral-200 bg-white px-4 py-2 dark:border-neutral-700 dark:bg-neutral-800">
-                  <div className="flex gap-1.5">
-                    <span className="h-3 w-3 rounded-full bg-red-400/90" />
-                    <span className="h-3 w-3 rounded-full bg-yellow-400/90" />
-                    <span className="h-3 w-3 rounded-full bg-green-400/90" />
-                  </div>
-                  <div className="ml-3 flex-1 rounded-md bg-white px-3 py-1.5 text-xs text-neutral-500 dark:bg-neutral-700 dark:text-neutral-300">
-                    patternbase.dev/patterns/{patternId}
-                  </div>
-                </div>
                 <div className="bg-white p-4 dark:bg-neutral-900">
                   <PreviewErrorBoundary
                     key={`${patternId}-${framework}`}
