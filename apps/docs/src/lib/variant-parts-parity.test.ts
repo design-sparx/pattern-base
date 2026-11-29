@@ -80,6 +80,26 @@ const SPLIT_PATTERNS: readonly {
     component: "PromptDetails",
     parts: ["Card", "Inline"],
   },
+  {
+    id: "shared-vision",
+    component: "SharedVision",
+    parts: ["Board", "Compact"],
+  },
+  {
+    id: "sample-response",
+    component: "SampleResponse",
+    parts: ["Card", "Inline"],
+  },
+  {
+    id: "draft-mode",
+    component: "DraftMode",
+    parts: ["List", "Timeline"],
+  },
+  {
+    id: "branches",
+    component: "Branches",
+    parts: ["Tree", "List"],
+  },
 ];
 
 /** Names exported as values (functions, consts, classes) by a source file. */
