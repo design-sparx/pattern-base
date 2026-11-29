@@ -1281,4 +1281,207 @@ export const propsData: Record<string, PropDefinition[]> = {
       description: "Called when the user picks a follow-up under a message",
     },
   ],
+  "agent-plan-review": [
+    {
+      name: "title",
+      type: "string",
+      default: '"Plan"',
+      description: "Heading of the plan",
+    },
+    {
+      name: "steps",
+      type: "ActionPlanStep[]",
+      description: "The steps the agent proposes to take",
+    },
+    {
+      name: "onStepClick",
+      type: "(stepId: string) => void",
+      default: "undefined",
+      description: "Called when the user opens a step",
+    },
+    {
+      name: "breakdown",
+      type: "CostBreakdown",
+      description: "What running the plan is expected to cost",
+    },
+    {
+      name: "currency",
+      type: "string",
+      default: '"USD"',
+      description: "Currency the cost is shown in",
+    },
+    {
+      name: "consentItems",
+      type: "ConsentItem[]",
+      description: "What the user is asked to allow before the agent starts",
+    },
+    {
+      name: "onApprove",
+      type: "(acceptedIds: string[]) => void",
+      description:
+        "Called with the ids of the allowed consent items when the user approves",
+    },
+    {
+      name: "onReject",
+      type: "() => void",
+      description: "Called when the user rejects the plan",
+    },
+    {
+      name: "controls",
+      type: "ControlCapability[]",
+      description: "What the agent may do while it runs",
+    },
+    {
+      name: "onToggleControl",
+      type: "(controlId: string, enabled: boolean) => void",
+      description: "Called when the user switches a control",
+    },
+  ],
+  "agent-run-progress": [
+    {
+      name: "steps",
+      type: "ThoughtStep[]",
+      description: "What the agent is thinking and doing now",
+    },
+    {
+      name: "isStreaming",
+      type: "boolean",
+      default: "false",
+      description: "Shows that the agent is still working",
+    },
+    {
+      name: "claims",
+      type: "VerificationClaim[]",
+      description: "Claims the agent made, with how far each is verified",
+    },
+    {
+      name: "onRunVerification",
+      type: "() => void",
+      default: "undefined",
+      description: "Called when the user asks to verify the claims",
+    },
+    {
+      name: "onSelectClaim",
+      type: "(claimId: string) => void",
+      default: "undefined",
+      description: "Called when the user opens a claim",
+    },
+    {
+      name: "controls",
+      type: "ControlCapability[]",
+      description: "What the agent may do; the user can change it mid-run",
+    },
+    {
+      name: "onToggleControl",
+      type: "(controlId: string, enabled: boolean) => void",
+      description: "Called when the user switches a control",
+    },
+    {
+      name: "entries",
+      type: "FootprintEntry[]",
+      description: "The actions the agent has taken so far",
+    },
+    {
+      name: "onEntryClick",
+      type: "(entryId: string) => void",
+      default: "undefined",
+      description: "Called when the user opens an action",
+    },
+    {
+      name: "onClearEntries",
+      type: "() => void",
+      default: "undefined",
+      description: "Called when the user clears the action history",
+    },
+  ],
+  "agent-memory-panel": [
+    {
+      name: "memories",
+      type: "MemoryEntry[]",
+      description: "What the agent remembers about the user",
+    },
+    {
+      name: "onEditMemory",
+      type: "(memoryId: string, value: string) => void",
+      description: "Called when the user edits a memory",
+    },
+    {
+      name: "onDeleteMemory",
+      type: "(memoryId: string) => void",
+      description: "Called when the user deletes a memory",
+    },
+    {
+      name: "dataItems",
+      type: "DataOwnershipItem[]",
+      description: "The kinds of data the agent stores about the user",
+    },
+    {
+      name: "onDeleteData",
+      type: "(dataId: string) => void",
+      description: "Called when the user deletes one kind of stored data",
+    },
+    {
+      name: "onExportData",
+      type: "() => void",
+      description: "Called when the user exports their data",
+    },
+    {
+      name: "onDeleteAllData",
+      type: "() => void",
+      description: "Called when the user deletes all their data",
+    },
+    {
+      name: "incognito",
+      type: "boolean",
+      description: "Whether the agent is working without saving anything",
+    },
+    {
+      name: "onToggleIncognito",
+      type: "(enabled: boolean) => void",
+      description: "Called when the user turns incognito on or off",
+    },
+    {
+      name: "onEndIncognitoSession",
+      type: "() => void",
+      default: "undefined",
+      description: "Called when the user ends the incognito session",
+    },
+    {
+      name: "incognitoDescription",
+      type: "string",
+      default: "undefined",
+      description: "Explains what incognito does here",
+    },
+    {
+      name: "retentionNotice",
+      type: "string",
+      default: "undefined",
+      description: "What happens to data when the incognito session ends",
+    },
+  ],
+  "agent-workspace": [
+    {
+      name: "taskTitle",
+      type: "string",
+      description: "The task the agent is working on, shown above the blocks",
+    },
+    {
+      name: "planReview",
+      type: "AgentPlanReviewProps",
+      description:
+        "Props for the Agent plan review block: steps, cost, consent and controls",
+    },
+    {
+      name: "runProgress",
+      type: "AgentRunProgressProps",
+      description:
+        "Props for the Agent run progress block: reasoning, claims, controls and actions",
+    },
+    {
+      name: "memoryPanel",
+      type: "AgentMemoryPanelProps",
+      description:
+        "Props for the Agent memory panel block: memories, stored data and incognito",
+    },
+  ],
 };

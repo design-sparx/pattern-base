@@ -70,6 +70,23 @@ describe("blocks", () => {
     expect(getBlockBySlug("chat-response")?.useCase).toBe("chat-assistant");
   });
 
+  it("declares the three agent blocks with their patterns in order", () => {
+    expect(
+      getBlockBySlug("agent-plan-review")?.patterns.map((p) => p.id),
+    ).toEqual(["action-plan", "cost-estimate", "consent", "controls"]);
+    expect(
+      getBlockBySlug("agent-run-progress")?.patterns.map((p) => p.id),
+    ).toEqual(["stream-of-thought", "verification", "controls", "footprints"]);
+    expect(
+      getBlockBySlug("agent-memory-panel")?.patterns.map((p) => p.id),
+    ).toEqual(["memory", "data-ownership", "incognito-mode"]);
+    expect(getBlocksByUseCase("agent").map((b) => b.slug)).toEqual([
+      "agent-plan-review",
+      "agent-run-progress",
+      "agent-memory-panel",
+    ]);
+  });
+
   it("returns undefined for an unknown slug", () => {
     expect(getBlockBySlug("nope")).toBeUndefined();
   });
@@ -118,6 +135,21 @@ describe("screens", () => {
       "chat-welcome",
       "chat-response",
       "chat-composer",
+    ]);
+  });
+
+  it("declares the agent workspace screen, built from the three agent blocks", () => {
+    const screen = getScreenBySlug("agent-workspace");
+    expect(screen?.name).toBe("Agent workspace");
+    expect(screen?.useCase).toBe("agent");
+    expect(screen?.description).toBeTruthy();
+    expect(screen?.blocks).toEqual([
+      "agent-plan-review",
+      "agent-run-progress",
+      "agent-memory-panel",
+    ]);
+    expect(getScreensByUseCase("agent").map((s) => s.slug)).toEqual([
+      "agent-workspace",
     ]);
   });
 
@@ -233,7 +265,7 @@ describe("browsing blocks", () => {
     for (const useCase of visible) {
       expect(getBlocksByUseCase(useCase.id).length).toBeGreaterThan(0);
     }
-    expect(visible.map((u) => u.id)).not.toContain("research");
+    expect(visible.map((u) => u.id)).toEqual(["chat-assistant", "agent"]);
   });
 
   it("filters by block name, job and use case name", () => {
@@ -243,7 +275,9 @@ describe("browsing blocks", () => {
     expect(filterBlocks(blocks, "WITH FILES").map((b) => b.slug)).toEqual([
       "chat-composer",
     ]);
-    expect(filterBlocks(blocks, "chat assistant")).toHaveLength(blocks.length);
+    expect(filterBlocks(blocks, "chat assistant").map((b) => b.slug)).toEqual(
+      getBlocksByUseCase("chat-assistant").map((b) => b.slug),
+    );
     expect(filterBlocks(blocks, "zzz-no-match")).toEqual([]);
   });
 
@@ -290,6 +324,14 @@ describe("used in", () => {
     const screen = entries.find((e) => e.kind === "screen");
     expect(screen?.combinedWith).toContain("open-input");
     expect(screen?.combinedWith).not.toContain("citation");
+  });
+
+  it("lists both agent blocks and the workspace screen for Controls", () => {
+    expect(getUsedIn("controls").map((e) => `${e.kind}:${e.slug}`)).toEqual([
+      "block:agent-plan-review",
+      "block:agent-run-progress",
+      "screen:agent-workspace",
+    ]);
   });
 
   it("is empty for a pattern no block uses", () => {

@@ -4,6 +4,10 @@ import * as React from "react";
 
 import {
   ActionPlan as AntActionPlan,
+  AgentMemoryPanel as AntAgentMemoryPanel,
+  AgentPlanReview as AntAgentPlanReview,
+  AgentRunProgress as AntAgentRunProgress,
+  AgentWorkspace as AntAgentWorkspace,
   Attachments as AntAttachments,
   AutoFill as AntAutoFill,
   Avatar as AntAvatar,
@@ -126,10 +130,35 @@ import {
   demoWatermark,
 } from "@/data/demo-data";
 
+import { useAgentMemoryPanelDemo } from "./agent-memory-panel-demo";
+import { useAgentPlanReviewDemo } from "./agent-plan-review-demo";
+import { useAgentRunProgressDemo } from "./agent-run-progress-demo";
+import { useAgentWorkspaceDemo } from "./agent-workspace-demo";
 import { useChatAssistantDemo } from "./chat-assistant-demo";
 import { useChatComposerDemo } from "./chat-composer-demo";
 import { useChatResponseDemo } from "./chat-response-demo";
 import { useChatWelcomeDemo } from "./chat-welcome-demo";
+
+function AgentPlanReviewPreview() {
+  return <AntAgentPlanReview {...useAgentPlanReviewDemo()} />;
+}
+
+function AgentRunProgressPreview() {
+  return <AntAgentRunProgress {...useAgentRunProgressDemo()} />;
+}
+
+function AgentMemoryPanelPreview() {
+  return <AntAgentMemoryPanel {...useAgentMemoryPanelDemo()} />;
+}
+
+/** Fills a preview frame the way an app's page would. */
+function AgentWorkspacePreview() {
+  return (
+    <div style={{ height: "min(40rem, 75svh)" }}>
+      <AntAgentWorkspace {...useAgentWorkspaceDemo()} />
+    </div>
+  );
+}
 
 /** Fills a preview frame the way an app's page would. */
 function ChatAssistantPreview() {
@@ -719,4 +748,8 @@ export const antdPreviewCatalog: Record<
   "chat-response": ChatResponsePreview,
   "chat-welcome": ChatWelcomePreview,
   "chat-assistant": ChatAssistantPreview,
+  "agent-plan-review": AgentPlanReviewPreview,
+  "agent-run-progress": AgentRunProgressPreview,
+  "agent-memory-panel": AgentMemoryPanelPreview,
+  "agent-workspace": AgentWorkspacePreview,
 };

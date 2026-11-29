@@ -124,6 +124,56 @@ export const blocks: BlockMeta[] = [
       { id: "follow-up", role: "Suggests what to ask next" },
     ],
   },
+  {
+    slug: "agent-plan-review",
+    name: "Agent plan review",
+    job: "Review what the agent will do, what it costs and what it may touch, then approve",
+    useCase: "agent",
+    patterns: [
+      { id: "action-plan", role: "Lists the steps the agent plans to take" },
+      { id: "cost-estimate", role: "Shows what running the plan will cost" },
+      {
+        id: "consent",
+        role: "Asks the user to allow what the agent needs, then approves",
+      },
+      { id: "controls", role: "Switches what the agent may do while it runs" },
+    ],
+  },
+  {
+    slug: "agent-run-progress",
+    name: "Agent run progress",
+    job: "Watch a running task, check its claims and change what the agent may do",
+    useCase: "agent",
+    patterns: [
+      {
+        id: "stream-of-thought",
+        role: "Shows what the agent is thinking and doing now",
+      },
+      { id: "verification", role: "Checks the claims the agent makes" },
+      { id: "controls", role: "Lets the user change permissions mid-run" },
+      { id: "footprints", role: "Records the actions the agent has taken" },
+    ],
+  },
+  {
+    slug: "agent-memory-panel",
+    name: "Agent memory panel",
+    job: "See what the agent remembers and stores, and keep it private",
+    useCase: "agent",
+    patterns: [
+      {
+        id: "memory",
+        role: "Lists what the agent remembers and lets users edit it",
+      },
+      {
+        id: "data-ownership",
+        role: "Shows the data kept about the user, with export and delete",
+      },
+      {
+        id: "incognito-mode",
+        role: "Runs the agent without saving anything",
+      },
+    ],
+  },
 ];
 
 export const screens: ScreenMeta[] = [
@@ -134,6 +184,14 @@ export const screens: ScreenMeta[] = [
       "A conversation list, the thread and the composer in one responsive screen",
     useCase: "chat-assistant",
     blocks: ["chat-welcome", "chat-response", "chat-composer"],
+  },
+  {
+    slug: "agent-workspace",
+    name: "Agent workspace",
+    description:
+      "Review the plan, watch the run and manage memory in one responsive screen",
+    useCase: "agent",
+    blocks: ["agent-plan-review", "agent-run-progress", "agent-memory-panel"],
   },
 ];
 
