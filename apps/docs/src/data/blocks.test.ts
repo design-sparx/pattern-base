@@ -497,3 +497,15 @@ describe("used in", () => {
     });
   });
 });
+
+describe("AI SDK guide flag", () => {
+  it("is set only on the chat blocks and screens the guide covers", () => {
+    expect(blocks.filter((b) => b.aiSdkGuide).map((b) => b.slug)).toEqual([
+      "chat-composer",
+      "chat-response",
+    ]);
+    expect(screens.filter((s) => s.aiSdkGuide).map((s) => s.slug)).toEqual([
+      "chat-assistant",
+    ]);
+  });
+});

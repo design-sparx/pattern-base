@@ -29,6 +29,8 @@ export interface BlockMeta {
   useCase: string;
   /** Ordered as they appear in the block. */
   patterns: BlockPattern[];
+  /** True when the AI SDK guide covers this block (chat composer and response). */
+  aiSdkGuide?: boolean;
 }
 
 export interface ScreenMeta {
@@ -41,6 +43,8 @@ export interface ScreenMeta {
   useCase: string;
   /** Slugs of the blocks the screen is built from, in the order they appear. */
   blocks: string[];
+  /** True when the AI SDK guide covers this screen's blocks. */
+  aiSdkGuide?: boolean;
 }
 
 export const useCases: UseCase[] = [
@@ -91,6 +95,7 @@ export const blocks: BlockMeta[] = [
   },
   {
     slug: "chat-composer",
+    aiSdkGuide: true,
     name: "Chat composer",
     job: "Write a prompt with files, a mode and a model, and send it",
     useCase: "chat-assistant",
@@ -110,6 +115,7 @@ export const blocks: BlockMeta[] = [
   },
   {
     slug: "chat-response",
+    aiSdkGuide: true,
     name: "Chat response",
     job: "Show one assistant answer with its reasoning, sources and next steps",
     useCase: "chat-assistant",
@@ -306,6 +312,7 @@ export const blocks: BlockMeta[] = [
 export const screens: ScreenMeta[] = [
   {
     slug: "chat-assistant",
+    aiSdkGuide: true,
     name: "Chat assistant",
     description:
       "A conversation list, the thread and the composer in one responsive screen",
