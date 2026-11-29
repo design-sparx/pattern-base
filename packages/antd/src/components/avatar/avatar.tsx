@@ -12,6 +12,8 @@ import type { AvatarProps } from "@patternbase/core";
 
 const { Text } = Typography;
 
+type AvatarPartProps = Readonly<Omit<AvatarProps, "variant">>;
+
 const statusColorMap = {
   online: "green",
   idle: "gold",
@@ -33,71 +35,38 @@ function getInitials(name: string) {
     .toUpperCase();
 }
 
-export function Avatar({
+/** Shared avatar image with status dot; unexported so each part works when copied alone. */
+function AvatarVisual({
   name,
-  persona,
   imageUrl,
-  badgeLabel,
   status = "online",
   size = "medium",
-  variant = "inline",
-  onSelect,
-}: Readonly<AvatarProps>) {
-  const avatarNode = (
+}: Pick<AvatarPartProps, "name" | "imageUrl" | "status" | "size">) {
+  return (
     <Badge dot color={statusColorMap[status]}>
       <AntAvatar src={imageUrl} size={sizeMap[size]}>
         {getInitials(name)}
       </AntAvatar>
     </Badge>
   );
+}
 
-  if (variant === "compact") {
-    return (
-      <Space size={8}>
-        {avatarNode}
-        <Space direction="vertical" size={0}>
-          <Text strong style={{ lineHeight: 1.1 }}>
-            {name}
-          </Text>
-          {persona ? (
-            <Text type="secondary" style={{ fontSize: 12 }}>
-              {persona}
-            </Text>
-          ) : null}
-        </Space>
-        {badgeLabel ? <Tag>{badgeLabel}</Tag> : null}
-      </Space>
-    );
-  }
-
-  if (variant === "card") {
-    return (
-      <Card size="small">
-        <Space direction="vertical" size={10} style={{ width: "100%" }}>
-          <Space size={10}>
-            {avatarNode}
-            <Space direction="vertical" size={0}>
-              <Text strong>{name}</Text>
-              {persona ? <Text type="secondary">{persona}</Text> : null}
-            </Space>
-          </Space>
-          <Space>
-            {badgeLabel ? <Tag>{badgeLabel}</Tag> : null}
-            <Tag color={statusColorMap[status]}>{status}</Tag>
-            {onSelect ? (
-              <Button size="small" variant="link" onClick={onSelect}>
-                View profile
-              </Button>
-            ) : null}
-          </Space>
-        </Space>
-      </Card>
-    );
-  }
-
+export function AvatarInline({
+  name,
+  persona,
+  imageUrl,
+  badgeLabel,
+  status,
+  size,
+}: AvatarPartProps) {
   return (
     <Space size={8}>
-      {avatarNode}
+      <AvatarVisual
+        name={name}
+        imageUrl={imageUrl}
+        status={status}
+        size={size}
+      />
       <Space direction="vertical" size={0}>
         <Text>{name}</Text>
         {persona ? (
@@ -109,4 +78,82 @@ export function Avatar({
       {badgeLabel ? <Tag>{badgeLabel}</Tag> : null}
     </Space>
   );
+}
+
+export function AvatarCompact({
+  name,
+  persona,
+  imageUrl,
+  badgeLabel,
+  status,
+  size,
+}: AvatarPartProps) {
+  return (
+    <Space size={8}>
+      <AvatarVisual
+        name={name}
+        imageUrl={imageUrl}
+        status={status}
+        size={size}
+      />
+      <Space direction="vertical" size={0}>
+        <Text strong style={{ lineHeight: 1.1 }}>
+          {name}
+        </Text>
+        {persona ? (
+          <Text type="secondary" style={{ fontSize: 12 }}>
+            {persona}
+          </Text>
+        ) : null}
+      </Space>
+      {badgeLabel ? <Tag>{badgeLabel}</Tag> : null}
+    </Space>
+  );
+}
+
+export function AvatarCard({
+  name,
+  persona,
+  imageUrl,
+  badgeLabel,
+  status = "online",
+  size,
+  onSelect,
+}: AvatarPartProps) {
+  return (
+    <Card size="small">
+      <Space direction="vertical" size={10} style={{ width: "100%" }}>
+        <Space size={10}>
+          <AvatarVisual
+            name={name}
+            imageUrl={imageUrl}
+            status={status}
+            size={size}
+          />
+          <Space direction="vertical" size={0}>
+            <Text strong>{name}</Text>
+            {persona ? <Text type="secondary">{persona}</Text> : null}
+          </Space>
+        </Space>
+        <Space>
+          {badgeLabel ? <Tag>{badgeLabel}</Tag> : null}
+          <Tag color={statusColorMap[status]}>{status}</Tag>
+          {onSelect ? (
+            <Button size="small" variant="link" onClick={onSelect}>
+              View profile
+            </Button>
+          ) : null}
+        </Space>
+      </Space>
+    </Card>
+  );
+}
+
+export function Avatar({
+  variant = "inline",
+  ...props
+}: Readonly<AvatarProps>) {
+  if (variant === "compact") return <AvatarCompact {...props} />;
+  if (variant === "card") return <AvatarCard {...props} />;
+  return <AvatarInline {...props} />;
 }

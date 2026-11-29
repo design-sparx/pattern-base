@@ -1,12 +1,22 @@
 export { ActionPlan } from "./components/action-plan";
 export { Attachments } from "./components/attachments";
 export { AutoFill } from "./components/auto-fill";
-export { Avatar } from "./components/avatar";
+export {
+  Avatar,
+  AvatarCard,
+  AvatarCompact,
+  AvatarInline,
+} from "./components/avatar";
 export { Branches, BranchesList, BranchesTree } from "./components/branches";
 export { Caveat } from "./components/caveat";
 export { ChainedAction } from "./components/chained-action";
 export { Citation, CitationsList, InlineCitation } from "./components/citation";
-export { Color } from "./components/color";
+export {
+  Color,
+  ColorCard,
+  ColorChips,
+  ColorSwatches,
+} from "./components/color";
 export { Connectors } from "./components/connectors";
 export {
   Consent,
@@ -16,7 +26,11 @@ export {
 } from "./components/consent";
 export { Controls } from "./components/controls";
 export { CostEstimate } from "./components/cost-estimate";
-export { DataOwnership } from "./components/data-ownership";
+export {
+  DataOwnership,
+  DataOwnershipList,
+  DataOwnershipTable,
+} from "./components/data-ownership";
 export { Describe, DescribeInline, DescribePanel } from "./components/describe";
 export {
   Disclosure,
