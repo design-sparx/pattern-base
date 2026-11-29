@@ -185,11 +185,22 @@ describe("blocks", () => {
 
   it("keeps the Mantine dropzone styles note when a block uses attachments", () => {
     expect(
-      installNotes("chat-composer", "mantine", ["attachments"]).join(" "),
+      installNotes("chat-composer", "mantine", "block", ["attachments"]).join(
+        " ",
+      ),
     ).toContain("@mantine/dropzone/styles.css");
     expect(
-      installNotes("chat-composer", "mantine", ["modes"]).join(" "),
+      installNotes("chat-composer", "mantine", "block", ["modes"]).join(" "),
     ).not.toContain("dropzone");
+  });
+
+  it("pluralises the count of patterns a shadcn block installs", () => {
+    const note = (patterns: string[]) =>
+      installNotes("chat-composer", "shadcn", "block", patterns).join(" ");
+    expect(note(["modes"])).toContain("The 1 pattern it uses is");
+    expect(note(["modes", "attachments"])).toContain(
+      "The 2 patterns it uses are",
+    );
   });
 
   it("never shows the shadcn CLI to a Mantine or antd block user", () => {
@@ -202,7 +213,7 @@ describe("blocks", () => {
       const shown = [
         install.dependencyCommand,
         install.folder,
-        ...installNotes("chat-composer", lib, ["attachments"]),
+        ...installNotes("chat-composer", lib, "block", ["attachments"]),
       ].join("\n");
       expect(shown).not.toMatch(/shadcn/i);
     }
@@ -231,19 +242,16 @@ describe("screens", () => {
   });
 
   it("tells a shadcn user the blocks and their patterns come with it", () => {
-    const note = installNotes(
-      "chat-assistant",
-      "shadcn",
-      ["attachments"],
-      "screen",
-    ).join(" ");
+    const note = installNotes("chat-assistant", "shadcn", "screen", [
+      "attachments",
+    ]).join(" ");
     expect(note).toContain("components/patternbase/screens/chat-assistant/");
     expect(note).toMatch(/blocks/);
   });
 
   it("keeps the Mantine dropzone styles note when a screen's blocks use attachments", () => {
     expect(
-      installNotes("chat-assistant", "mantine", ["attachments"], "screen").join(
+      installNotes("chat-assistant", "mantine", "screen", ["attachments"]).join(
         " ",
       ),
     ).toContain("@mantine/dropzone/styles.css");
@@ -259,7 +267,7 @@ describe("screens", () => {
       const shown = [
         install.dependencyCommand,
         install.folder,
-        ...installNotes("chat-assistant", lib, ["attachments"], "screen"),
+        ...installNotes("chat-assistant", lib, "screen", ["attachments"]),
       ].join("\n");
       expect(shown).not.toMatch(/shadcn/i);
     }

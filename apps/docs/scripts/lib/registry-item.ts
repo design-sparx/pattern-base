@@ -1,6 +1,9 @@
 import * as ts from "typescript";
 
-import { REGISTRY_BASE_URL } from "../../src/lib/install-commands";
+import {
+  type ItemKind,
+  REGISTRY_BASE_URL,
+} from "../../src/lib/install-commands";
 import {
   readCoreTypesSource,
   readImplementationSource,
@@ -51,8 +54,6 @@ export type RegistryItemRequest =
   | PatternItemRequest
   | BlockItemRequest
   | ScreenItemRequest;
-
-export type ItemKind = "pattern" | "block" | "screen";
 
 export function isBlockRequest(
   request: RegistryItemRequest,

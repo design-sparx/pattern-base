@@ -35,10 +35,10 @@ export function InstallPanel({
   const notes = installNotes(
     patternId,
     framework,
+    kind,
     composition?.kind === "block"
       ? composition.patterns.map((p) => p.id)
       : composition?.patternIds,
-    kind,
   );
 
   if (usesShadcnCli(framework)) {

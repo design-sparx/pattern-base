@@ -95,16 +95,15 @@ export function copyPasteUpdateGuidance(
 }
 
 /**
- * Setup notes shown under the install steps: host-app setup. Passing
- * `usedPatterns` (the patterns a block imports, or all those of a screen's
- * blocks) makes these a block's or screen's notes; `kind` says which and
- * defaults to a block.
+ * Setup notes shown under the install steps: host-app setup for the `kind`
+ * of item being installed. `usedPatterns` is the patterns a block imports, or
+ * all those of a screen's blocks.
  */
 export function installNotes(
   slug: string,
   uiLibrary: Framework,
+  kind: ItemKind = "pattern",
   usedPatterns: readonly string[] = [],
-  kind: ItemKind = usedPatterns.length > 0 ? "block" : "pattern",
 ) {
   if (uiLibrary === "shadcn") {
     if (kind === "screen") {
@@ -112,9 +111,10 @@ export function installNotes(
         `Files land in components/patternbase/screens/${slug}/ (per your components.json). The blocks it is built from are installed too, with their patterns, reusing any you already have.`,
       ];
     }
+    const count = usedPatterns.length;
     return kind === "block"
       ? [
-          `Files land in components/patternbase/blocks/${slug}/ (per your components.json). The ${String(usedPatterns.length)} patterns it uses are installed too, reusing any you already have.`,
+          `Files land in components/patternbase/blocks/${slug}/ (per your components.json). The ${String(count)} ${count === 1 ? "pattern it uses is" : "patterns it uses are"} installed too, reusing any you already have.`,
         ]
       : [
           `Files land in components/patternbase/${slug}/ (per your components.json) and the shadcn primitives it needs are added too.`,
