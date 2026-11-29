@@ -5,6 +5,7 @@ import {
   getBlockBySlug,
   getBlocksByUseCase,
   getBlocksUsingPattern,
+  getUsedIn,
   getVisibleUseCases,
   filterBlocks,
   getUseCaseById,
@@ -107,5 +108,108 @@ describe("browsing blocks", () => {
 
   it("returns every block for an empty query", () => {
     expect(filterBlocks(blocks, "  ")).toEqual(blocks);
+  });
+});
+
+describe("used in", () => {
+  it("lists the chat composer for each of its five patterns, with the others it is combined with", () => {
+    for (const id of [
+      "open-input",
+      "attachments",
+      "modes",
+      "model-management",
+      "prompt-enhancer",
+    ]) {
+      const entries = getUsedIn(id);
+      expect(entries, id).toHaveLength(1);
+      expect(entries[0]).toMatchObject({
+        kind: "block",
+        slug: "chat-composer",
+        name: "Chat composer",
+        useCase: "chat-assistant",
+      });
+      expect(entries[0]?.combinedWith, id).toEqual(
+        [
+          "open-input",
+          "attachments",
+          "modes",
+          "model-management",
+          "prompt-enhancer",
+        ].filter((p) => p !== id),
+      );
+    }
+  });
+
+  it("is empty for a pattern no block uses", () => {
+    expect(getUsedIn("watermark")).toEqual([]);
+  });
+
+  describe("with screens declared", () => {
+    const fixtureBlocks = [
+      {
+        slug: "b-one",
+        name: "B one",
+        job: "j",
+        useCase: "chat-assistant",
+        patterns: [
+          { id: "a", role: "r" },
+          { id: "b", role: "r" },
+        ],
+      },
+      {
+        slug: "b-two",
+        name: "B two",
+        job: "j",
+        useCase: "chat-assistant",
+        patterns: [
+          { id: "b", role: "r" },
+          { id: "c", role: "r" },
+        ],
+      },
+      {
+        slug: "b-other",
+        name: "B other",
+        job: "j",
+        useCase: "agent",
+        patterns: [{ id: "d", role: "r" }],
+      },
+    ];
+    const fixtureScreens = [
+      {
+        slug: "s-chat",
+        name: "S chat",
+        useCase: "chat-assistant",
+        blocks: ["b-one", "b-two"],
+      },
+      {
+        slug: "s-agent",
+        name: "S agent",
+        useCase: "agent",
+        blocks: ["b-other"],
+      },
+    ];
+    const source = { blocks: fixtureBlocks, screens: fixtureScreens };
+
+    it("returns the blocks and the screens that contain them, once each", () => {
+      const entries = getUsedIn("b", source);
+      expect(entries.map((e) => `${e.kind}:${e.slug}`)).toEqual([
+        "block:b-one",
+        "block:b-two",
+        "screen:s-chat",
+      ]);
+    });
+
+    it("combines a screen with the other patterns of its blocks", () => {
+      const screen = getUsedIn("a", source).find((e) => e.kind === "screen");
+      expect(screen?.combinedWith).toEqual(["b", "c"]);
+    });
+
+    it("omits screens whose blocks do not use the pattern", () => {
+      expect(getUsedIn("d", source).map((e) => e.slug)).toEqual([
+        "b-other",
+        "s-agent",
+      ]);
+      expect(getUsedIn("zzz", source)).toEqual([]);
+    });
   });
 });

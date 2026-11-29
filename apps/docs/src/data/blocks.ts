@@ -31,6 +31,16 @@ export interface BlockMeta {
   patterns: BlockPattern[];
 }
 
+export interface ScreenMeta {
+  /** Install name stem and URL segment: `/screens/<slug>`, `<slug>-<ui library>`. */
+  slug: string;
+  name: string;
+  /** A use case id. */
+  useCase: string;
+  /** Slugs of the blocks the screen is built from. */
+  blocks: string[];
+}
+
 export const useCases: UseCase[] = [
   {
     id: "chat-assistant",
@@ -80,6 +90,9 @@ export const blocks: BlockMeta[] = [
   },
 ];
 
+/** No screen is declared yet; they arrive with the Chat assistant screen. */
+export const screens: ScreenMeta[] = [];
+
 export function getUseCaseById(id: string): UseCase | undefined {
   return useCases.find((u) => u.id === id);
 }
@@ -114,7 +127,64 @@ export function filterBlocks(
   );
 }
 
-/** "Used in": the blocks that import a pattern. */
-export function getBlocksUsingPattern(patternId: string): BlockMeta[] {
-  return blocks.filter((b) => b.patterns.some((p) => p.id === patternId));
+/** The blocks that import a pattern. */
+export function getBlocksUsingPattern(
+  patternId: string,
+  source: { blocks: BlockMeta[] } = { blocks },
+): BlockMeta[] {
+  return source.blocks.filter((b) =>
+    b.patterns.some((p) => p.id === patternId),
+  );
+}
+
+/** A block or screen a pattern appears in, as a "Used in" card needs it. */
+export interface UsedInEntry {
+  kind: "block" | "screen";
+  slug: string;
+  name: string;
+  useCase: string;
+  /**
+   * Ids of the other patterns it brings together with this one (for a
+   * screen, those of all its blocks).
+   */
+  combinedWith: string[];
+}
+
+/**
+ * Where a pattern is used: the blocks that import it, then the screens that
+ * contain those blocks. Empty when nothing uses the pattern.
+ */
+export function getUsedIn(
+  patternId: string,
+  source: { blocks: BlockMeta[]; screens: ScreenMeta[] } = {
+    blocks,
+    screens,
+  },
+): UsedInEntry[] {
+  const withoutSelf = (ids: string[]) => [
+    ...new Set(ids.filter((id) => id !== patternId)),
+  ];
+  const usingBlocks = getBlocksUsingPattern(patternId, source);
+  const blockEntries = usingBlocks.map((b) => ({
+    kind: "block" as const,
+    slug: b.slug,
+    name: b.name,
+    useCase: b.useCase,
+    combinedWith: withoutSelf(b.patterns.map((p) => p.id)),
+  }));
+  const usingSlugs = new Set(usingBlocks.map((b) => b.slug));
+  const screenEntries = source.screens
+    .filter((s) => s.blocks.some((slug) => usingSlugs.has(slug)))
+    .map((s) => ({
+      kind: "screen" as const,
+      slug: s.slug,
+      name: s.name,
+      useCase: s.useCase,
+      combinedWith: withoutSelf(
+        source.blocks
+          .filter((b) => s.blocks.includes(b.slug))
+          .flatMap((b) => b.patterns.map((p) => p.id)),
+      ),
+    }));
+  return [...blockEntries, ...screenEntries];
 }
