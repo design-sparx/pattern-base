@@ -48,7 +48,7 @@ export function PublicHeader() {
             className="text-foreground/80 bg-input/50 hover:bg-input/70 justify-start gap-2 px-2.5"
           >
             <IconSearch className="size-4" />
-            <span className="hidden sm:inline">Search</span>
+            <span className="hidden sm:inline">Search patterns...</span>
             <KbdGroup className="hidden sm:inline-flex">
               <Kbd>Ctrl</Kbd>
               <Kbd>K</Kbd>

@@ -68,9 +68,6 @@ function ShellContent({ children }: Readonly<{ children: ReactNode }>) {
                 <Link href="/" aria-label="PatternBase home">
                   <LogoMark size={22} />
                   <span className="font-semibold">PatternBase</span>
-                  <span className="text-muted-foreground ml-auto font-mono text-xs">
-                    v0.1.0
-                  </span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
