@@ -22,7 +22,9 @@ function renderDetailValue(detail: DescribeDetail) {
   return <span className="text-xs">{detail.value}</span>;
 }
 
-export function Describe({
+type DescribePartProps = Omit<DescribeProps, "variant">;
+
+function DescribeBody({
   output,
   details,
   inferredPrompt,
@@ -31,9 +33,8 @@ export function Describe({
   onReuse,
   onCopy,
   title = "Description",
-  variant = "panel",
-}: DescribeProps) {
-  const inner = (
+}: DescribePartProps) {
+  return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2">
         <span className="text-sm font-semibold">{title}</span>
@@ -111,14 +112,27 @@ export function Describe({
       ) : null}
     </div>
   );
+}
 
-  if (variant === "inline") {
-    return <div className="flex flex-col gap-3">{inner}</div>;
-  }
-
+export function DescribePanel(props: DescribePartProps) {
   return (
     <Card>
-      <CardContent className="p-4">{inner}</CardContent>
+      <CardContent className="p-4">
+        <DescribeBody {...props} />
+      </CardContent>
     </Card>
   );
+}
+
+export function DescribeInline(props: DescribePartProps) {
+  return (
+    <div className="flex flex-col gap-3">
+      <DescribeBody {...props} />
+    </div>
+  );
+}
+
+export function Describe({ variant = "panel", ...props }: DescribeProps) {
+  if (variant === "inline") return <DescribeInline {...props} />;
+  return <DescribePanel {...props} />;
 }

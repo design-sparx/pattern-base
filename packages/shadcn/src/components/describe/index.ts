@@ -1,1 +1,1 @@
-export { Describe } from "./describe";
+export { Describe, DescribeInline, DescribePanel } from "./describe";

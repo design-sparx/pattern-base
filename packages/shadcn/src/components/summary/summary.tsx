@@ -14,7 +14,9 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
-export function Summary({
+type SummaryPartProps = Omit<SummaryProps, "variant">;
+
+function SummaryBody({
   content,
   originalLength,
   summaryLength,
@@ -23,11 +25,11 @@ export function Summary({
   onExpand,
   isGenerating = false,
   title = "Summary",
-  variant = "card",
-}: SummaryProps) {
+  collapsible = false,
+}: SummaryPartProps & { collapsible?: boolean }) {
   const [collapsed, setCollapsed] = useState(true);
 
-  const inner = (
+  return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
@@ -98,7 +100,7 @@ export function Summary({
               <TooltipContent>Expand</TooltipContent>
             </Tooltip>
           ) : null}
-          {variant === "collapsible" ? (
+          {collapsible ? (
             <Button
               size="icon"
               variant="ghost"
@@ -117,7 +119,7 @@ export function Summary({
         </div>
       </div>
 
-      {variant === "collapsible" ? (
+      {collapsible ? (
         <Collapsible open={!collapsed}>
           <CollapsibleContent>
             <p className="text-sm">{content}</p>
@@ -128,20 +130,44 @@ export function Summary({
       )}
     </div>
   );
+}
 
-  if (variant === "inline") {
-    return (
-      <TooltipProvider>
-        <div className="flex flex-col gap-2">{inner}</div>
-      </TooltipProvider>
-    );
-  }
-
+export function SummaryCard(props: SummaryPartProps) {
   return (
     <TooltipProvider>
       <Card>
-        <CardContent className="flex flex-col gap-2 p-4">{inner}</CardContent>
+        <CardContent className="flex flex-col gap-2 p-4">
+          <SummaryBody {...props} />
+        </CardContent>
       </Card>
     </TooltipProvider>
   );
+}
+
+export function SummaryInline(props: SummaryPartProps) {
+  return (
+    <TooltipProvider>
+      <div className="flex flex-col gap-2">
+        <SummaryBody {...props} />
+      </div>
+    </TooltipProvider>
+  );
+}
+
+export function SummaryCollapsible(props: SummaryPartProps) {
+  return (
+    <TooltipProvider>
+      <Card>
+        <CardContent className="flex flex-col gap-2 p-4">
+          <SummaryBody {...props} collapsible />
+        </CardContent>
+      </Card>
+    </TooltipProvider>
+  );
+}
+
+export function Summary({ variant = "card", ...props }: SummaryProps) {
+  if (variant === "inline") return <SummaryInline {...props} />;
+  if (variant === "collapsible") return <SummaryCollapsible {...props} />;
+  return <SummaryCard {...props} />;
 }
