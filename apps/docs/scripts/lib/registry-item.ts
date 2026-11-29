@@ -1,5 +1,6 @@
 import * as ts from "typescript";
 
+import { REGISTRY_BASE_URL } from "../../src/lib/install-commands";
 import {
   readCoreTypesSource,
   readImplementationSource,
@@ -27,36 +28,67 @@ export interface RegistryItem {
   files: RegistryItemFile[];
 }
 
-export interface RegistryItemRequest {
+export interface PatternItemRequest {
   patternId: string;
   uiLibrary: UiLibrary;
 }
 
+export interface BlockItemRequest {
+  blockSlug: string;
+  /** The pattern ids the block declares. Must equal what it imports. */
+  patterns: readonly string[];
+  uiLibrary: UiLibrary;
+}
+
+export type RegistryItemRequest = PatternItemRequest | BlockItemRequest;
+
+export function isBlockRequest(
+  request: RegistryItemRequest,
+): request is BlockItemRequest {
+  return "blockSlug" in request;
+}
+
 const CORE_MODULE = "@patternbase/core";
 const SHADCN_PRIMITIVE = /^@\/components\/ui\/([^/]+)$/;
+/** `../../<pattern>/<pattern>`: how a block imports a pattern. */
+const PATTERN_IMPORT = /^\.\.\/\.\.\/([^/]+)\/\1$/;
 /** Provided by the target app, never declared as a dependency. */
 const PROVIDED_MODULES = new Set(["react", "react-dom", "@/lib/utils"]);
 
-export function itemName({ patternId, uiLibrary }: RegistryItemRequest) {
-  return `${patternId}-${uiLibrary}`;
+/** The pattern id or block slug the request is for. */
+export function requestSlug(request: RegistryItemRequest): string {
+  return isBlockRequest(request) ? request.blockSlug : request.patternId;
+}
+
+export function itemName(request: RegistryItemRequest) {
+  return `${requestSlug(request)}-${request.uiLibrary}`;
 }
 
 /** Builds the single registry item for one implementation. */
 export function buildRegistryItem(request: RegistryItemRequest): RegistryItem {
-  const { patternId, uiLibrary } = request;
-  const source = readImplementationSource(uiLibrary, patternId);
+  const { uiLibrary } = request;
+  const slug = requestSlug(request);
+  const isBlock = isBlockRequest(request);
+  const source = readImplementationSource(
+    uiLibrary,
+    slug,
+    isBlock ? "block" : "pattern",
+  );
   const analysis = analyzeImports(source);
+  if (isBlock) assertDeclaredPatterns(request, analysis.patterns);
 
   const implementation = `"use client";\n\n${rewriteCoreImports(source, analysis)}`;
   const types = sliceTypes(readCoreTypesSource(), analysis.coreTypeNames);
 
-  const dir = `registry/${uiLibrary}/${patternId}`;
+  // Staged next to the install layout, so a block's relative pattern imports
+  // resolve between staged items as they do in the user's app.
+  const folder = isBlock ? `blocks/${slug}` : slug;
   const files: RegistryItemFile[] = [
-    { name: `${patternId}.tsx`, content: implementation },
+    { name: `${slug}.tsx`, content: implementation },
     { name: "types.ts", content: types },
   ].map(({ name, content }) => ({
-    path: `${dir}/${name}`,
-    ...fileKind(uiLibrary, patternId, name),
+    path: `registry/${uiLibrary}/${folder}/${name}`,
+    ...fileKind(uiLibrary, `${folder}/${name}`),
     content,
   }));
 
@@ -64,13 +96,19 @@ export function buildRegistryItem(request: RegistryItemRequest): RegistryItem {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     name: itemName(request),
     type: uiLibrary === "shadcn" ? "registry:component" : "registry:item",
-    title: `${patternId} (${uiLibrary})`,
-    description: `${patternId} pattern for ${uiLibrary}.`,
+    title: `${slug} (${uiLibrary})`,
+    description: `${slug} ${isBlock ? "block" : "pattern"} for ${uiLibrary}.`,
     dependencies: npmDependencies(uiLibrary, analysis.packages),
     files,
   };
-  if (uiLibrary === "shadcn" && analysis.primitives.length > 0) {
-    item.registryDependencies = analysis.primitives;
+  if (uiLibrary === "shadcn") {
+    const registryDependencies = [
+      ...analysis.primitives,
+      ...(isBlock ? request.patterns.map(patternItemUrl) : []),
+    ];
+    if (registryDependencies.length > 0) {
+      item.registryDependencies = registryDependencies;
+    }
   }
   return item;
 }
@@ -82,19 +120,47 @@ export function buildRegistryItem(request: RegistryItemRequest): RegistryItem {
  */
 function fileKind(
   uiLibrary: UiLibrary,
-  patternId: string,
-  fileName: string,
+  /** Path under `components/patternbase/`: `<pattern>/<file>` or `blocks/<slug>/<file>`. */
+  installPath: string,
 ): Pick<RegistryItemFile, "type" | "target"> {
   if (uiLibrary === "shadcn") {
     return {
       type: "registry:component",
-      target: `components/patternbase/${patternId}/${fileName}`,
+      target: `components/patternbase/${installPath}`,
     };
   }
   return {
     type: "registry:file",
-    target: `~/src/components/patternbase/${patternId}/${fileName}`,
+    target: `~/src/components/patternbase/${installPath}`,
   };
+}
+
+/** A pattern's shadcn item, by the same URL the install command uses. */
+function patternItemUrl(patternId: string): string {
+  return `${REGISTRY_BASE_URL}/r/${patternId}-shadcn.json`;
+}
+
+/** The "patterns used" a block declares must equal what its source imports. */
+function assertDeclaredPatterns(
+  { blockSlug, uiLibrary, patterns }: BlockItemRequest,
+  imported: string[],
+): void {
+  const missing = patterns.filter((id) => !imported.includes(id));
+  const undeclared = imported.filter((id) => !patterns.includes(id));
+  if (missing.length === 0 && undeclared.length === 0) return;
+  throw new Error(
+    [
+      `Block ${blockSlug} (${uiLibrary}) declares patterns that do not match its imports:`,
+      missing.length > 0
+        ? `  declared but not imported: ${missing.join(", ")}`
+        : "",
+      undeclared.length > 0
+        ? `  imported but not declared: ${undeclared.join(", ")}`
+        : "",
+    ]
+      .filter(Boolean)
+      .join("\n"),
+  );
 }
 
 interface ImportAnalysis {
@@ -103,6 +169,8 @@ interface ImportAnalysis {
   coreSpecifiers: { start: number; end: number }[];
   primitives: string[];
   packages: string[];
+  /** Pattern ids imported as `../../<pattern>/<pattern>` (blocks only). */
+  patterns: string[];
 }
 
 function analyzeImports(source: string): ImportAnalysis {
@@ -118,6 +186,7 @@ function analyzeImports(source: string): ImportAnalysis {
     coreSpecifiers: [],
     primitives: [],
     packages: [],
+    patterns: [],
   };
   const addUnique = (list: string[], value: string) => {
     if (!list.includes(value)) list.push(value);
@@ -141,6 +210,9 @@ function analyzeImports(source: string): ImportAnalysis {
       });
     } else if ((primitive = SHADCN_PRIMITIVE.exec(specifier))) {
       addUnique(analysis.primitives, primitive[1]);
+    } else if ((primitive = PATTERN_IMPORT.exec(specifier))) {
+      // A variant part is a named export of its pattern's file: it counts as the pattern.
+      addUnique(analysis.patterns, primitive[1]);
     } else if (!specifier.startsWith(".") && !PROVIDED_MODULES.has(specifier)) {
       if (specifier.startsWith("@/")) {
         throw new Error(`Unsupported app alias import: ${specifier}`);
