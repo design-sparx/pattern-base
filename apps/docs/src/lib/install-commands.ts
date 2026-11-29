@@ -57,18 +57,28 @@ export function copyAllText(files: ShownSource["files"]) {
   return files.map((file) => `// ${file.name}\n${file.content}`).join("\n");
 }
 
+export type ItemKind = "pattern" | "block" | "screen";
+
+/** Where an item installs, under `components/patternbase/`. */
+const INSTALL_SUBFOLDER: Record<ItemKind, string> = {
+  pattern: "",
+  block: "blocks/",
+  screen: "screens/",
+};
+
 /**
  * What the Install tab shows antd and Mantine users: no CLI, just copy.
- * A block installs next to the patterns, under `blocks/<slug>/`.
+ * A block installs next to the patterns, under `blocks/<slug>/`, and a screen
+ * under `screens/<slug>/`.
  */
 export function copyPasteInstall(
   slug: string,
   shown: ShownSource,
-  kind: "pattern" | "block" = "pattern",
+  kind: ItemKind = "pattern",
 ) {
   return {
     dependencyCommand: dependencyInstallCommand(shown.dependencies),
-    folder: `src/components/patternbase/${kind === "block" ? "blocks/" : ""}${slug}/`,
+    folder: `src/components/patternbase/${INSTALL_SUBFOLDER[kind]}${slug}/`,
     copyAll: copyAllText(shown.files),
   };
 }
@@ -77,21 +87,32 @@ export function copyPasteInstall(
  * How antd and Mantine users pick up a change: read Recent changes, compare the
  * Source tab with their copy, re-copy what changed.
  */
-export function copyPasteUpdateGuidance(patternId: string) {
-  return `Read Recent changes above. If a change matters to you, compare the files in the Source tab with your copy in src/components/patternbase/${patternId}/ and copy over the files that changed. Copying replaces a file, so commit your own edits first.`;
+export function copyPasteUpdateGuidance(
+  slug: string,
+  kind: ItemKind = "pattern",
+) {
+  return `Read Recent changes above. If a change matters to you, compare the files in the Source tab with your copy in src/components/patternbase/${INSTALL_SUBFOLDER[kind]}${slug}/ and copy over the files that changed. Copying replaces a file, so commit your own edits first.`;
 }
 
 /**
  * Setup notes shown under the install steps: host-app setup. Passing
- * `usedPatterns` (the patterns a block imports) makes these a block's notes.
+ * `usedPatterns` (the patterns a block imports, or all those of a screen's
+ * blocks) makes these a block's or screen's notes; `kind` says which and
+ * defaults to a block.
  */
 export function installNotes(
   slug: string,
   uiLibrary: Framework,
   usedPatterns: readonly string[] = [],
+  kind: ItemKind = usedPatterns.length > 0 ? "block" : "pattern",
 ) {
   if (uiLibrary === "shadcn") {
-    return usedPatterns.length > 0
+    if (kind === "screen") {
+      return [
+        `Files land in components/patternbase/screens/${slug}/ (per your components.json). The blocks it is built from are installed too, with their patterns, reusing any you already have.`,
+      ];
+    }
+    return kind === "block"
       ? [
           `Files land in components/patternbase/blocks/${slug}/ (per your components.json). The ${String(usedPatterns.length)} patterns it uses are installed too, reusing any you already have.`,
         ]

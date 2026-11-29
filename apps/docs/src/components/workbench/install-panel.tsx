@@ -1,9 +1,9 @@
-import { InstallCommand } from "@/components/preview/install-command";
 import { CopyButton } from "@/components/preview/copy-button";
+import { InstallCommand } from "@/components/preview/install-command";
 import {
-  type UsedPattern,
-  UsedPatternLinks,
-} from "@/components/workbench/used-patterns";
+  type Composition,
+  UsedItemLinks,
+} from "@/components/workbench/used-items";
 import {
   copyPasteInstall,
   installCommand,
@@ -13,7 +13,7 @@ import {
 import type { Framework } from "@/lib/workbench-params";
 
 interface InstallPanelProps {
-  /** The pattern id or block slug. */
+  /** The pattern id, block slug or screen slug. */
   patternId: string;
   framework: Framework;
   /** The registry item's files and npm dependencies for this UI library. */
@@ -21,21 +21,24 @@ interface InstallPanelProps {
     files: readonly { name: string; content: string }[];
     dependencies: readonly string[];
   };
-  /** Set for a block: the patterns it imports, which it needs installed too. */
-  usedPatterns?: readonly UsedPattern[];
+  /** Set for a block or screen: what it imports, which it needs installed too. */
+  composition?: Composition;
 }
 
 export function InstallPanel({
   patternId,
   framework,
   shown,
-  usedPatterns,
+  composition,
 }: Readonly<InstallPanelProps>) {
-  const isBlock = usedPatterns !== undefined;
+  const kind = composition?.kind ?? "pattern";
   const notes = installNotes(
     patternId,
     framework,
-    usedPatterns?.map((p) => p.id),
+    composition?.kind === "block"
+      ? composition.patterns.map((p) => p.id)
+      : composition?.patternIds,
+    kind,
   );
 
   if (usesShadcnCli(framework)) {
@@ -50,7 +53,7 @@ export function InstallPanel({
   const { dependencyCommand, folder, copyAll } = copyPasteInstall(
     patternId,
     shown,
-    isBlock ? "block" : "pattern",
+    kind,
   );
   return (
     <div className="flex flex-col gap-3 p-4">
@@ -58,14 +61,12 @@ export function InstallPanel({
         {dependencyCommand ? (
           <li>
             <div className="flex flex-col gap-2">
-              <span>
-                Install the packages this {isBlock ? "block" : "pattern"} needs.
-              </span>
+              <span>Install the packages this {kind} needs.</span>
               <InstallCommand command={dependencyCommand} />
             </div>
           </li>
         ) : null}
-        {isBlock ? (
+        {composition?.kind === "block" ? (
           <li>
             <div className="flex flex-col gap-2">
               <span>
@@ -76,8 +77,28 @@ export function InstallPanel({
                 </code>
                 .
               </span>
-              <UsedPatternLinks
-                patterns={usedPatterns}
+              <UsedItemLinks
+                items={composition.patterns}
+                framework={framework}
+                tab="source"
+              />
+            </div>
+          </li>
+        ) : null}
+        {composition?.kind === "screen" ? (
+          <li>
+            <div className="flex flex-col gap-2">
+              <span>
+                Install each block it is built from first: open its Source tab
+                and copy the packages and files, then do the same for the
+                patterns that block lists. The screen imports the blocks from{" "}
+                <code className="text-foreground font-mono">
+                  src/components/patternbase/blocks/&lt;block&gt;/
+                </code>
+                .
+              </span>
+              <UsedItemLinks
+                items={composition.blocks}
                 framework={framework}
                 tab="source"
               />
@@ -89,8 +110,8 @@ export function InstallPanel({
             <span>
               Copy the files from the Source tab into{" "}
               <code className="text-foreground font-mono">{folder}</code>.
-              {isBlock
-                ? " Keep it beside the pattern folders so its imports resolve."
+              {composition
+                ? ` Keep it beside the ${composition.kind === "block" ? "pattern" : "block and pattern"} folders so its imports resolve.`
                 : " You can move the folder anywhere in your project."}
             </span>
             <CopyButton text={copyAll} label="Copy all files" />

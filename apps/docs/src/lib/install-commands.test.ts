@@ -132,6 +132,15 @@ describe("copyPasteUpdateGuidance", () => {
     expect(text).toContain("src/components/patternbase/citation/");
     expect(text).not.toMatch(/shadcn|--diff|--overwrite/i);
   });
+
+  it("names the folder a block or screen installs into", () => {
+    expect(copyPasteUpdateGuidance("chat-composer", "block")).toContain(
+      "src/components/patternbase/blocks/chat-composer/",
+    );
+    expect(copyPasteUpdateGuidance("chat-assistant", "screen")).toContain(
+      "src/components/patternbase/screens/chat-assistant/",
+    );
+  });
 });
 
 describe("updateCommands (shadcn only)", () => {
@@ -194,6 +203,63 @@ describe("blocks", () => {
         install.dependencyCommand,
         install.folder,
         ...installNotes("chat-composer", lib, ["attachments"]),
+      ].join("\n");
+      expect(shown).not.toMatch(/shadcn/i);
+    }
+  });
+});
+
+describe("screens", () => {
+  it("installs a screen with the same shadcn command form as a pattern", () => {
+    expect(installCommand("chat-assistant", "shadcn")).toBe(
+      "npx shadcn@latest add https://pattern-base.netlify.app/r/chat-assistant-shadcn.json",
+    );
+  });
+
+  it("copies a screen into src/components/patternbase/screens/<slug>/, with its own packages", () => {
+    for (const lib of COPY_PASTE_LIBRARIES) {
+      const shown = registrySources["chat-assistant"][lib];
+      const install = copyPasteInstall("chat-assistant", shown, "screen");
+      expect(install.folder).toBe(
+        "src/components/patternbase/screens/chat-assistant/",
+      );
+      expect(install.copyAll).toBe(copyAllText(shown.files));
+      expect(install.dependencyCommand ?? "", lib).toContain(
+        shown.dependencies[0],
+      );
+    }
+  });
+
+  it("tells a shadcn user the blocks and their patterns come with it", () => {
+    const note = installNotes(
+      "chat-assistant",
+      "shadcn",
+      ["attachments"],
+      "screen",
+    ).join(" ");
+    expect(note).toContain("components/patternbase/screens/chat-assistant/");
+    expect(note).toMatch(/blocks/);
+  });
+
+  it("keeps the Mantine dropzone styles note when a screen's blocks use attachments", () => {
+    expect(
+      installNotes("chat-assistant", "mantine", ["attachments"], "screen").join(
+        " ",
+      ),
+    ).toContain("@mantine/dropzone/styles.css");
+  });
+
+  it("never shows the shadcn CLI to a Mantine or antd screen user", () => {
+    for (const lib of COPY_PASTE_LIBRARIES) {
+      const install = copyPasteInstall(
+        "chat-assistant",
+        registrySources["chat-assistant"][lib],
+        "screen",
+      );
+      const shown = [
+        install.dependencyCommand,
+        install.folder,
+        ...installNotes("chat-assistant", lib, ["attachments"], "screen"),
       ].join("\n");
       expect(shown).not.toMatch(/shadcn/i);
     }

@@ -5,19 +5,19 @@ import { Suspense } from "react";
 import type { PatternSources } from "@/data/registry-sources";
 import { PreviewPane } from "@/components/workbench/preview-pane";
 import { PreviewSkeleton } from "@/components/workbench/preview-skeleton";
-import type { UsedPattern } from "@/components/workbench/used-patterns";
+import type { Composition } from "@/components/workbench/used-items";
 import { WorkbenchProvider } from "@/components/workbench/workbench-context";
 
 interface PreviewSectionProps {
   patternId: string;
   sources: PatternSources;
-  usedPatterns?: readonly UsedPattern[];
+  composition?: Composition;
 }
 
 export function PreviewSection({
   patternId,
   sources,
-  usedPatterns,
+  composition,
 }: Readonly<PreviewSectionProps>) {
   return (
     <Suspense fallback={<PreviewSkeleton />}>
@@ -25,7 +25,7 @@ export function PreviewSection({
         <PreviewPane
           patternId={patternId}
           sources={sources}
-          usedPatterns={usedPatterns}
+          composition={composition}
         />
       </WorkbenchProvider>
     </Suspense>
