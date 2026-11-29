@@ -120,6 +120,21 @@ describe("ModelManagement", () => {
     expect(onSelectModel).toHaveBeenCalledWith("a2");
   });
 
+  it("calls onSelectModel exactly once per click", async () => {
+    const onSelectModel = vi.fn();
+    render(
+      <ModelManagement
+        models={models}
+        selectedModelId="a1"
+        onSelectModel={onSelectModel}
+      />,
+    );
+    await userEvent.click(screen.getAllByRole("radio")[1]!);
+    expect(onSelectModel).toHaveBeenCalledTimes(1);
+    await userEvent.click(screen.getByText("Beta One"));
+    expect(onSelectModel).toHaveBeenCalledTimes(2);
+  });
+
   it("renders no radios for an empty list", () => {
     render(
       <ModelManagement
