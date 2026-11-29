@@ -14,10 +14,10 @@ const maskIds = (html: string) =>
  * Pass `portal: true` when a part renders into a portal (a dialog), so the
  * whole document body is compared instead of the render container.
  */
-export function describeVariantParts<P extends { variant: string }>(
+export function describeVariantParts<P extends { variant?: string }>(
   name: string,
   pattern: ComponentType<P>,
-  parts: Record<P["variant"], ComponentType<Omit<P, "variant">>>,
+  parts: Record<NonNullable<P["variant"]>, ComponentType<Omit<P, "variant">>>,
   props: Omit<P, "variant">,
   { portal = false }: { portal?: boolean } = {},
 ) {
@@ -32,7 +32,7 @@ export function describeVariantParts<P extends { variant: string }>(
   };
 
   describe(`${name} variant parts`, () => {
-    it.each(Object.keys(parts) as P["variant"][])(
+    it.each(Object.keys(parts) as NonNullable<P["variant"]>[])(
       'renders variant="%s" identically through the switch and its part',
       (variant) => {
         const Pattern = pattern as ComponentType<Record<string, unknown>>;
