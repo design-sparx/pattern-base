@@ -1,7 +1,8 @@
 "use client";
 
 import { ConfigProvider, theme as antdTheme } from "antd";
-import { useTheme } from "next-themes";
+
+import { usePreviewColorScheme } from "./use-preview-color-scheme";
 
 import { antdPreviewCatalog } from "@/lib/preview-catalog/antd";
 
@@ -10,8 +11,7 @@ interface SlotProps {
 }
 
 export function AntdSlot({ patternId }: SlotProps) {
-  const { resolvedTheme } = useTheme();
-  const colorScheme = resolvedTheme === "dark" ? "dark" : "light";
+  const colorScheme = usePreviewColorScheme();
   const Component = antdPreviewCatalog[patternId];
   if (!Component) return null;
 
