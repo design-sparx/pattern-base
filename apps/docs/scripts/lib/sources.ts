@@ -50,6 +50,20 @@ export function blockImplementationFile(
   );
 }
 
+/** Where one screen implementation lives (it may not exist). */
+export function screenImplementationFile(
+  uiLibrary: UiLibrary,
+  screenSlug: string,
+  packagesDir = PACKAGES_DIR,
+): string {
+  return join(
+    componentsDir(uiLibrary, packagesDir),
+    "screens",
+    screenSlug,
+    `${screenSlug}.tsx`,
+  );
+}
+
 function listDirectories(dir: string): string[] {
   if (!existsSync(dir)) return [];
   return readdirSync(dir, { withFileTypes: true })
@@ -76,16 +90,27 @@ export function listImplementedBlockSlugs(
   return listDirectories(join(componentsDir(uiLibrary, packagesDir), "blocks"));
 }
 
+/** Screen slugs found on disk for one UI library: one folder per screen. */
+export function listImplementedScreenSlugs(
+  uiLibrary: UiLibrary,
+  packagesDir = PACKAGES_DIR,
+): string[] {
+  return listDirectories(
+    join(componentsDir(uiLibrary, packagesDir), "screens"),
+  );
+}
+
 /** Reads one implementation's source. Throws when it does not exist. */
 export function readImplementationSource(
   uiLibrary: UiLibrary,
   id: string,
-  kind: "pattern" | "block" = "pattern",
+  kind: "pattern" | "block" | "screen" = "pattern",
 ): string {
-  const filePath =
-    kind === "block"
-      ? blockImplementationFile(uiLibrary, id)
-      : implementationFile(uiLibrary, id);
+  const filePath = {
+    pattern: implementationFile,
+    block: blockImplementationFile,
+    screen: screenImplementationFile,
+  }[kind](uiLibrary, id);
   if (!existsSync(filePath)) {
     throw new Error(
       `Missing implementation: ${uiLibrary}/${id} (expected ${filePath})`,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { blocks } from "../../src/data/blocks";
+import { blocks, screens } from "../../src/data/blocks";
 import { patterns } from "../../src/data/patterns";
 import { registrySources } from "../../src/data/registry-sources";
 import { buildRegistry } from "./registry";
@@ -16,7 +16,7 @@ describe("docs Source data", () => {
   it("has the registry item files for every pattern and UI library", () => {
     for (const item of items) {
       const [, uiLibrary, patternId] =
-        /^registry\/([^/]+)\/(?:blocks\/)?([^/]+)\//.exec(
+        /^registry\/([^/]+)\/(?:(?:blocks|screens)\/)?([^/]+)\//.exec(
           item.files[0].path,
         ) ?? ["", "", ""];
       const shown =
@@ -42,7 +42,7 @@ describe("docs Source data", () => {
       Object.values(byLib),
     );
     expect(files).toHaveLength(
-      (patterns.length + blocks.length) * UI_LIBRARIES.length,
+      (patterns.length + blocks.length + screens.length) * UI_LIBRARIES.length,
     );
     expect(files).toHaveLength(items.length);
     for (const { files: shown } of files) {
@@ -63,7 +63,7 @@ describe("docs Source data", () => {
   it("shows each item's declared npm dependencies, for every pattern and UI library", () => {
     for (const item of items) {
       const [, uiLibrary, patternId] =
-        /^registry\/([^/]+)\/(?:blocks\/)?([^/]+)\//.exec(
+        /^registry\/([^/]+)\/(?:(?:blocks|screens)\/)?([^/]+)\//.exec(
           item.files[0].path,
         ) ?? ["", "", ""];
       const shown =

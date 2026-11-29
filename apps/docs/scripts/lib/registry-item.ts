@@ -40,7 +40,19 @@ export interface BlockItemRequest {
   uiLibrary: UiLibrary;
 }
 
-export type RegistryItemRequest = PatternItemRequest | BlockItemRequest;
+export interface ScreenItemRequest {
+  screenSlug: string;
+  /** The block slugs the screen declares. Must equal what it imports. */
+  blocks: readonly string[];
+  uiLibrary: UiLibrary;
+}
+
+export type RegistryItemRequest =
+  | PatternItemRequest
+  | BlockItemRequest
+  | ScreenItemRequest;
+
+export type ItemKind = "pattern" | "block" | "screen";
 
 export function isBlockRequest(
   request: RegistryItemRequest,
@@ -48,16 +60,30 @@ export function isBlockRequest(
   return "blockSlug" in request;
 }
 
+export function isScreenRequest(
+  request: RegistryItemRequest,
+): request is ScreenItemRequest {
+  return "screenSlug" in request;
+}
+
+export function itemKind(request: RegistryItemRequest): ItemKind {
+  if (isBlockRequest(request)) return "block";
+  return isScreenRequest(request) ? "screen" : "pattern";
+}
+
 const CORE_MODULE = "@patternbase/core";
 const SHADCN_PRIMITIVE = /^@\/components\/ui\/([^/]+)$/;
 /** `../../<pattern>/<pattern>`: how a block imports a pattern. */
 const PATTERN_IMPORT = /^\.\.\/\.\.\/([^/]+)\/\1$/;
+/** `../../blocks/<block>/<block>`: how a screen imports a block. */
+const BLOCK_IMPORT = /^\.\.\/\.\.\/blocks\/([^/]+)\/\1$/;
 /** Provided by the target app, never declared as a dependency. */
 const PROVIDED_MODULES = new Set(["react", "react-dom", "@/lib/utils"]);
 
-/** The pattern id or block slug the request is for. */
+/** The pattern id, block slug or screen slug the request is for. */
 export function requestSlug(request: RegistryItemRequest): string {
-  return isBlockRequest(request) ? request.blockSlug : request.patternId;
+  if (isBlockRequest(request)) return request.blockSlug;
+  return isScreenRequest(request) ? request.screenSlug : request.patternId;
 }
 
 export function itemName(request: RegistryItemRequest) {
@@ -68,21 +94,31 @@ export function itemName(request: RegistryItemRequest) {
 export function buildRegistryItem(request: RegistryItemRequest): RegistryItem {
   const { uiLibrary } = request;
   const slug = requestSlug(request);
-  const isBlock = isBlockRequest(request);
-  const source = readImplementationSource(
-    uiLibrary,
-    slug,
-    isBlock ? "block" : "pattern",
-  );
+  const kind = itemKind(request);
+  const source = readImplementationSource(uiLibrary, slug, kind);
   const analysis = analyzeImports(source);
-  if (isBlock) assertDeclaredPatterns(request, analysis.patterns);
+  if (isBlockRequest(request)) {
+    assertDeclared(request, "patterns", request.patterns, analysis.patterns);
+  } else if (isScreenRequest(request)) {
+    assertDeclared(request, "blocks", request.blocks, analysis.blocks);
+    if (analysis.patterns.length > 0) {
+      throw new Error(
+        `Screen ${slug} (${uiLibrary}) imports patterns directly (${analysis.patterns.join(", ")}). A screen is built from blocks only.`,
+      );
+    }
+  }
 
   const implementation = `"use client";\n\n${rewriteCoreImports(source, analysis)}`;
   const types = sliceTypes(readCoreTypesSource(), analysis.coreTypeNames);
 
   // Staged next to the install layout, so a block's relative pattern imports
-  // resolve between staged items as they do in the user's app.
-  const folder = isBlock ? `blocks/${slug}` : slug;
+  // (and a screen's block imports) resolve between staged items as they do in
+  // the user's app.
+  const folder = {
+    pattern: slug,
+    block: `blocks/${slug}`,
+    screen: `screens/${slug}`,
+  }[kind];
   const files: RegistryItemFile[] = [
     { name: `${slug}.tsx`, content: implementation },
     { name: "types.ts", content: types },
@@ -97,14 +133,21 @@ export function buildRegistryItem(request: RegistryItemRequest): RegistryItem {
     name: itemName(request),
     type: uiLibrary === "shadcn" ? "registry:component" : "registry:item",
     title: `${slug} (${uiLibrary})`,
-    description: `${slug} ${isBlock ? "block" : "pattern"} for ${uiLibrary}.`,
+    description: `${slug} ${kind} for ${uiLibrary}.`,
     dependencies: npmDependencies(uiLibrary, analysis.packages),
     files,
   };
   if (uiLibrary === "shadcn") {
+    // A block depends on its pattern items, a screen on its block items (which
+    // bring their patterns).
+    const composed = isBlockRequest(request)
+      ? request.patterns
+      : isScreenRequest(request)
+        ? request.blocks
+        : [];
     const registryDependencies = [
       ...analysis.primitives,
-      ...(isBlock ? request.patterns.map(patternItemUrl) : []),
+      ...composed.map(shadcnItemUrl),
     ];
     if (registryDependencies.length > 0) {
       item.registryDependencies = registryDependencies;
@@ -120,7 +163,7 @@ export function buildRegistryItem(request: RegistryItemRequest): RegistryItem {
  */
 function fileKind(
   uiLibrary: UiLibrary,
-  /** Path under `components/patternbase/`: `<pattern>/<file>` or `blocks/<slug>/<file>`. */
+  /** Path under `components/patternbase/`: `<pattern>/<file>`, `blocks/<slug>/<file>` or `screens/<slug>/<file>`. */
   installPath: string,
 ): Pick<RegistryItemFile, "type" | "target"> {
   if (uiLibrary === "shadcn") {
@@ -135,22 +178,28 @@ function fileKind(
   };
 }
 
-/** A pattern's shadcn item, by the same URL the install command uses. */
-function patternItemUrl(patternId: string): string {
-  return `${REGISTRY_BASE_URL}/r/${patternId}-shadcn.json`;
+/** A pattern's or block's shadcn item, by the same URL the install command uses. */
+function shadcnItemUrl(slug: string): string {
+  return `${REGISTRY_BASE_URL}/r/${slug}-shadcn.json`;
 }
 
-/** The "patterns used" a block declares must equal what its source imports. */
-function assertDeclaredPatterns(
-  { blockSlug, uiLibrary, patterns }: BlockItemRequest,
+/**
+ * What a block (its patterns) or a screen (its blocks) declares must equal
+ * what its source imports.
+ */
+function assertDeclared(
+  request: BlockItemRequest | ScreenItemRequest,
+  noun: "patterns" | "blocks",
+  declared: readonly string[],
   imported: string[],
 ): void {
-  const missing = patterns.filter((id) => !imported.includes(id));
-  const undeclared = imported.filter((id) => !patterns.includes(id));
+  const missing = declared.filter((id) => !imported.includes(id));
+  const undeclared = imported.filter((id) => !declared.includes(id));
   if (missing.length === 0 && undeclared.length === 0) return;
+  const kind = isBlockRequest(request) ? "Block" : "Screen";
   throw new Error(
     [
-      `Block ${blockSlug} (${uiLibrary}) declares patterns that do not match its imports:`,
+      `${kind} ${requestSlug(request)} (${request.uiLibrary}) declares ${noun} that do not match its imports:`,
       missing.length > 0
         ? `  declared but not imported: ${missing.join(", ")}`
         : "",
@@ -171,6 +220,8 @@ interface ImportAnalysis {
   packages: string[];
   /** Pattern ids imported as `../../<pattern>/<pattern>` (blocks only). */
   patterns: string[];
+  /** Block slugs imported as `../../blocks/<block>/<block>` (screens only). */
+  blocks: string[];
 }
 
 function analyzeImports(source: string): ImportAnalysis {
@@ -187,6 +238,7 @@ function analyzeImports(source: string): ImportAnalysis {
     primitives: [],
     packages: [],
     patterns: [],
+    blocks: [],
   };
   const addUnique = (list: string[], value: string) => {
     if (!list.includes(value)) list.push(value);
@@ -213,6 +265,8 @@ function analyzeImports(source: string): ImportAnalysis {
     } else if ((primitive = PATTERN_IMPORT.exec(specifier))) {
       // A variant part is a named export of its pattern's file: it counts as the pattern.
       addUnique(analysis.patterns, primitive[1]);
+    } else if ((primitive = BLOCK_IMPORT.exec(specifier))) {
+      addUnique(analysis.blocks, primitive[1]);
     } else if (!specifier.startsWith(".") && !PROVIDED_MODULES.has(specifier)) {
       if (specifier.startsWith("@/")) {
         throw new Error(`Unsupported app alias import: ${specifier}`);

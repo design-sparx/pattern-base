@@ -264,3 +264,117 @@ describe("buildRegistryItem (chat-composer block) dependencies", () => {
     ).toThrow(/Missing implementation/);
   });
 });
+
+const CHAT_ASSISTANT_BLOCKS = [
+  "chat-welcome",
+  "chat-response",
+  "chat-composer",
+];
+
+describe.each(["shadcn", "antd", "mantine"] as const)(
+  "buildRegistryItem (chat-assistant screen, %s)",
+  (uiLibrary) => {
+    const item = buildRegistryItem({
+      screenSlug: "chat-assistant",
+      blocks: CHAT_ASSISTANT_BLOCKS,
+      uiLibrary,
+    });
+    const dir = `registry/${uiLibrary}/screens/chat-assistant`;
+    const targetRoot =
+      uiLibrary === "shadcn"
+        ? "components/patternbase/screens/chat-assistant"
+        : "~/src/components/patternbase/screens/chat-assistant";
+
+    it("is named <slug>-<ui library>", () => {
+      expect(item.name).toBe(`chat-assistant-${uiLibrary}`);
+    });
+
+    it("installs under screens/<slug>/, next to the blocks and patterns folders", () => {
+      expect(item.files.map((f) => [f.path, f.target])).toEqual([
+        [`${dir}/chat-assistant.tsx`, `${targetRoot}/chat-assistant.tsx`],
+        [`${dir}/types.ts`, `${targetRoot}/types.ts`],
+      ]);
+    });
+
+    it("slices the screen's prop types, with the block props they build on, into types.ts", () => {
+      const types = file(item, "types.ts");
+      expect(types).toContain("export interface ChatAssistantProps");
+      expect(types).toContain("export interface ChatComposerProps");
+      expect(file(item, "chat-assistant.tsx")).toContain('from "./types"');
+      for (const f of item.files) {
+        expect(f.content).not.toContain("@patternbase");
+      }
+    });
+
+    it("imports each block relatively from its components/patternbase/blocks folder", () => {
+      const impl = file(item, "chat-assistant.tsx");
+      for (const slug of CHAT_ASSISTANT_BLOCKS) {
+        expect(impl).toContain(`from "../../blocks/${slug}/${slug}"`);
+      }
+    });
+  },
+);
+
+describe("buildRegistryItem (chat-assistant screen) dependencies", () => {
+  it("lists the block items for shadcn, by full registry URL, and no pattern items", () => {
+    const item = buildRegistryItem({
+      screenSlug: "chat-assistant",
+      blocks: CHAT_ASSISTANT_BLOCKS,
+      uiLibrary: "shadcn",
+    });
+    const urls = (item.registryDependencies ?? []).filter((d) =>
+      d.startsWith(REGISTRY_BASE_URL),
+    );
+    // The blocks bring in their patterns; the screen names none itself.
+    expect([...urls].sort()).toEqual(
+      CHAT_ASSISTANT_BLOCKS.map(
+        (slug) => `${REGISTRY_BASE_URL}/r/${slug}-shadcn.json`,
+      ).sort(),
+    );
+  });
+
+  it("keeps universal screen items free of registryDependencies", () => {
+    const item = buildRegistryItem({
+      screenSlug: "chat-assistant",
+      blocks: CHAT_ASSISTANT_BLOCKS,
+      uiLibrary: "mantine",
+    });
+    expect(item.registryDependencies).toBeUndefined();
+    expect(item.files.every((f) => f.type === "registry:file")).toBe(true);
+    expect(item.dependencies).toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(/^@mantine\/core@/),
+        expect.stringMatching(/^@mantine\/hooks@/),
+      ]),
+    );
+  });
+
+  it("fails when the declared blocks differ from the imports", () => {
+    expect(() =>
+      buildRegistryItem({
+        screenSlug: "chat-assistant",
+        blocks: CHAT_ASSISTANT_BLOCKS.slice(1),
+        uiLibrary: "antd",
+      }),
+    ).toThrow(
+      /chat-assistant[\s\S]*antd[\s\S]*imported but not declared[\s\S]*chat-welcome/,
+    );
+    expect(() =>
+      buildRegistryItem({
+        screenSlug: "chat-assistant",
+        blocks: [...CHAT_ASSISTANT_BLOCKS, "ghost-block"],
+        uiLibrary: "antd",
+      }),
+    ).toThrow(/declared but not imported[\s\S]*ghost-block/);
+  });
+
+  it("throws when the screen implementation is missing", () => {
+    expect(() =>
+      buildRegistryItem({
+        screenSlug: "no-such-screen",
+        blocks: [],
+        uiLibrary: "shadcn",
+      }),
+    ).toThrow(/Missing implementation/);
+  });
+});

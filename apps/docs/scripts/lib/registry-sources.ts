@@ -12,11 +12,14 @@ export type RegistrySources = Record<
 >;
 
 /**
- * `registry/<ui library>/<pattern>/<file>` or
- * `registry/<ui library>/blocks/<slug>/<file>` is the staged path of an item
- * file. Slugs are unique across patterns and blocks, so both key one record.
+ * `registry/<ui library>/<pattern>/<file>`,
+ * `registry/<ui library>/blocks/<slug>/<file>` or
+ * `registry/<ui library>/screens/<slug>/<file>` is the staged path of an item
+ * file. Slugs are unique across patterns, blocks and screens, so all key one
+ * record.
  */
-const STAGED_PATH = /^registry\/([^/]+)\/(?:blocks\/)?([^/]+)\/([^/]+)$/;
+const STAGED_PATH =
+  /^registry\/([^/]+)\/(?:(?:blocks|screens)\/)?([^/]+)\/([^/]+)$/;
 
 /** What the docs Source tab shows: the registry item files, nothing else. */
 export function toRegistrySources(items: readonly RegistryItem[]) {
