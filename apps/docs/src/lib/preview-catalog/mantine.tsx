@@ -10,6 +10,7 @@ import {
   Branches as MaBranches,
   Caveat as MaCaveat,
   ChainedAction as MaChainedAction,
+  ChatComposer as MaChatComposer,
   CitationsList as MaCitationsList,
   Color as MaColor,
   Connectors as MaConnectors,
@@ -121,6 +122,12 @@ import {
   demoVoiceToneAxes,
   demoWatermark,
 } from "@/data/demo-data";
+
+import { useChatComposerDemo } from "./chat-composer-demo";
+
+function ChatComposerPreview() {
+  return <MaChatComposer {...useChatComposerDemo()} />;
+}
 
 const noop = () => {
   /* no-op for demo callbacks */
@@ -680,4 +687,6 @@ export const mantinePreviewCatalog: Record<
       showConfidence
     />
   ),
+
+  "chat-composer": ChatComposerPreview,
 };

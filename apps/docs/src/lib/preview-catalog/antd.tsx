@@ -10,6 +10,7 @@ import {
   Branches as AntBranches,
   Caveat as AntCaveat,
   ChainedAction as AntChainedAction,
+  ChatComposer as AntChatComposer,
   CitationsList as AntCitationsList,
   Color as AntColor,
   Connectors as AntConnectors,
@@ -121,6 +122,12 @@ import {
   demoVoiceToneAxes,
   demoWatermark,
 } from "@/data/demo-data";
+
+import { useChatComposerDemo } from "./chat-composer-demo";
+
+function ChatComposerPreview() {
+  return <AntChatComposer {...useChatComposerDemo()} />;
+}
 
 const noop = () => {
   /* no-op for demo callbacks */
@@ -684,4 +691,6 @@ export const antdPreviewCatalog: Record<
       showConfidence
     />
   ),
+
+  "chat-composer": ChatComposerPreview,
 };

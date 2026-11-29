@@ -10,6 +10,7 @@ import {
   Branches as ShBranches,
   Caveat as ShCaveat,
   ChainedAction as ShChainedAction,
+  ChatComposer as ShChatComposer,
   CitationsList as ShCitationsList,
   Color as ShColor,
   Connectors as ShConnectors,
@@ -121,6 +122,12 @@ import {
   demoVoiceToneAxes,
   demoWatermark,
 } from "@/data/demo-data";
+
+import { useChatComposerDemo } from "./chat-composer-demo";
+
+function ChatComposerPreview() {
+  return <ShChatComposer {...useChatComposerDemo()} />;
+}
 
 const noop = () => {
   /* no-op for demo callbacks */
@@ -680,4 +687,6 @@ export const shadcnPreviewCatalog: Record<
       showConfidence
     />
   ),
+
+  "chat-composer": ChatComposerPreview,
 };
