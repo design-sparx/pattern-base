@@ -14,6 +14,10 @@ _Avoid_: Component (for the abstract idea), widget
 One of the five groups that every pattern belongs to: Prompt Actions, Wayfinders, Tuners, Governors, Trust Builders.
 _Avoid_: Group, section
 
+**Variant**:
+One of the alternative presentations a pattern offers, chosen with its `variant` prop, e.g. Disclosure's badge, banner and inline. The same variants exist in every implementation.
+_Avoid_: Implementation (a different thing), mode, flavour
+
 ### UI libraries and implementations
 
 **UI library**:
