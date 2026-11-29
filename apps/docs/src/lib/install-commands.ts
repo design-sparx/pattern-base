@@ -57,11 +57,18 @@ export function copyAllText(files: ShownSource["files"]) {
   return files.map((file) => `// ${file.name}\n${file.content}`).join("\n");
 }
 
-/** What the Install tab shows antd and Mantine users: no CLI, just copy. */
-export function copyPasteInstall(patternId: string, shown: ShownSource) {
+/**
+ * What the Install tab shows antd and Mantine users: no CLI, just copy.
+ * A block installs next to the patterns, under `blocks/<slug>/`.
+ */
+export function copyPasteInstall(
+  slug: string,
+  shown: ShownSource,
+  kind: "pattern" | "block" = "pattern",
+) {
   return {
     dependencyCommand: dependencyInstallCommand(shown.dependencies),
-    folder: `src/components/patternbase/${patternId}/`,
+    folder: `src/components/patternbase/${kind === "block" ? "blocks/" : ""}${slug}/`,
     copyAll: copyAllText(shown.files),
   };
 }
@@ -74,18 +81,29 @@ export function copyPasteUpdateGuidance(patternId: string) {
   return `Read Recent changes above. If a change matters to you, compare the files in the Source tab with your copy in src/components/patternbase/${patternId}/ and copy over the files that changed. Copying replaces a file, so commit your own edits first.`;
 }
 
-/** Setup notes shown under the install steps: host-app setup. */
-export function installNotes(patternId: string, uiLibrary: Framework) {
+/**
+ * Setup notes shown under the install steps: host-app setup. Passing
+ * `usedPatterns` (the patterns a block imports) makes these a block's notes.
+ */
+export function installNotes(
+  slug: string,
+  uiLibrary: Framework,
+  usedPatterns: readonly string[] = [],
+) {
   if (uiLibrary === "shadcn") {
-    return [
-      `Files land in components/patternbase/${patternId}/ (per your components.json) and the shadcn primitives it needs are added too.`,
-    ];
+    return usedPatterns.length > 0
+      ? [
+          `Files land in components/patternbase/blocks/${slug}/ (per your components.json). The ${String(usedPatterns.length)} patterns it uses are installed too, reusing any you already have.`,
+        ]
+      : [
+          `Files land in components/patternbase/${slug}/ (per your components.json) and the shadcn primitives it needs are added too.`,
+        ];
   }
   if (uiLibrary === "antd") return [];
   const notes = [
     "Mantine needs <MantineProvider> and @mantine/core/styles.css in your app, as in any Mantine setup.",
   ];
-  if (patternId === "attachments") {
+  if (slug === "attachments" || usedPatterns.includes("attachments")) {
     notes.push("Also import @mantine/dropzone/styles.css.");
   }
   return notes;
