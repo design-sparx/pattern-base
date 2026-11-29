@@ -145,7 +145,7 @@ Decision: `docs/adr/0002-keep-variant-prop-export-parts.md`. A pattern whose Var
 
 ## Item changelog
 
-The "Updates" section on each pattern page lists recent changes from one maintained source, `apps/docs/src/data/item-changelog.ts` (keyed by item slug: a pattern id today, a block or screen slug once those pages use it; newest first). It is not derived from git history: commits carry no per-item scope and Netlify shallow clones can truncate history. Items without entries show "No changes since release".
+The "Updates" section on each pattern page lists recent changes from one maintained source, `apps/docs/src/data/item-changelog.ts` (keyed by item slug: a pattern id, a block slug or a screen slug; newest first). It is not derived from git history: commits carry no per-item scope and Netlify shallow clones can truncate history. Items without entries show "No changes since release".
 
 - **When:** add an entry in the same PR whenever you change the installed files of an item (`packages/*/src/components/<slug>/`) in a way a user who already installed it would want to pull in (bug fix, behaviour or prop change, new dependency). Skip pure refactors and docs-only changes.
 - **How:** prepend `{ version, date, summary, uiLibraries }` to that item's list. `version` is `"unreleased"` until the release that ships it, then replace it with the version heading from `CHANGELOG.md` (e.g. `"0.4.0"`) when you cut the release. `date` is `YYYY-MM-DD`; `uiLibraries` are the UI libraries whose files changed.

@@ -2,7 +2,7 @@
 
 How to check that PatternBase patterns install and work for a real developer. Terms (registry, registry item, preview catalog, UI library) are defined in `GLOSSARY.md`; the design is in `docs/adr/0001-distribute-via-shadcn-registry.md`.
 
-The registry is generated from `packages/{shadcn,antd,mantine}` into `apps/docs/public/r/` (gitignored). One item per implementation, named `<slug>-<ui library>` for patterns, blocks and screens: 174 today (54 patterns, 3 blocks and 1 screen, x 3 UI libraries).
+The registry is generated from `packages/{shadcn,antd,mantine}` into `apps/docs/public/r/` (gitignored). One item per implementation, named `<slug>-<ui library>` for patterns, blocks and screens, so the count is (patterns + blocks + screens) x 3 UI libraries.
 
 ## 0. Prerequisites
 
@@ -44,7 +44,7 @@ What these cover:
 pnpm --filter @patternbase/docs generate-registry
 ```
 
-Expect `apps/docs/public/r/registry.json` plus 171 `<item>.json` files, and `src/data/registry-sources.ts` unchanged (`git status` clean). If `registry-sources.ts` shows as modified, regenerate and commit it, since the Source tab reads it. A diff of only line endings is noise: `git checkout -- apps/docs/src/data/registry-sources.ts`.
+Expect `apps/docs/public/r/registry.json` plus one `<item>.json` file per item, and `src/data/registry-sources.ts` unchanged (`git status` clean). If `registry-sources.ts` shows as modified, regenerate and commit it, since the Source tab reads it. A diff of only line endings is noise: `git checkout -- apps/docs/src/data/registry-sources.ts`.
 
 Generation builds into `public/.r-next` and swaps it over `public/r` only on success, so a failed run leaves the previous output.
 
