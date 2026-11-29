@@ -115,6 +115,21 @@ const SPLIT_PATTERNS: readonly {
     component: "Footprints",
     parts: ["Timeline", "List", "Compact"],
   },
+  {
+    id: "color",
+    component: "Color",
+    parts: ["Swatches", "Chips", "Card"],
+  },
+  {
+    id: "avatar",
+    component: "Avatar",
+    parts: ["Inline", "Compact", "Card"],
+  },
+  {
+    id: "data-ownership",
+    component: "DataOwnership",
+    parts: ["List", "Table"],
+  },
 ];
 
 /** Names exported as values (functions, consts, classes) by a source file. */
