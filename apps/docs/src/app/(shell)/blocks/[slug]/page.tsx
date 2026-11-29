@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { ItemUpdates } from "@/components/preview/item-updates";
 import { PropsTable } from "@/components/preview/props-table";
 import { TableOfContents } from "@/components/preview/table-of-contents";
 import { Badge } from "@/components/ui/badge";
@@ -71,7 +72,9 @@ export default async function BlockPage({ params }: Readonly<BlockPageParams>) {
     { id: "overview", label: "Overview" },
     { id: "demo", label: "Interactive Demo" },
     { id: "patterns-used", label: "Patterns used" },
-    ...(propDefinitions?.length ? [{ id: "props", label: "Props" }] : []),
+    { id: "updates", label: "Updates" },
+    ...(propDefinitions.length ? [{ id: "props", label: "Props" }] : []),
+    { id: "ai-sdk", label: "AI SDK guide" },
   ];
 
   return (
@@ -163,11 +166,36 @@ export default async function BlockPage({ params }: Readonly<BlockPageParams>) {
             </Card>
           </section>
 
-          {propDefinitions?.length ? (
+          <section id="updates" className="scroll-mt-24">
+            <ItemUpdates itemSlug={block.slug} />
+          </section>
+
+          {propDefinitions.length ? (
             <section id="props" className="scroll-mt-24">
               <PropsTable props={propDefinitions} />
             </section>
           ) : null}
+
+          <section id="ai-sdk" className="scroll-mt-24">
+            <Card>
+              <CardHeader>
+                <CardTitle>Connect to the AI SDK</CardTitle>
+                <CardDescription>
+                  Blocks take data and callbacks, so they work with any backend.
+                  See how to wire this one to the Vercel AI SDK chat hook.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Link
+                  href="/blocks/guides/ai-sdk"
+                  className="text-primary inline-flex items-center gap-1 text-sm font-medium"
+                >
+                  Read the AI SDK guide
+                  <IconChevronRight size={14} />
+                </Link>
+              </CardContent>
+            </Card>
+          </section>
         </div>
 
         <TableOfContents items={tocItems} className="sticky top-4 self-start" />

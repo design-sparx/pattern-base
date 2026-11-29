@@ -8,10 +8,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { PatternUpdates } from "./_components/pattern-updates";
-
 import type { RelatedPatternLink } from "@/components/preview/docs-card";
 import { DocsCard } from "@/components/preview/docs-card";
+import { ItemUpdates } from "@/components/preview/item-updates";
 import { PropsTable } from "@/components/preview/props-table";
 import { TableOfContents } from "@/components/preview/table-of-contents";
 import { UsedInSection } from "@/components/preview/used-in-section";
@@ -182,7 +181,7 @@ export default async function PatternPage({
 
           {/* Changelog and update guidance, beneath the Install/Source tabs */}
           <section id="updates" className="scroll-mt-24">
-            <PatternUpdates patternId={pattern.id} />
+            <ItemUpdates itemSlug={pattern.id} />
           </section>
 
           {/* Props */}

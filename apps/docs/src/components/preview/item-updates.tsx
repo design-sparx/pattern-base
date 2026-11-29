@@ -26,18 +26,18 @@ const UI_LIBRARY_LABELS: Record<Framework, string> = {
   shadcn: "shadcn/ui",
 };
 
-interface PatternUpdatesProps {
-  patternId: string;
+interface ItemUpdatesProps {
+  itemSlug: string;
 }
 
-export function PatternUpdates({ patternId }: Readonly<PatternUpdatesProps>) {
-  const changes = getItemChangelog(patternId);
+export function ItemUpdates({ itemSlug }: Readonly<ItemUpdatesProps>) {
+  const changes = getItemChangelog(itemSlug);
   const commands = FRAMEWORKS.map((uiLibrary) => ({
     uiLibrary,
     label: UI_LIBRARY_LABELS[uiLibrary],
     ...(usesShadcnCli(uiLibrary)
-      ? { commands: updateCommands(patternId) }
-      : { guidance: copyPasteUpdateGuidance(patternId) }),
+      ? { commands: updateCommands(itemSlug) }
+      : { guidance: copyPasteUpdateGuidance(itemSlug) }),
   }));
 
   return (
