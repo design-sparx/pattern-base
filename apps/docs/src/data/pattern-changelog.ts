@@ -24,6 +24,42 @@ export interface PatternChangelogEntry {
 export const patternChangelog: Readonly<
   Record<string, readonly PatternChangelogEntry[]>
 > = {
+  randomize: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds RandomizeButton, RandomizeIcon and RandomizeFab parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  "initial-cta": [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds InitialCtaCentered, InitialCtaCards and InitialCtaMinimal parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  suggestions: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds SuggestionsCard and SuggestionsChip parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
+  "prompt-details": [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Adds PromptDetailsCard and PromptDetailsInline parts you can use or copy on their own; the variant prop renders the same output as before.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
   restyle: [
     {
       version: "unreleased",

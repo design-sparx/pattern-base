@@ -60,6 +60,26 @@ const SPLIT_PATTERNS: readonly {
     component: "Describe",
     parts: ["Panel", "Inline"],
   },
+  {
+    id: "randomize",
+    component: "Randomize",
+    parts: ["Button", "Icon", "Fab"],
+  },
+  {
+    id: "initial-cta",
+    component: "InitialCta",
+    parts: ["Centered", "Cards", "Minimal"],
+  },
+  {
+    id: "suggestions",
+    component: "Suggestions",
+    parts: ["Card", "Chip"],
+  },
+  {
+    id: "prompt-details",
+    component: "PromptDetails",
+    parts: ["Card", "Inline"],
+  },
 ];
 
 /** Names exported as values (functions, consts, classes) by a source file. */

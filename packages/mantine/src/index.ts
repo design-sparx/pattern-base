@@ -36,7 +36,12 @@ export { FollowUp } from "./components/follow-up";
 export { Footprints } from "./components/footprints";
 export { Gallery } from "./components/gallery";
 export { IncognitoMode } from "./components/incognito-mode";
-export { InitialCta } from "./components/initial-cta";
+export {
+  InitialCta,
+  InitialCtaCards,
+  InitialCtaCentered,
+  InitialCtaMinimal,
+} from "./components/initial-cta";
 export { InlineAction } from "./components/inline-action";
 export { Inpainting } from "./components/inpainting";
 export { Madlibs } from "./components/madlibs";
@@ -47,9 +52,18 @@ export { Nudges } from "./components/nudges";
 export { OpenInput } from "./components/open-input";
 export { ParameterControl } from "./components/parameter-control";
 export { PresetStyles } from "./components/preset-styles";
-export { PromptDetails } from "./components/prompt-details";
+export {
+  PromptDetails,
+  PromptDetailsCard,
+  PromptDetailsInline,
+} from "./components/prompt-details";
 export { PromptEnhancer } from "./components/prompt-enhancer";
-export { Randomize } from "./components/randomize";
+export {
+  Randomize,
+  RandomizeButton,
+  RandomizeFab,
+  RandomizeIcon,
+} from "./components/randomize";
 export { References } from "./components/references";
 export {
   Regenerate,
@@ -68,7 +82,11 @@ export { SampleResponse } from "./components/sample-response";
 export { SavedStyles } from "./components/saved-styles";
 export { SharedVision } from "./components/shared-vision";
 export { StreamOfThought } from "./components/stream-of-thought";
-export { Suggestions } from "./components/suggestions";
+export {
+  Suggestions,
+  SuggestionsCard,
+  SuggestionsChip,
+} from "./components/suggestions";
 export {
   Summary,
   SummaryCard,
