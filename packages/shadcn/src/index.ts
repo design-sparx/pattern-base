@@ -8,7 +8,12 @@ export { ChainedAction } from "./components/chained-action";
 export { Citation, CitationsList, InlineCitation } from "./components/citation";
 export { Color } from "./components/color";
 export { Connectors } from "./components/connectors";
-export { Consent } from "./components/consent";
+export {
+  Consent,
+  ConsentBanner,
+  ConsentInline,
+  ConsentModal,
+} from "./components/consent";
 export { Controls } from "./components/controls";
 export { CostEstimate } from "./components/cost-estimate";
 export { DataOwnership } from "./components/data-ownership";
@@ -41,7 +46,12 @@ export { PromptDetails } from "./components/prompt-details";
 export { PromptEnhancer } from "./components/prompt-enhancer";
 export { Randomize } from "./components/randomize";
 export { References } from "./components/references";
-export { Regenerate } from "./components/regenerate";
+export {
+  Regenerate,
+  RegenerateButton,
+  RegenerateDropdown,
+  RegenerateIcon,
+} from "./components/regenerate";
 export { Restructure } from "./components/restructure";
 export { Restyle } from "./components/restyle";
 export { SampleResponse } from "./components/sample-response";
