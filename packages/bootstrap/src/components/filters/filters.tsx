@@ -20,7 +20,9 @@ export function Filters({
               key={opt.id}
               type="checkbox"
               label={
-                opt.count != null ? `${opt.label} (${opt.count})` : opt.label
+                opt.count != null
+                  ? `${opt.label} (${String(opt.count)})`
+                  : opt.label
               }
               checked={
                 Array.isArray(values[group.id])
