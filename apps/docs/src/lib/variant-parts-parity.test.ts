@@ -128,19 +128,19 @@ describe("part export parity across UI libraries", () => {
     ];
 
     it("reports a missing part", () => {
-      const source = `function Disclosure() {}
-function DisclosureBadge() {}
-function DisclosureBanner() {}`;
+      const source = `export function Disclosure() {}
+export function DisclosureBadge() {}
+export function DisclosureBanner() {}`;
       expect(
         partGap("lib", expected, partsOf("Disclosure", exportedNames(source))),
       ).toBe("lib missing: DisclosureInline");
     });
 
     it("reports an extra part", () => {
-      const source = `function Disclosure() {}
-function DisclosureBadge() {}
-function DisclosureBanner() {}
-function DisclosureInline() {}
+      const source = `export function Disclosure() {}
+export function DisclosureBadge() {}
+export function DisclosureBanner() {}
+export function DisclosureInline() {}
 export const DisclosureToast = () => null;`;
       expect(
         partGap("lib", expected, partsOf("Disclosure", exportedNames(source))),
