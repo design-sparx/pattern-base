@@ -118,8 +118,8 @@ Canonical repo: `https://github.com/design-sparx/pattern-base` (`origin` points 
 
 Blocks are defined in `GLOSSARY.md` and ADR-0003. A block is a presentational, controlled composition of 2 to 5 patterns (e.g. `chat-composer`), installed as `<slug>-<ui library>`.
 
-1. `packages/core/src/types/patterns.ts` — the block's props interface (a "Blocks" section); it is exported from core and sliced into each item's `types.ts`.
-2. `packages/{antd,mantine,shadcn}/src/components/blocks/<slug>/` — `<slug>.tsx` + `index.ts`, re-exported from each package `src/index.ts`. Import each pattern relatively as `../../<pattern>/<pattern>` (the installed layout is `components/patternbase/blocks/<slug>/` beside `components/patternbase/<pattern>/`). A variant part counts as its pattern.
+1. `packages/core/src/types/patterns.ts` ï¿½ the block's props interface (a "Blocks" section); it is exported from core and sliced into each item's `types.ts`.
+2. `packages/{antd,mantine,shadcn}/src/components/blocks/<slug>/` ï¿½ `<slug>.tsx` + `index.ts`, re-exported from each package `src/index.ts`. Import each pattern relatively as `../../<pattern>/<pattern>` (the installed layout is `components/patternbase/blocks/<slug>/` beside `components/patternbase/<pattern>/`). A variant part counts as its pattern.
 3. Docs: declare the block in `apps/docs/src/data/blocks.ts` (slug, name, job, use case, ordered patterns with a role each); a preview entry keyed by the slug in each `src/lib/preview-catalog/*.tsx`; a props table in `data/props-data.ts`. Then run `pnpm generate-registry`.
 4. Gates: generation fails on a missing implementation or metadata, on a slug shared by a pattern and a block, and when the declared patterns differ from the imports in any UI library. Add a shadcn render test next to the block.
 
@@ -134,13 +134,13 @@ Decision: `docs/adr/0002-keep-variant-prop-export-parts.md`. A pattern whose Var
 - **Unsplit list:** patterns with style-only Variants are recorded in `UNSPLIT_STYLE_ONLY_PATTERNS` in the same test, so nobody splits them by mistake. A completeness test fails when a shadcn pattern exports parts but is missing from `SPLIT_PATTERNS`.
 - Add a changelog entry naming the new parts and run `pnpm generate-registry`.
 
-## Pattern changelog
+## Item changelog
 
-The "Updates" section on each pattern page lists recent changes from one maintained source, `apps/docs/src/data/pattern-changelog.ts` (keyed by pattern id, newest first). It is not derived from git history: commits carry no per-pattern scope and Netlify shallow clones can truncate history. Patterns without entries show "No changes since release".
+The "Updates" section on each pattern page lists recent changes from one maintained source, `apps/docs/src/data/item-changelog.ts` (keyed by item slug: a pattern id today, a block or screen slug once those pages use it; newest first). It is not derived from git history: commits carry no per-item scope and Netlify shallow clones can truncate history. Items without entries show "No changes since release".
 
-- **When:** add an entry in the same PR whenever you change the installed files of a pattern (`packages/*/src/components/<id>/`) in a way a user who already installed it would want to pull in (bug fix, behaviour or prop change, new dependency). Skip pure refactors and docs-only changes.
-- **How:** prepend `{ version, date, summary, uiLibraries }` to that pattern's list. `version` is `"unreleased"` until the release that ships it, then replace it with the version heading from `CHANGELOG.md` (e.g. `"0.4.0"`) when you cut the release. `date` is `YYYY-MM-DD`; `uiLibraries` are the UI libraries whose files changed.
-- `pattern-changelog.test.ts` fails on unknown pattern ids, malformed or unsorted entries, and versions missing from `CHANGELOG.md`.
+- **When:** add an entry in the same PR whenever you change the installed files of an item (`packages/*/src/components/<slug>/`) in a way a user who already installed it would want to pull in (bug fix, behaviour or prop change, new dependency). Skip pure refactors and docs-only changes.
+- **How:** prepend `{ version, date, summary, uiLibraries }` to that item's list. `version` is `"unreleased"` until the release that ships it, then replace it with the version heading from `CHANGELOG.md` (e.g. `"0.4.0"`) when you cut the release. `date` is `YYYY-MM-DD`; `uiLibraries` are the UI libraries whose files changed.
+- `item-changelog.test.ts` fails on slugs that are not a pattern, block or screen, malformed or unsorted entries, and versions missing from `CHANGELOG.md`.
 - The shadcn/ui update commands (`add <item> --diff` to review, `--overwrite` to apply) come from `updateCommands()` in `apps/docs/src/lib/install-commands.ts`, so they follow any change of the install command form. Mantine and Ant Design users get no CLI: the Updates section tells them to read Recent changes, compare the Source tab with their copy and re-copy changed files, so write summaries that say what changed in the files.
 
 ## Plans
