@@ -81,6 +81,7 @@ export function FollowUp({
                 }
               }}
             >
+              {item.icon ? <span>{item.icon}</span> : null}
               {item.text}
               <ArrowRight aria-hidden="true" className="size-3" />
             </Badge>

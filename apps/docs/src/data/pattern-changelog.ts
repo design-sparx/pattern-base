@@ -24,6 +24,33 @@ export interface PatternChangelogEntry {
 export const patternChangelog: Readonly<
   Record<string, readonly PatternChangelogEntry[]>
 > = {
+  "follow-up": [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "The chip variant now shows each item's icon, as the list and button variants already did.",
+      uiLibraries: ["shadcn"],
+    },
+  ],
+  madlibs: [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "The preview shows the [Label] placeholder for a field you have not filled in, instead of leaving a blank.",
+      uiLibraries: ["shadcn"],
+    },
+  ],
+  "model-management": [
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "Clicking a model's radio button calls onSelectModel once instead of twice.",
+      uiLibraries: ["shadcn"],
+    },
+  ],
   watermark: [
     {
       version: "unreleased",

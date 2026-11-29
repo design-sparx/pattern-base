@@ -112,7 +112,7 @@ export function Madlibs({
   const renderTemplate = () => {
     let result = template;
     variables.forEach((v) => {
-      result = result.replace(`{{${v.id}}}`, values[v.id] ?? `[${v.label}]`);
+      result = result.replace(`{{${v.id}}}`, values[v.id] || `[${v.label}]`);
     });
     return result;
   };

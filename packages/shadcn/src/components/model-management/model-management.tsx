@@ -43,7 +43,15 @@ export function ModelManagement({
                         model.id === selectedModelId &&
                           "bg-violet-50 dark:bg-violet-950/30",
                       )}
-                      onClick={() => {
+                      onClick={(event) => {
+                        // The radio reports its own selection through the
+                        // group's onValueChange; don't report it twice.
+                        if (
+                          event.target instanceof Element &&
+                          event.target.closest('[role="radio"]')
+                        ) {
+                          return;
+                        }
                         onSelectModel(model.id);
                       }}
                     >
