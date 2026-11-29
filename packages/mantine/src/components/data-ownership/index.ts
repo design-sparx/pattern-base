@@ -1,1 +1,5 @@
-export { DataOwnership } from "./data-ownership";
+export {
+  DataOwnership,
+  DataOwnershipList,
+  DataOwnershipTable,
+} from "./data-ownership";
