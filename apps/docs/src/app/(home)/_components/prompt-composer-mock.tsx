@@ -1,4 +1,5 @@
 import { IconArrowRight, IconSparkles } from "@tabler/icons-react";
+import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -34,7 +35,7 @@ export function PromptComposerMock() {
             {demoSuggestions.map((suggestion) => (
               <span
                 key={suggestion.id}
-                className="border-border bg-background hover:border-primary/40 inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors"
+                className="border-border bg-background inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium"
               >
                 <span aria-hidden>{suggestion.icon}</span>
                 {suggestion.title}
@@ -44,13 +45,13 @@ export function PromptComposerMock() {
           <div className="mt-4 flex items-center justify-between">
             <span className="text-muted-foreground flex items-center gap-1.5 text-xs">
               <IconSparkles size={12} />
-              Open source · MIT
+              Example UI
             </span>
             <Button size="sm" className="rounded-full" asChild>
-              <a href="/patterns">
-                Generate
+              <Link href="/patterns">
+                See the patterns
                 <IconArrowRight size={14} />
-              </a>
+              </Link>
             </Button>
           </div>
         </div>

@@ -15,7 +15,7 @@ import { MobileNav } from "./mobile-nav";
 import { useSpotlight } from "@/components/layout/spotlight-provider";
 import { Button } from "@/components/ui/button";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
-import { Logo } from "@/components/layout/logo";
+import { LogoMark } from "@/components/layout/logo";
 
 export function PublicHeader() {
   const { setTheme, resolvedTheme } = useTheme();
@@ -32,7 +32,7 @@ export function PublicHeader() {
             aria-label="PatternBase home"
             className="text-foreground flex items-center gap-2"
           >
-            <Logo />
+            <LogoMark />
             <span className="text-lg font-semibold">PatternBase</span>
           </Link>
         </div>
@@ -45,10 +45,10 @@ export function PublicHeader() {
             size="default"
             onClick={openSpotlight}
             aria-label="Search patterns"
-            className="text-muted-foreground bg-input/50 hover:bg-input/70 justify-start gap-2 px-2.5"
+            className="text-foreground/80 bg-input/50 hover:bg-input/70 justify-start gap-2 px-2.5"
           >
             <IconSearch className="size-4" />
-            <span className="hidden sm:inline">Search</span>
+            <span className="hidden sm:inline">Search patterns...</span>
             <KbdGroup className="hidden sm:inline-flex">
               <Kbd>Ctrl</Kbd>
               <Kbd>K</Kbd>
