@@ -47,6 +47,23 @@ describe("blocks", () => {
     ]);
   });
 
+  it("declares the chat welcome and chat response blocks with their patterns in order", () => {
+    expect(getBlockBySlug("chat-welcome")?.patterns.map((p) => p.id)).toEqual([
+      "initial-cta",
+      "suggestions",
+      "templates",
+      "disclosure",
+    ]);
+    expect(getBlockBySlug("chat-response")?.patterns.map((p) => p.id)).toEqual([
+      "stream-of-thought",
+      "citation",
+      "regenerate",
+      "caveat",
+      "follow-up",
+    ]);
+    expect(getBlockBySlug("chat-response")?.useCase).toBe("chat-assistant");
+  });
+
   it("returns undefined for an unknown slug", () => {
     expect(getBlockBySlug("nope")).toBeUndefined();
   });

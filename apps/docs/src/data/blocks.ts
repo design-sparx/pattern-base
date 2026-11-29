@@ -70,6 +70,24 @@ export const useCases: UseCase[] = [
 
 export const blocks: BlockMeta[] = [
   {
+    slug: "chat-welcome",
+    name: "Chat welcome",
+    job: "Greet a new user and get the first message started",
+    useCase: "chat-assistant",
+    patterns: [
+      {
+        id: "initial-cta",
+        role: "The greeting and the main ways to begin",
+      },
+      { id: "suggestions", role: "Starter prompts to pick from" },
+      { id: "templates", role: "Reusable prompts with blanks to fill in" },
+      {
+        id: "disclosure",
+        role: "Says the assistant is an AI, and which model",
+      },
+    ],
+  },
+  {
     slug: "chat-composer",
     name: "Chat composer",
     job: "Write a prompt with files, a mode and a model, and send it",
@@ -86,6 +104,22 @@ export const blocks: BlockMeta[] = [
         id: "prompt-enhancer",
         role: "Rewrites the prompt before it is sent",
       },
+    ],
+  },
+  {
+    slug: "chat-response",
+    name: "Chat response",
+    job: "Show one assistant answer with its reasoning, sources and next steps",
+    useCase: "chat-assistant",
+    patterns: [
+      {
+        id: "stream-of-thought",
+        role: "Shows the reasoning behind the answer",
+      },
+      { id: "citation", role: "Lists the sources the answer draws on" },
+      { id: "regenerate", role: "Asks for another answer" },
+      { id: "caveat", role: "Warns about the limits of the answer" },
+      { id: "follow-up", role: "Suggests what to ask next" },
     ],
   },
 ];

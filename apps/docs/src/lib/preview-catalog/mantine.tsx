@@ -11,6 +11,8 @@ import {
   Caveat as MaCaveat,
   ChainedAction as MaChainedAction,
   ChatComposer as MaChatComposer,
+  ChatResponse as MaChatResponse,
+  ChatWelcome as MaChatWelcome,
   CitationsList as MaCitationsList,
   Color as MaColor,
   Connectors as MaConnectors,
@@ -124,9 +126,19 @@ import {
 } from "@/data/demo-data";
 
 import { useChatComposerDemo } from "./chat-composer-demo";
+import { useChatResponseDemo } from "./chat-response-demo";
+import { useChatWelcomeDemo } from "./chat-welcome-demo";
 
 function ChatComposerPreview() {
   return <MaChatComposer {...useChatComposerDemo()} />;
+}
+
+function ChatWelcomePreview() {
+  return <MaChatWelcome {...useChatWelcomeDemo()} />;
+}
+
+function ChatResponsePreview() {
+  return <MaChatResponse {...useChatResponseDemo()} />;
 }
 
 const noop = () => {
@@ -689,4 +701,6 @@ export const mantinePreviewCatalog: Record<
   ),
 
   "chat-composer": ChatComposerPreview,
+  "chat-response": ChatResponsePreview,
+  "chat-welcome": ChatWelcomePreview,
 };

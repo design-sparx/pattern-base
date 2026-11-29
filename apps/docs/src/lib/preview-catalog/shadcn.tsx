@@ -11,6 +11,8 @@ import {
   Caveat as ShCaveat,
   ChainedAction as ShChainedAction,
   ChatComposer as ShChatComposer,
+  ChatResponse as ShChatResponse,
+  ChatWelcome as ShChatWelcome,
   CitationsList as ShCitationsList,
   Color as ShColor,
   Connectors as ShConnectors,
@@ -124,9 +126,19 @@ import {
 } from "@/data/demo-data";
 
 import { useChatComposerDemo } from "./chat-composer-demo";
+import { useChatResponseDemo } from "./chat-response-demo";
+import { useChatWelcomeDemo } from "./chat-welcome-demo";
 
 function ChatComposerPreview() {
   return <ShChatComposer {...useChatComposerDemo()} />;
+}
+
+function ChatWelcomePreview() {
+  return <ShChatWelcome {...useChatWelcomeDemo()} />;
+}
+
+function ChatResponsePreview() {
+  return <ShChatResponse {...useChatResponseDemo()} />;
 }
 
 const noop = () => {
@@ -689,4 +701,6 @@ export const shadcnPreviewCatalog: Record<
   ),
 
   "chat-composer": ChatComposerPreview,
+  "chat-response": ChatResponsePreview,
+  "chat-welcome": ChatWelcomePreview,
 };

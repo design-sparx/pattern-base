@@ -1131,4 +1131,103 @@ export const propsData: Record<string, PropDefinition[]> = {
         "Called when the user asks for a rewrite. Return it as enhancedPrompt",
     },
   ],
+  "chat-welcome": [
+    {
+      name: "title",
+      type: "string",
+      description: "The greeting shown above the actions",
+    },
+    {
+      name: "subtitle",
+      type: "string",
+      default: "undefined",
+      description: "A line of supporting text under the title",
+    },
+    {
+      name: "actions",
+      type: "InitialCtaAction[]",
+      description: "The main ways to begin a conversation",
+    },
+    {
+      name: "onAction",
+      type: "(action: InitialCtaAction) => void",
+      description: "Called when the user picks one of the actions",
+    },
+    {
+      name: "suggestions",
+      type: "StarterPrompt[]",
+      description: "Starter prompts the user can pick from",
+    },
+    {
+      name: "onSelectSuggestion",
+      type: "(prompt: StarterPrompt) => void",
+      description: "Called when the user picks a suggestion",
+    },
+    {
+      name: "templates",
+      type: "TemplateItem[]",
+      description: "Reusable prompts, some with blanks to fill in",
+    },
+    {
+      name: "onSelectTemplate",
+      type: "(template: TemplateItem, variables?: Record<string, string>) => void",
+      description: "Called when the user picks a template",
+    },
+    {
+      name: "model",
+      type: "string",
+      default: "undefined",
+      description: "The model named in the AI disclosure",
+    },
+  ],
+  "chat-response": [
+    {
+      name: "content",
+      type: "string",
+      description: "The answer text",
+    },
+    {
+      name: "steps",
+      type: "ThoughtStep[]",
+      description: "The reasoning behind the answer",
+    },
+    {
+      name: "isStreaming",
+      type: "boolean",
+      default: "false",
+      description: "Shows that the reasoning is still being produced",
+    },
+    {
+      name: "citations",
+      type: "CitationItem[]",
+      description: "The sources the answer draws on",
+    },
+    {
+      name: "onRegenerate",
+      type: "() => void",
+      description: "Called when the user asks for another answer",
+    },
+    {
+      name: "isRegenerating",
+      type: "boolean",
+      default: "false",
+      description: "Disables the Regenerate button while a new answer is made",
+    },
+    {
+      name: "caveat",
+      type: "string",
+      default: "undefined",
+      description: "A warning about the answer. Hidden when unset",
+    },
+    {
+      name: "followUps",
+      type: "FollowUpItem[]",
+      description: "Suggested next questions",
+    },
+    {
+      name: "onSelectFollowUp",
+      type: "(followUp: FollowUpItem) => void",
+      description: "Called when the user picks a follow-up",
+    },
+  ],
 };

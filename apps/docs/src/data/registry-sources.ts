@@ -16,6 +16,51 @@ export type PatternSources = Record<
 >;
 
 export const registrySources: Record<string, PatternSources> = {
+  "chat-welcome": {
+    "mantine": {
+      "files": [
+        {
+          "name": "chat-welcome.tsx",
+          "content": "\"use client\";\n\nimport { Stack } from \"@mantine/core\";\n\nimport type { ChatWelcomeProps } from \"./types\";\n\nimport { Disclosure } from \"../../disclosure/disclosure\";\nimport { InitialCta } from \"../../initial-cta/initial-cta\";\nimport { Suggestions } from \"../../suggestions/suggestions\";\nimport { Templates } from \"../../templates/templates\";\n\nexport function ChatWelcome({\n  title,\n  subtitle,\n  actions,\n  onAction,\n  suggestions,\n  onSelectSuggestion,\n  templates,\n  onSelectTemplate,\n  model,\n}: ChatWelcomeProps) {\n  return (\n    <Stack gap=\"lg\">\n      <InitialCta\n        title={title}\n        subtitle={subtitle}\n        actions={actions}\n        onAction={onAction}\n      />\n      <Suggestions\n        suggestions={suggestions}\n        onSelect={onSelectSuggestion}\n        variant=\"chip\"\n      />\n      <Templates templates={templates} onSelect={onSelectTemplate} />\n      <Disclosure variant=\"inline\" type=\"ai-generated\" model={model} />\n    </Stack>\n  );\n}\n"
+        },
+        {
+          "name": "types.ts",
+          "content": "import { type ReactNode } from \"react\";\n\n/**\n * Core type definitions for AI UX patterns\n */\n\n// ── Wayfinder Patterns ──\n\nexport interface StarterPrompt {\n  id: string;\n  title: string;\n  description?: string;\n  prompt: string;\n  category?: string;\n  icon?: ReactNode;\n}\n\nexport interface TemplateVariable {\n  id: string;\n  label: string;\n  placeholder?: string;\n  type?: \"text\" | \"select\" | \"number\";\n  options?: { label: string; value: string }[];\n  defaultValue?: string;\n}\n\nexport interface TemplateItem {\n  id: string;\n  name: string;\n  description?: string;\n  icon?: ReactNode;\n  category?: string;\n  template: string;\n  variables?: TemplateVariable[];\n}\n\n// ── Batch 2 Wayfinder Patterns ──\n\nexport interface InitialCtaAction {\n  id: string;\n  label: string;\n  description?: string;\n  icon?: ReactNode;\n}\n\n/**\n * Chat welcome block: the empty state before the first message. Initial CTA,\n * Suggestions, Templates and Disclosure. Presentational and controlled.\n */\nexport interface ChatWelcomeProps {\n  title: string;\n  subtitle?: string;\n  /** The main calls to action, such as \"Start a chat\". */\n  actions: InitialCtaAction[];\n  onAction: (action: InitialCtaAction) => void;\n  suggestions: StarterPrompt[];\n  onSelectSuggestion: (prompt: StarterPrompt) => void;\n  templates: TemplateItem[];\n  onSelectTemplate: (\n    template: TemplateItem,\n    variables?: Record<string, string>,\n  ) => void;\n  /** The model named in the AI disclosure. */\n  model?: string;\n}\n"
+        }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
+      ]
+    },
+    "antd": {
+      "files": [
+        {
+          "name": "chat-welcome.tsx",
+          "content": "\"use client\";\n\nimport { Flex } from \"antd\";\n\nimport type { ChatWelcomeProps } from \"./types\";\n\nimport { Disclosure } from \"../../disclosure/disclosure\";\nimport { InitialCta } from \"../../initial-cta/initial-cta\";\nimport { Suggestions } from \"../../suggestions/suggestions\";\nimport { Templates } from \"../../templates/templates\";\n\nexport function ChatWelcome({\n  title,\n  subtitle,\n  actions,\n  onAction,\n  suggestions,\n  onSelectSuggestion,\n  templates,\n  onSelectTemplate,\n  model,\n}: ChatWelcomeProps) {\n  return (\n    <Flex vertical gap=\"large\">\n      <InitialCta\n        title={title}\n        subtitle={subtitle}\n        actions={actions}\n        onAction={onAction}\n      />\n      <Suggestions\n        suggestions={suggestions}\n        onSelect={onSelectSuggestion}\n        variant=\"chip\"\n      />\n      <Templates templates={templates} onSelect={onSelectTemplate} />\n      <Disclosure variant=\"inline\" type=\"ai-generated\" model={model} />\n    </Flex>\n  );\n}\n"
+        },
+        {
+          "name": "types.ts",
+          "content": "import { type ReactNode } from \"react\";\n\n/**\n * Core type definitions for AI UX patterns\n */\n\n// ── Wayfinder Patterns ──\n\nexport interface StarterPrompt {\n  id: string;\n  title: string;\n  description?: string;\n  prompt: string;\n  category?: string;\n  icon?: ReactNode;\n}\n\nexport interface TemplateVariable {\n  id: string;\n  label: string;\n  placeholder?: string;\n  type?: \"text\" | \"select\" | \"number\";\n  options?: { label: string; value: string }[];\n  defaultValue?: string;\n}\n\nexport interface TemplateItem {\n  id: string;\n  name: string;\n  description?: string;\n  icon?: ReactNode;\n  category?: string;\n  template: string;\n  variables?: TemplateVariable[];\n}\n\n// ── Batch 2 Wayfinder Patterns ──\n\nexport interface InitialCtaAction {\n  id: string;\n  label: string;\n  description?: string;\n  icon?: ReactNode;\n}\n\n/**\n * Chat welcome block: the empty state before the first message. Initial CTA,\n * Suggestions, Templates and Disclosure. Presentational and controlled.\n */\nexport interface ChatWelcomeProps {\n  title: string;\n  subtitle?: string;\n  /** The main calls to action, such as \"Start a chat\". */\n  actions: InitialCtaAction[];\n  onAction: (action: InitialCtaAction) => void;\n  suggestions: StarterPrompt[];\n  onSelectSuggestion: (prompt: StarterPrompt) => void;\n  templates: TemplateItem[];\n  onSelectTemplate: (\n    template: TemplateItem,\n    variables?: Record<string, string>,\n  ) => void;\n  /** The model named in the AI disclosure. */\n  model?: string;\n}\n"
+        }
+      ],
+      "dependencies": [
+        "antd@^6"
+      ]
+    },
+    "shadcn": {
+      "files": [
+        {
+          "name": "chat-welcome.tsx",
+          "content": "\"use client\";\n\nimport type { ChatWelcomeProps } from \"./types\";\n\nimport { Disclosure } from \"../../disclosure/disclosure\";\nimport { InitialCta } from \"../../initial-cta/initial-cta\";\nimport { Suggestions } from \"../../suggestions/suggestions\";\nimport { Templates } from \"../../templates/templates\";\n\nexport function ChatWelcome({\n  title,\n  subtitle,\n  actions,\n  onAction,\n  suggestions,\n  onSelectSuggestion,\n  templates,\n  onSelectTemplate,\n  model,\n}: ChatWelcomeProps) {\n  return (\n    <div className=\"flex flex-col gap-6\">\n      <InitialCta\n        title={title}\n        subtitle={subtitle}\n        actions={actions}\n        onAction={onAction}\n      />\n      <Suggestions\n        suggestions={suggestions}\n        onSelect={onSelectSuggestion}\n        variant=\"chip\"\n      />\n      <Templates templates={templates} onSelect={onSelectTemplate} />\n      <Disclosure variant=\"inline\" type=\"ai-generated\" model={model} />\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "types.ts",
+          "content": "import { type ReactNode } from \"react\";\n\n/**\n * Core type definitions for AI UX patterns\n */\n\n// ── Wayfinder Patterns ──\n\nexport interface StarterPrompt {\n  id: string;\n  title: string;\n  description?: string;\n  prompt: string;\n  category?: string;\n  icon?: ReactNode;\n}\n\nexport interface TemplateVariable {\n  id: string;\n  label: string;\n  placeholder?: string;\n  type?: \"text\" | \"select\" | \"number\";\n  options?: { label: string; value: string }[];\n  defaultValue?: string;\n}\n\nexport interface TemplateItem {\n  id: string;\n  name: string;\n  description?: string;\n  icon?: ReactNode;\n  category?: string;\n  template: string;\n  variables?: TemplateVariable[];\n}\n\n// ── Batch 2 Wayfinder Patterns ──\n\nexport interface InitialCtaAction {\n  id: string;\n  label: string;\n  description?: string;\n  icon?: ReactNode;\n}\n\n/**\n * Chat welcome block: the empty state before the first message. Initial CTA,\n * Suggestions, Templates and Disclosure. Presentational and controlled.\n */\nexport interface ChatWelcomeProps {\n  title: string;\n  subtitle?: string;\n  /** The main calls to action, such as \"Start a chat\". */\n  actions: InitialCtaAction[];\n  onAction: (action: InitialCtaAction) => void;\n  suggestions: StarterPrompt[];\n  onSelectSuggestion: (prompt: StarterPrompt) => void;\n  templates: TemplateItem[];\n  onSelectTemplate: (\n    template: TemplateItem,\n    variables?: Record<string, string>,\n  ) => void;\n  /** The model named in the AI disclosure. */\n  model?: string;\n}\n"
+        }
+      ],
+      "dependencies": []
+    }
+  },
   "chat-composer": {
     "mantine": {
       "files": [
@@ -56,6 +101,51 @@ export const registrySources: Record<string, PatternSources> = {
         {
           "name": "types.ts",
           "content": "import { type ReactNode } from \"react\";\n\nexport interface ModelInfo {\n  id: string;\n  name: string;\n  provider: string;\n  description?: string;\n  contextWindow?: number;\n  maxTokens?: number;\n  costPer1kInput?: number;\n  costPer1kOutput?: number;\n  capabilities?: string[];\n}\n\nexport interface ModeOption {\n  id: string;\n  label: string;\n  description?: string;\n  icon?: ReactNode;\n  disabled?: boolean;\n}\n\n// ── Additional Tuner Patterns ──\n\nexport interface AttachmentItem {\n  id: string;\n  name: string;\n  type: string;\n  size: number;\n  url?: string;\n  previewUrl?: string;\n  status?: \"uploading\" | \"complete\" | \"error\";\n  progress?: number;\n}\n\n// ── Blocks ──\n\n/**\n * Chat composer block: Open Input, Attachments, Modes, Model Management and\n * Prompt Enhancer. Presentational and controlled: it renders what it is given\n * and reports user actions through callbacks.\n */\nexport interface ChatComposerProps {\n  /** The prompt text. */\n  value: string;\n  onChange: (value: string) => void;\n  onSend: (prompt: string) => void;\n  isLoading?: boolean;\n  placeholder?: string;\n  attachments: AttachmentItem[];\n  onAddFiles: (files: File[]) => void;\n  onRemoveFile: (id: string) => void;\n  modes: ModeOption[];\n  selectedModeId: string;\n  onModeChange: (modeId: string) => void;\n  models: ModelInfo[];\n  selectedModelId: string;\n  onSelectModel: (modelId: string) => void;\n  /** The suggested rewrite of `value`, once the parent has produced one. */\n  enhancedPrompt?: string;\n  isEnhancing?: boolean;\n  /** Asks the parent to rewrite the prompt; the result comes back as `enhancedPrompt`. */\n  onEnhance: (prompt: string) => void;\n}\n"
+        }
+      ],
+      "dependencies": []
+    }
+  },
+  "chat-response": {
+    "mantine": {
+      "files": [
+        {
+          "name": "chat-response.tsx",
+          "content": "\"use client\";\n\nimport { Stack, Text } from \"@mantine/core\";\n\nimport type { ChatResponseProps } from \"./types\";\n\nimport { Caveat } from \"../../caveat/caveat\";\nimport { CitationsList } from \"../../citation/citation\";\nimport { FollowUp } from \"../../follow-up/follow-up\";\nimport { Regenerate } from \"../../regenerate/regenerate\";\nimport { StreamOfThought } from \"../../stream-of-thought/stream-of-thought\";\n\nexport function ChatResponse({\n  content,\n  steps,\n  isStreaming = false,\n  citations,\n  onRegenerate,\n  isRegenerating = false,\n  caveat,\n  followUps,\n  onSelectFollowUp,\n}: ChatResponseProps) {\n  return (\n    <Stack gap=\"md\">\n      <StreamOfThought steps={steps} isStreaming={isStreaming} />\n      <Text style={{ whiteSpace: \"pre-wrap\" }}>{content}</Text>\n      <CitationsList citations={citations} />\n      {caveat ? <Caveat message={caveat} variant=\"inline\" /> : null}\n      <div>\n        <Regenerate\n          onRegenerate={onRegenerate}\n          isRegenerating={isRegenerating}\n        />\n      </div>\n      <FollowUp followUps={followUps} onSelect={onSelectFollowUp} />\n    </Stack>\n  );\n}\n"
+        },
+        {
+          "name": "types.ts",
+          "content": "import { type ReactNode } from \"react\";\n\n// ── Governor Patterns ──\n\nexport interface ThoughtStep {\n  id: string;\n  type: \"thinking\" | \"action\" | \"tool_call\" | \"result\";\n  content: string;\n  timestamp: Date;\n  metadata?: Record<string, unknown>;\n}\n\nexport interface CitationItem {\n  id: string;\n  source: string;\n  url?: string;\n  snippet: string;\n  relevance?: number;\n}\n\n// ── Additional Wayfinder Patterns ──\n\nexport interface FollowUpItem {\n  id: string;\n  text: string;\n  icon?: ReactNode;\n  category?: string;\n}\n\n/**\n * Chat response block: one assistant message. Stream of Thought, Citation,\n * Regenerate, Caveat and Follow-up. Presentational and controlled.\n */\nexport interface ChatResponseProps {\n  /** The answer text. */\n  content: string;\n  /** The reasoning behind the answer. */\n  steps: ThoughtStep[];\n  isStreaming?: boolean;\n  citations: CitationItem[];\n  onRegenerate: () => void;\n  isRegenerating?: boolean;\n  /** A warning about the answer, such as its limits. Hidden when unset. */\n  caveat?: string;\n  followUps: FollowUpItem[];\n  onSelectFollowUp: (followUp: FollowUpItem) => void;\n}\n"
+        }
+      ],
+      "dependencies": [
+        "@mantine/core@^9"
+      ]
+    },
+    "antd": {
+      "files": [
+        {
+          "name": "chat-response.tsx",
+          "content": "\"use client\";\n\nimport { Flex, Typography } from \"antd\";\n\nimport type { ChatResponseProps } from \"./types\";\n\nimport { Caveat } from \"../../caveat/caveat\";\nimport { CitationsList } from \"../../citation/citation\";\nimport { FollowUp } from \"../../follow-up/follow-up\";\nimport { Regenerate } from \"../../regenerate/regenerate\";\nimport { StreamOfThought } from \"../../stream-of-thought/stream-of-thought\";\n\nexport function ChatResponse({\n  content,\n  steps,\n  isStreaming = false,\n  citations,\n  onRegenerate,\n  isRegenerating = false,\n  caveat,\n  followUps,\n  onSelectFollowUp,\n}: ChatResponseProps) {\n  return (\n    <Flex vertical gap=\"middle\">\n      <StreamOfThought steps={steps} isStreaming={isStreaming} />\n      <Typography.Paragraph style={{ whiteSpace: \"pre-wrap\", marginBottom: 0 }}>\n        {content}\n      </Typography.Paragraph>\n      <CitationsList citations={citations} />\n      {caveat ? <Caveat message={caveat} variant=\"inline\" /> : null}\n      <div>\n        <Regenerate\n          onRegenerate={onRegenerate}\n          isRegenerating={isRegenerating}\n        />\n      </div>\n      <FollowUp followUps={followUps} onSelect={onSelectFollowUp} />\n    </Flex>\n  );\n}\n"
+        },
+        {
+          "name": "types.ts",
+          "content": "import { type ReactNode } from \"react\";\n\n// ── Governor Patterns ──\n\nexport interface ThoughtStep {\n  id: string;\n  type: \"thinking\" | \"action\" | \"tool_call\" | \"result\";\n  content: string;\n  timestamp: Date;\n  metadata?: Record<string, unknown>;\n}\n\nexport interface CitationItem {\n  id: string;\n  source: string;\n  url?: string;\n  snippet: string;\n  relevance?: number;\n}\n\n// ── Additional Wayfinder Patterns ──\n\nexport interface FollowUpItem {\n  id: string;\n  text: string;\n  icon?: ReactNode;\n  category?: string;\n}\n\n/**\n * Chat response block: one assistant message. Stream of Thought, Citation,\n * Regenerate, Caveat and Follow-up. Presentational and controlled.\n */\nexport interface ChatResponseProps {\n  /** The answer text. */\n  content: string;\n  /** The reasoning behind the answer. */\n  steps: ThoughtStep[];\n  isStreaming?: boolean;\n  citations: CitationItem[];\n  onRegenerate: () => void;\n  isRegenerating?: boolean;\n  /** A warning about the answer, such as its limits. Hidden when unset. */\n  caveat?: string;\n  followUps: FollowUpItem[];\n  onSelectFollowUp: (followUp: FollowUpItem) => void;\n}\n"
+        }
+      ],
+      "dependencies": [
+        "antd@^6"
+      ]
+    },
+    "shadcn": {
+      "files": [
+        {
+          "name": "chat-response.tsx",
+          "content": "\"use client\";\n\nimport type { ChatResponseProps } from \"./types\";\n\nimport { Caveat } from \"../../caveat/caveat\";\nimport { CitationsList } from \"../../citation/citation\";\nimport { FollowUp } from \"../../follow-up/follow-up\";\nimport { Regenerate } from \"../../regenerate/regenerate\";\nimport { StreamOfThought } from \"../../stream-of-thought/stream-of-thought\";\n\nexport function ChatResponse({\n  content,\n  steps,\n  isStreaming = false,\n  citations,\n  onRegenerate,\n  isRegenerating = false,\n  caveat,\n  followUps,\n  onSelectFollowUp,\n}: ChatResponseProps) {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <StreamOfThought steps={steps} isStreaming={isStreaming} />\n      <p className=\"whitespace-pre-wrap text-sm leading-relaxed\">{content}</p>\n      <CitationsList citations={citations} />\n      {caveat ? <Caveat message={caveat} variant=\"inline\" /> : null}\n      <div>\n        <Regenerate\n          onRegenerate={onRegenerate}\n          isRegenerating={isRegenerating}\n        />\n      </div>\n      <FollowUp followUps={followUps} onSelect={onSelectFollowUp} />\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "types.ts",
+          "content": "import { type ReactNode } from \"react\";\n\n// ── Governor Patterns ──\n\nexport interface ThoughtStep {\n  id: string;\n  type: \"thinking\" | \"action\" | \"tool_call\" | \"result\";\n  content: string;\n  timestamp: Date;\n  metadata?: Record<string, unknown>;\n}\n\nexport interface CitationItem {\n  id: string;\n  source: string;\n  url?: string;\n  snippet: string;\n  relevance?: number;\n}\n\n// ── Additional Wayfinder Patterns ──\n\nexport interface FollowUpItem {\n  id: string;\n  text: string;\n  icon?: ReactNode;\n  category?: string;\n}\n\n/**\n * Chat response block: one assistant message. Stream of Thought, Citation,\n * Regenerate, Caveat and Follow-up. Presentational and controlled.\n */\nexport interface ChatResponseProps {\n  /** The answer text. */\n  content: string;\n  /** The reasoning behind the answer. */\n  steps: ThoughtStep[];\n  isStreaming?: boolean;\n  citations: CitationItem[];\n  onRegenerate: () => void;\n  isRegenerating?: boolean;\n  /** A warning about the answer, such as its limits. Hidden when unset. */\n  caveat?: string;\n  followUps: FollowUpItem[];\n  onSelectFollowUp: (followUp: FollowUpItem) => void;\n}\n"
         }
       ],
       "dependencies": []

@@ -108,6 +108,28 @@ describe("buildRegistry (every implementation)", () => {
     );
   });
 
+  it("emits the chat welcome and chat response blocks in every UI library, listing exactly their pattern items for shadcn", () => {
+    const expected = {
+      "chat-welcome": ["initial-cta", "suggestions", "templates", "disclosure"],
+      "chat-response": [
+        "stream-of-thought",
+        "citation",
+        "regenerate",
+        "caveat",
+        "follow-up",
+      ],
+    };
+    for (const [slug, patterns] of Object.entries(expected)) {
+      for (const uiLibrary of UI_LIBRARIES) {
+        expect(items.map((i) => i.name)).toContain(`${slug}-${uiLibrary}`);
+      }
+      const shadcn = items.find((i) => i.name === `${slug}-shadcn`);
+      expect([...(shadcn?.registryDependencies ?? [])].sort()).toEqual(
+        patterns.map((id) => `${REGISTRY_BASE_URL}/r/${id}-shadcn.json`).sort(),
+      );
+    }
+  });
+
   it("targets universal block items at components/patternbase/blocks/<slug>/", () => {
     for (const name of ["chat-composer-antd", "chat-composer-mantine"]) {
       const item = items.find((i) => i.name === name);

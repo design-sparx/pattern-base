@@ -11,6 +11,8 @@ import {
   Caveat as AntCaveat,
   ChainedAction as AntChainedAction,
   ChatComposer as AntChatComposer,
+  ChatResponse as AntChatResponse,
+  ChatWelcome as AntChatWelcome,
   CitationsList as AntCitationsList,
   Color as AntColor,
   Connectors as AntConnectors,
@@ -124,9 +126,19 @@ import {
 } from "@/data/demo-data";
 
 import { useChatComposerDemo } from "./chat-composer-demo";
+import { useChatResponseDemo } from "./chat-response-demo";
+import { useChatWelcomeDemo } from "./chat-welcome-demo";
 
 function ChatComposerPreview() {
   return <AntChatComposer {...useChatComposerDemo()} />;
+}
+
+function ChatWelcomePreview() {
+  return <AntChatWelcome {...useChatWelcomeDemo()} />;
+}
+
+function ChatResponsePreview() {
+  return <AntChatResponse {...useChatResponseDemo()} />;
 }
 
 const noop = () => {
@@ -693,4 +705,6 @@ export const antdPreviewCatalog: Record<
   ),
 
   "chat-composer": ChatComposerPreview,
+  "chat-response": ChatResponsePreview,
+  "chat-welcome": ChatWelcomePreview,
 };
