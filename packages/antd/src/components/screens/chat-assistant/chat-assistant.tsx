@@ -182,10 +182,14 @@ export function ChatAssistant({
             )}
           </Flex>
         </div>
+        {/* The composer is tall; cap it so the thread keeps most of the height. */}
         <div
           style={{
             padding: token.padding,
             borderTop: `1px solid ${token.colorBorderSecondary}`,
+            maxHeight: "55%",
+            overflowY: "auto",
+            flexShrink: 0,
           }}
         >
           <div style={{ maxWidth: 768, margin: "0 auto" }}>

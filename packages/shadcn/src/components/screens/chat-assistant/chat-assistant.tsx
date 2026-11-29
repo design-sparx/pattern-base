@@ -73,53 +73,58 @@ export function ChatAssistant({
   onRegenerate,
   onSelectFollowUp,
 }: ChatAssistantProps) {
+  // Container queries style descendants, never the container itself, so the
+  // row/column switch lives on the inner wrapper.
   return (
-    <div className="@container @2xl:flex-row flex h-full min-h-0 w-full flex-col">
-      <ConversationList
-        conversations={conversations}
-        activeConversationId={activeConversationId}
-        onSelectConversation={onSelectConversation}
-        onNewConversation={onNewConversation}
-      />
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <ScrollArea className="min-h-0 flex-1">
-          <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-4">
-            {messages.length === 0 ? (
-              <ChatWelcome {...welcome} />
-            ) : (
-              messages.map((message) =>
-                message.role === "user" ? (
-                  <p
-                    key={message.id}
-                    className="bg-muted max-w-[85%] self-end whitespace-pre-wrap rounded-2xl px-4 py-2 text-sm"
-                  >
-                    {message.content}
-                  </p>
-                ) : (
-                  <ChatResponse
-                    key={message.id}
-                    content={message.content}
-                    steps={message.steps ?? []}
-                    isStreaming={message.isStreaming}
-                    citations={message.citations ?? []}
-                    onRegenerate={() => {
-                      onRegenerate(message.id);
-                    }}
-                    isRegenerating={message.isRegenerating}
-                    caveat={message.caveat}
-                    followUps={message.followUps ?? []}
-                    onSelectFollowUp={(followUp) => {
-                      onSelectFollowUp(message.id, followUp);
-                    }}
-                  />
-                ),
-              )
-            )}
-          </div>
-        </ScrollArea>
-        <div className="border-t p-4">
-          <div className="mx-auto w-full max-w-3xl">
-            <ChatComposer {...composer} />
+    <div className="@container h-full min-h-0 w-full">
+      <div className="@2xl:flex-row flex h-full min-h-0 w-full flex-col">
+        <ConversationList
+          conversations={conversations}
+          activeConversationId={activeConversationId}
+          onSelectConversation={onSelectConversation}
+          onNewConversation={onNewConversation}
+        />
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+          <ScrollArea className="min-h-0 flex-1">
+            <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-4">
+              {messages.length === 0 ? (
+                <ChatWelcome {...welcome} />
+              ) : (
+                messages.map((message) =>
+                  message.role === "user" ? (
+                    <p
+                      key={message.id}
+                      className="bg-muted max-w-[85%] self-end whitespace-pre-wrap rounded-2xl px-4 py-2 text-sm"
+                    >
+                      {message.content}
+                    </p>
+                  ) : (
+                    <ChatResponse
+                      key={message.id}
+                      content={message.content}
+                      steps={message.steps ?? []}
+                      isStreaming={message.isStreaming}
+                      citations={message.citations ?? []}
+                      onRegenerate={() => {
+                        onRegenerate(message.id);
+                      }}
+                      isRegenerating={message.isRegenerating}
+                      caveat={message.caveat}
+                      followUps={message.followUps ?? []}
+                      onSelectFollowUp={(followUp) => {
+                        onSelectFollowUp(message.id, followUp);
+                      }}
+                    />
+                  ),
+                )
+              )}
+            </div>
+          </ScrollArea>
+          {/* The composer is tall; cap it so the thread keeps most of the height. */}
+          <div className="max-h-[55%] shrink-0 overflow-y-auto border-t p-4">
+            <div className="mx-auto w-full max-w-3xl">
+              <ChatComposer {...composer} />
+            </div>
           </div>
         </div>
       </div>

@@ -161,7 +161,12 @@ export function ChatAssistant({
             )}
           </Stack>
         </ScrollArea>
-        <Box p="md" style={{ borderTop: BORDER }}>
+        {/* The composer is tall; cap it so the thread keeps most of the height. */}
+        <Box
+          p="md"
+          mah="55%"
+          style={{ borderTop: BORDER, overflowY: "auto", flexShrink: 0 }}
+        >
           <Box maw={768} mx="auto">
             <ChatComposer {...composer} />
           </Box>

@@ -49,7 +49,7 @@ export function useChatAssistantDemo(): ChatAssistantProps {
   const [conversations, setConversations] = useState(initialConversations);
   const [activeId, setActiveId] = useState("components");
   const [threads, setThreads] = useState(initialThreads);
-  const composer = useChatComposerDemo();
+  const composer = useChatComposerDemo([]);
   const welcome = useChatWelcomeDemo();
 
   const append = (...added: ChatAssistantMessage[]) => {
