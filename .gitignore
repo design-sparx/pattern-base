@@ -39,3 +39,6 @@ apps/docs/public/.r-next/
 fixtures/*/node_modules/
 fixtures/*/.next/
 fixtures/*/next-env.d.ts
+
+# local working files (screenshots, notes), per PR in .scratch/pr-<number>/
+.scratch/
