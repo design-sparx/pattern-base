@@ -1,5 +1,14 @@
 import { DeleteOutlined, ExportOutlined } from "@ant-design/icons";
-import { Button, Card, List, Space, Table, Tag, Typography } from "antd";
+import {
+  Button,
+  Card,
+  Empty,
+  Space,
+  Table,
+  Tag,
+  theme,
+  Typography,
+} from "antd";
 
 import type { DataOwnershipProps } from "@patternbase/core";
 
@@ -50,6 +59,7 @@ export function DataOwnershipList({
   onDeleteAll,
   title,
 }: DataOwnershipPartProps) {
+  const { token } = theme.useToken();
   return (
     <Card size="small">
       <DataOwnershipHeader
@@ -58,33 +68,29 @@ export function DataOwnershipList({
         onDeleteAll={onDeleteAll}
       />
 
-      <List
-        size="small"
-        dataSource={items}
-        renderItem={(item) => (
-          <List.Item
-            actions={
-              item.deletable && onDelete
-                ? [
-                    <Button
-                      key="delete"
-                      variant="text"
-                      danger
-                      size="small"
-                      aria-label="Delete"
-                      icon={<DeleteOutlined aria-hidden="true" />}
-                      onClick={() => {
-                        onDelete(item.id);
-                      }}
-                    />,
-                  ]
-                : undefined
-            }
-          >
-            <List.Item.Meta
-              title={<Text style={{ fontSize: 13 }}>{item.dataType}</Text>}
-              description={
-                <div>
+      {items.length === 0 ? (
+        <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} />
+      ) : (
+        <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+          {items.map((item, index) => (
+            <li
+              key={item.id}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                padding: "8px 16px",
+                borderBottom:
+                  index < items.length - 1
+                    ? `1px solid ${token.colorSplit}`
+                    : "none",
+              }}
+            >
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ marginBottom: 4 }}>
+                  <Text style={{ fontSize: 13 }}>{item.dataType}</Text>
+                </div>
+                <div style={{ color: token.colorTextDescription }}>
                   {item.description ? (
                     <Text type="secondary" style={{ fontSize: 12 }}>
                       {item.description}
@@ -96,11 +102,31 @@ export function DataOwnershipList({
                     </div>
                   ) : null}
                 </div>
-              }
-            />
-          </List.Item>
-        )}
-      />
+              </div>
+              {item.deletable && onDelete ? (
+                <div
+                  style={{
+                    flex: "0 0 auto",
+                    marginInlineStart: 48,
+                    paddingInlineEnd: 8,
+                  }}
+                >
+                  <Button
+                    variant="text"
+                    danger
+                    size="small"
+                    aria-label="Delete"
+                    icon={<DeleteOutlined aria-hidden="true" />}
+                    onClick={() => {
+                      onDelete(item.id);
+                    }}
+                  />
+                </div>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      )}
     </Card>
   );
 }

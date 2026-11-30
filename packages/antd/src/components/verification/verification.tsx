@@ -1,5 +1,14 @@
 import { SafetyCertificateOutlined } from "@ant-design/icons";
-import { Button, Card, List, Progress, Space, Tag, Typography } from "antd";
+import {
+  Button,
+  Card,
+  Empty,
+  Progress,
+  Space,
+  Tag,
+  theme,
+  Typography,
+} from "antd";
 
 import type { VerificationProps } from "@patternbase/core";
 
@@ -19,6 +28,7 @@ export function Verification({
   showSources = true,
   variant = "list",
 }: Readonly<VerificationProps>) {
+  const { token } = theme.useToken();
   if (variant === "inline") {
     return (
       <Space orientation="vertical" size={8} style={{ width: "100%" }}>
@@ -83,32 +93,47 @@ export function Verification({
         ) : null
       }
     >
-      <List
-        dataSource={claims}
-        rowKey="id"
-        renderItem={(claim) => (
-          <List.Item
-            style={{ cursor: onSelectClaim ? "pointer" : "default" }}
-            onClick={() => {
-              onSelectClaim?.(claim.id);
-            }}
-          >
-            <Space orientation="vertical" size={6} style={{ width: "100%" }}>
-              <Space>
-                <Text>{claim.text}</Text>
-                {claim.status ? (
-                  <Tag color={statusColorMap[claim.status]}>{claim.status}</Tag>
-                ) : null}
+      {claims.length === 0 ? (
+        <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} />
+      ) : (
+        <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+          {claims.map((claim, index) => (
+            <li
+              key={claim.id}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                padding: "12px 0",
+                borderBottom:
+                  index < claims.length - 1
+                    ? `1px solid ${token.colorSplit}`
+                    : "none",
+                cursor: onSelectClaim ? "pointer" : "default",
+              }}
+              onClick={() => {
+                onSelectClaim?.(claim.id);
+              }}
+            >
+              <Space orientation="vertical" size={6} style={{ width: "100%" }}>
+                <Space>
+                  <Text>{claim.text}</Text>
+                  {claim.status ? (
+                    <Tag color={statusColorMap[claim.status]}>
+                      {claim.status}
+                    </Tag>
+                  ) : null}
+                </Space>
+                <Progress
+                  percent={Math.round(claim.confidence * 100)}
+                  size="small"
+                />
+                {showSources ? renderSource(claim) : null}
               </Space>
-              <Progress
-                percent={Math.round(claim.confidence * 100)}
-                size="small"
-              />
-              {showSources ? renderSource(claim) : null}
-            </Space>
-          </List.Item>
-        )}
-      />
+            </li>
+          ))}
+        </ul>
+      )}
     </Card>
   );
 }

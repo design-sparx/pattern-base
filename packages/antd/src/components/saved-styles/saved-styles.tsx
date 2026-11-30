@@ -1,4 +1,13 @@
-import { Button, Card, Input, List, Space, Tag, Typography } from "antd";
+import {
+  Button,
+  Card,
+  Empty,
+  Input,
+  Space,
+  Tag,
+  theme,
+  Typography,
+} from "antd";
 import { useMemo, useState } from "react";
 
 import type { SavedStylesProps } from "@patternbase/core";
@@ -23,6 +32,7 @@ export function SavedStyles({
 
   const saveDisabled = !name.trim();
 
+  const { token } = theme.useToken();
   if (variant === "cards") {
     return (
       <Card size="small" title={title}>
@@ -126,56 +136,69 @@ export function SavedStyles({
           </Button>
         </Space.Compact>
 
-        <List
-          dataSource={visibleStyles}
-          rowKey="id"
-          renderItem={(style) => (
-            <List.Item
-              style={{
-                cursor: "pointer",
-                background:
-                  selectedStyleId === style.id
-                    ? "rgba(22,119,255,0.08)"
-                    : "transparent",
-                borderRadius: 6,
-                paddingInline: 8,
-              }}
-              onClick={() => {
-                onSelectStyle(style.id);
-              }}
-              actions={
-                onDeleteStyle && !style.isDefault
-                  ? [
-                      <Button
-                        key={`delete-${style.id}`}
-                        size="small"
-                        danger
-                        variant="text"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onDeleteStyle(style.id);
-                        }}
-                      >
-                        Delete
-                      </Button>,
-                    ]
-                  : undefined
-              }
-            >
-              <Space orientation="vertical" size={2}>
-                <Space>
-                  <Text strong>{style.name}</Text>
-                  {style.isDefault ? <Tag color="blue">Default</Tag> : null}
+        {visibleStyles.length === 0 ? (
+          <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} />
+        ) : (
+          <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+            {visibleStyles.map((style, index) => (
+              <li
+                key={style.id}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  padding: "12px 8px",
+                  borderBottom:
+                    index < visibleStyles.length - 1
+                      ? `1px solid ${token.colorSplit}`
+                      : "none",
+                  cursor: "pointer",
+                  background:
+                    selectedStyleId === style.id
+                      ? "rgba(22,119,255,0.08)"
+                      : "transparent",
+                  borderRadius: 6,
+                }}
+                onClick={() => {
+                  onSelectStyle(style.id);
+                }}
+              >
+                <Space orientation="vertical" size={2}>
+                  <Space>
+                    <Text strong>{style.name}</Text>
+                    {style.isDefault ? <Tag color="blue">Default</Tag> : null}
+                  </Space>
+                  {style.description ? (
+                    <Text type="secondary" style={{ fontSize: 12 }}>
+                      {style.description}
+                    </Text>
+                  ) : null}
                 </Space>
-                {style.description ? (
-                  <Text type="secondary" style={{ fontSize: 12 }}>
-                    {style.description}
-                  </Text>
+                {onDeleteStyle && !style.isDefault ? (
+                  <div
+                    style={{
+                      flex: "0 0 auto",
+                      marginInlineStart: 48,
+                      paddingInlineEnd: 8,
+                    }}
+                  >
+                    <Button
+                      size="small"
+                      danger
+                      variant="text"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onDeleteStyle(style.id);
+                      }}
+                    >
+                      Delete
+                    </Button>
+                  </div>
                 ) : null}
-              </Space>
-            </List.Item>
-          )}
-        />
+              </li>
+            ))}
+          </ul>
+        )}
       </Space>
     </Card>
   );

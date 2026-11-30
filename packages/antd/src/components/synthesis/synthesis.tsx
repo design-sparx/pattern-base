@@ -2,7 +2,7 @@ import { ReloadOutlined } from "@ant-design/icons";
 import {
   Button,
   Card,
-  List,
+  Empty,
   Progress,
   Space,
   Tag,
@@ -56,67 +56,81 @@ export function Synthesis({
         ) : null
       }
     >
-      <List
-        size="small"
-        dataSource={insights}
-        renderItem={(insight) => (
-          <List.Item>
-            <div style={{ width: "100%" }}>
-              <div
-                style={{ display: "flex", alignItems: "flex-start", gap: 8 }}
-              >
-                {insight.type ? (
-                  <Tag
-                    color={insightTypeColors[insight.type] ?? "default"}
-                    style={{ fontSize: 11, flexShrink: 0 }}
-                  >
-                    {insight.type}
-                  </Tag>
-                ) : null}
-                <Paragraph style={{ fontSize: 13, margin: 0, flex: 1 }}>
-                  {insight.text}
-                </Paragraph>
+      {insights.length === 0 ? (
+        <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} />
+      ) : (
+        <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+          {insights.map((insight, index) => (
+            <li
+              key={insight.id}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                padding: "8px 16px",
+                borderBottom:
+                  index < insights.length - 1
+                    ? `1px solid ${token.colorSplit}`
+                    : "none",
+              }}
+            >
+              <div style={{ width: "100%" }}>
+                <div
+                  style={{ display: "flex", alignItems: "flex-start", gap: 8 }}
+                >
+                  {insight.type ? (
+                    <Tag
+                      color={insightTypeColors[insight.type] ?? "default"}
+                      style={{ fontSize: 11, flexShrink: 0 }}
+                    >
+                      {insight.type}
+                    </Tag>
+                  ) : null}
+                  <Paragraph style={{ fontSize: 13, margin: 0, flex: 1 }}>
+                    {insight.text}
+                  </Paragraph>
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 8,
+                    marginTop: 4,
+                  }}
+                >
+                  {showConfidence && insight.confidence != null ? (
+                    <Progress
+                      percent={Math.round(insight.confidence * 100)}
+                      size="small"
+                      style={{ width: 80 }}
+                      strokeColor={confidenceColor(insight.confidence)}
+                    />
+                  ) : null}
+                  {insight.sourceIds.length > 0 ? (
+                    <Space size={2}>
+                      {insight.sourceIds.map((sid) => {
+                        const src = sources.find((s) => s.id === sid);
+                        return src ? (
+                          <Tag
+                            key={sid}
+                            style={{
+                              fontSize: 10,
+                              cursor: onSourceClick ? "pointer" : undefined,
+                            }}
+                            onClick={() => onSourceClick?.(sid)}
+                          >
+                            {src.title}
+                          </Tag>
+                        ) : null;
+                      })}
+                    </Space>
+                  ) : null}
+                </div>
               </div>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 8,
-                  marginTop: 4,
-                }}
-              >
-                {showConfidence && insight.confidence != null ? (
-                  <Progress
-                    percent={Math.round(insight.confidence * 100)}
-                    size="small"
-                    style={{ width: 80 }}
-                    strokeColor={confidenceColor(insight.confidence)}
-                  />
-                ) : null}
-                {insight.sourceIds.length > 0 ? (
-                  <Space size={2}>
-                    {insight.sourceIds.map((sid) => {
-                      const src = sources.find((s) => s.id === sid);
-                      return src ? (
-                        <Tag
-                          key={sid}
-                          style={{
-                            fontSize: 10,
-                            cursor: onSourceClick ? "pointer" : undefined,
-                          }}
-                          onClick={() => onSourceClick?.(sid)}
-                        >
-                          {src.title}
-                        </Tag>
-                      ) : null;
-                    })}
-                  </Space>
-                ) : null}
-              </div>
-            </div>
-          </List.Item>
-        )}
-      />
+            </li>
+          ))}
+        </ul>
+      )}
       {showSources && sources.length > 0 ? (
         <div style={{ marginTop: 12 }}>
           <Text
