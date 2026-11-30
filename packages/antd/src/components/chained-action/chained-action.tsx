@@ -51,7 +51,7 @@ export function ChainedAction({
       ) : null}
 
       <Steps
-        direction="vertical"
+        orientation="vertical"
         size="small"
         items={steps.map((step) => ({
           title: (
@@ -70,7 +70,7 @@ export function ChainedAction({
               {step.label}
             </span>
           ),
-          description: (
+          content: (
             <div>
               {step.description ? (
                 <Text type="secondary" style={{ fontSize: 12 }}>

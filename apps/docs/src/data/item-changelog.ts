@@ -1,15 +1,16 @@
 import type { Framework } from "@/lib/workbench-params";
 
 /**
- * Per-pattern changelog: the maintained source behind the "Recent changes"
- * list on every pattern page (see AGENTS.md, "Pattern changelog").
+ * Per-item changelog: the maintained source behind the "Recent changes"
+ * list on every pattern page (see AGENTS.md, "Item changelog"). Keyed by
+ * item slug, so blocks and screens can use it too.
  *
  * One entry per user-visible change to an implementation's installed files
- * (the `src/components/<id>/` folder in each UI library package). Add the entry in the same PR as the
+ * (the `src/components/<slug>/` folder in each UI library package). Add the entry in the same PR as the
  * change. Entries are not derived from git history: commits carry no
  * per-pattern scope and CI/Netlify clones can be shallow.
  */
-export interface PatternChangelogEntry {
+export interface ItemChangelogEntry {
   /** A released version heading in CHANGELOG.md, or `unreleased`. */
   version: string;
   /** ISO date (YYYY-MM-DD) of the change. */
@@ -20,10 +21,26 @@ export interface PatternChangelogEntry {
   uiLibraries: readonly Framework[];
 }
 
-/** Keyed by pattern id; each list is newest first. */
-export const patternChangelog: Readonly<
-  Record<string, readonly PatternChangelogEntry[]>
+/** Keyed by item slug (pattern, block or screen); each list is newest first. */
+export const itemChangelog: Readonly<
+  Record<string, readonly ItemChangelogEntry[]>
 > = {
+  "open-input": [
+    {
+      version: "unreleased",
+      date: "2026-11-30",
+      summary:
+        "New optional clearOnSubmit prop (default true) keeps the submitted text in the field when set to false.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+    {
+      version: "unreleased",
+      date: "2026-11-29",
+      summary:
+        "New optional value and onChange props make the field controlled, so a parent can own the text.",
+      uiLibraries: ["mantine", "antd", "shadcn"],
+    },
+  ],
   "follow-up": [
     {
       version: "unreleased",
@@ -249,10 +266,6 @@ export const patternChangelog: Readonly<
   ],
 };
 
-export function getPatternChangelog(
-  patternId: string,
-): readonly PatternChangelogEntry[] {
-  return Object.hasOwn(patternChangelog, patternId)
-    ? (patternChangelog[patternId] ?? [])
-    : [];
+export function getItemChangelog(slug: string): readonly ItemChangelogEntry[] {
+  return Object.hasOwn(itemChangelog, slug) ? (itemChangelog[slug] ?? []) : [];
 }

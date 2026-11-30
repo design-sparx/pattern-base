@@ -39,7 +39,7 @@ export function Modes({
 
   return (
     <Card title={title} size="small">
-      <Space direction="vertical" style={{ width: "100%" }} size={10}>
+      <Space orientation="vertical" style={{ width: "100%" }} size={10}>
         <Segmented
           block
           options={enabledModes.map((mode) => ({

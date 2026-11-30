@@ -82,7 +82,7 @@ export function Madlibs({
           {description}
         </Paragraph>
       ) : null}
-      <Space direction="vertical" style={{ width: "100%" }} size={12}>
+      <Space orientation="vertical" style={{ width: "100%" }} size={12}>
         {variables.map((v) => (
           <div key={v.id}>
             <Text

@@ -14,6 +14,20 @@ export const propsData: Record<string, PropDefinition[]> = {
       description: "Placeholder text for the input field",
     },
     {
+      name: "value",
+      type: "string",
+      default: "undefined",
+      description:
+        "Makes the field controlled. Leave unset for the field to keep its own text",
+    },
+    {
+      name: "onChange",
+      type: "(value: string) => void",
+      default: "undefined",
+      description:
+        'Called with the new text on every edit, and with "" after a submit',
+    },
+    {
       name: "onSubmit",
       type: "(prompt: string) => void",
       description: "Callback fired when the user submits a prompt",
@@ -1022,6 +1036,925 @@ export const propsData: Record<string, PropDefinition[]> = {
       type: '"list" | "cards"',
       default: '"list"',
       description: "Visual presentation style for source items",
+    },
+  ],
+  "chat-composer": [
+    {
+      name: "value",
+      type: "string",
+      description: "The prompt text",
+    },
+    {
+      name: "onChange",
+      type: "(value: string) => void",
+      description: "Called when the prompt text changes",
+    },
+    {
+      name: "onSend",
+      type: "(prompt: string) => void",
+      description: "Called when the user sends the prompt",
+    },
+    {
+      name: "isLoading",
+      type: "boolean",
+      default: "false",
+      description: "Disables the input while a response is generated",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      default: '"Ask anything..."',
+      description: "Placeholder text for the prompt field",
+    },
+    {
+      name: "attachments",
+      type: "AttachmentItem[]",
+      description: "Files attached to the prompt",
+    },
+    {
+      name: "onAddFiles",
+      type: "(files: File[]) => void",
+      description: "Called with the files the user adds",
+    },
+    {
+      name: "onRemoveFile",
+      type: "(id: string) => void",
+      description: "Called with the id of the file the user removes",
+    },
+    {
+      name: "modes",
+      type: "ModeOption[]",
+      description: "The modes the user can choose between",
+    },
+    {
+      name: "selectedModeId",
+      type: "string",
+      description: "The id of the selected mode",
+    },
+    {
+      name: "onModeChange",
+      type: "(modeId: string) => void",
+      description: "Called when the user picks a mode",
+    },
+    {
+      name: "models",
+      type: "ModelInfo[]",
+      description: "The models the user can choose between",
+    },
+    {
+      name: "selectedModelId",
+      type: "string",
+      description: "The id of the selected model",
+    },
+    {
+      name: "onSelectModel",
+      type: "(modelId: string) => void",
+      description: "Called when the user picks a model",
+    },
+    {
+      name: "enhancedPrompt",
+      type: "string",
+      default: "undefined",
+      description:
+        "The suggested rewrite of the prompt, once your app has produced one",
+    },
+    {
+      name: "isEnhancing",
+      type: "boolean",
+      default: "false",
+      description: "Disables the Enhance button while a rewrite is generated",
+    },
+    {
+      name: "onEnhance",
+      type: "(prompt: string) => void",
+      description:
+        "Called when the user asks for a rewrite. Return it as enhancedPrompt",
+    },
+  ],
+  "chat-welcome": [
+    {
+      name: "title",
+      type: "string",
+      description: "The greeting shown above the actions",
+    },
+    {
+      name: "subtitle",
+      type: "string",
+      default: "undefined",
+      description: "A line of supporting text under the title",
+    },
+    {
+      name: "actions",
+      type: "InitialCtaAction[]",
+      description: "The main ways to begin a conversation",
+    },
+    {
+      name: "onAction",
+      type: "(action: InitialCtaAction) => void",
+      description: "Called when the user picks one of the actions",
+    },
+    {
+      name: "suggestions",
+      type: "StarterPrompt[]",
+      description: "Starter prompts the user can pick from",
+    },
+    {
+      name: "onSelectSuggestion",
+      type: "(prompt: StarterPrompt) => void",
+      description: "Called when the user picks a suggestion",
+    },
+    {
+      name: "templates",
+      type: "TemplateItem[]",
+      description: "Reusable prompts, some with blanks to fill in",
+    },
+    {
+      name: "onSelectTemplate",
+      type: "(template: TemplateItem, variables?: Record<string, string>) => void",
+      description: "Called when the user picks a template",
+    },
+    {
+      name: "model",
+      type: "string",
+      default: "undefined",
+      description: "The model named in the AI disclosure",
+    },
+  ],
+  "chat-response": [
+    {
+      name: "content",
+      type: "string",
+      description: "The answer text",
+    },
+    {
+      name: "steps",
+      type: "ThoughtStep[]",
+      description: "The reasoning behind the answer",
+    },
+    {
+      name: "isStreaming",
+      type: "boolean",
+      default: "false",
+      description: "Shows that the reasoning is still being produced",
+    },
+    {
+      name: "citations",
+      type: "CitationItem[]",
+      description: "The sources the answer draws on",
+    },
+    {
+      name: "onRegenerate",
+      type: "() => void",
+      description: "Called when the user asks for another answer",
+    },
+    {
+      name: "isRegenerating",
+      type: "boolean",
+      default: "false",
+      description: "Disables the Regenerate button while a new answer is made",
+    },
+    {
+      name: "caveat",
+      type: "string",
+      default: "undefined",
+      description: "A warning about the answer. Hidden when unset",
+    },
+    {
+      name: "followUps",
+      type: "FollowUpItem[]",
+      description: "Suggested next questions",
+    },
+    {
+      name: "onSelectFollowUp",
+      type: "(followUp: FollowUpItem) => void",
+      description: "Called when the user picks a follow-up",
+    },
+  ],
+  "chat-assistant": [
+    {
+      name: "conversations",
+      type: "ChatAssistantConversation[]",
+      description: "The conversations listed in the sidebar",
+    },
+    {
+      name: "activeConversationId",
+      type: "string",
+      default: "undefined",
+      description: "The conversation shown in the thread",
+    },
+    {
+      name: "onSelectConversation",
+      type: "(conversationId: string) => void",
+      description: "Called when the user picks a conversation",
+    },
+    {
+      name: "onNewConversation",
+      type: "() => void",
+      description: "Called when the user starts a new chat",
+    },
+    {
+      name: "messages",
+      type: "ChatAssistantMessage[]",
+      description:
+        "The thread. Assistant messages carry the data for their Chat response block. While it is empty the welcome shows instead",
+    },
+    {
+      name: "welcome",
+      type: "ChatWelcomeProps",
+      description:
+        "Props for the Chat welcome block shown before the first message",
+    },
+    {
+      name: "composer",
+      type: "ChatComposerProps",
+      description:
+        "Props for the Chat composer block: prompt, files, mode, model and onSend",
+    },
+    {
+      name: "onRegenerate",
+      type: "(messageId: string) => void",
+      description: "Called when the user asks for another answer to a message",
+    },
+    {
+      name: "onSelectFollowUp",
+      type: "(messageId: string, followUp: FollowUpItem) => void",
+      description: "Called when the user picks a follow-up under a message",
+    },
+  ],
+  "agent-plan-review": [
+    {
+      name: "title",
+      type: "string",
+      default: '"Plan"',
+      description: "Heading of the plan",
+    },
+    {
+      name: "steps",
+      type: "ActionPlanStep[]",
+      description: "The steps the agent proposes to take",
+    },
+    {
+      name: "onStepClick",
+      type: "(stepId: string) => void",
+      default: "undefined",
+      description: "Called when the user opens a step",
+    },
+    {
+      name: "breakdown",
+      type: "CostBreakdown",
+      description: "What running the plan is expected to cost",
+    },
+    {
+      name: "currency",
+      type: "string",
+      default: '"USD"',
+      description: "Currency the cost is shown in",
+    },
+    {
+      name: "consentItems",
+      type: "ConsentItem[]",
+      description: "What the user is asked to allow before the agent starts",
+    },
+    {
+      name: "onApprove",
+      type: "(acceptedIds: string[]) => void",
+      description:
+        "Called with the ids of the allowed consent items when the user approves",
+    },
+    {
+      name: "onReject",
+      type: "() => void",
+      description: "Called when the user rejects the plan",
+    },
+    {
+      name: "controls",
+      type: "ControlCapability[]",
+      description: "What the agent may do while it runs",
+    },
+    {
+      name: "onToggleControl",
+      type: "(controlId: string, enabled: boolean) => void",
+      description: "Called when the user switches a control",
+    },
+  ],
+  "agent-run-progress": [
+    {
+      name: "steps",
+      type: "ThoughtStep[]",
+      description: "What the agent is thinking and doing now",
+    },
+    {
+      name: "isStreaming",
+      type: "boolean",
+      default: "false",
+      description: "Shows that the agent is still working",
+    },
+    {
+      name: "claims",
+      type: "VerificationClaim[]",
+      description: "Claims the agent made, with how far each is verified",
+    },
+    {
+      name: "onRunVerification",
+      type: "() => void",
+      default: "undefined",
+      description: "Called when the user asks to verify the claims",
+    },
+    {
+      name: "onSelectClaim",
+      type: "(claimId: string) => void",
+      default: "undefined",
+      description: "Called when the user opens a claim",
+    },
+    {
+      name: "controls",
+      type: "ControlCapability[]",
+      description: "What the agent may do; the user can change it mid-run",
+    },
+    {
+      name: "onToggleControl",
+      type: "(controlId: string, enabled: boolean) => void",
+      description: "Called when the user switches a control",
+    },
+    {
+      name: "entries",
+      type: "FootprintEntry[]",
+      description: "The actions the agent has taken so far",
+    },
+    {
+      name: "onEntryClick",
+      type: "(entryId: string) => void",
+      default: "undefined",
+      description: "Called when the user opens an action",
+    },
+    {
+      name: "onClearEntries",
+      type: "() => void",
+      default: "undefined",
+      description: "Called when the user clears the action history",
+    },
+  ],
+  "agent-memory-panel": [
+    {
+      name: "memories",
+      type: "MemoryEntry[]",
+      description: "What the agent remembers about the user",
+    },
+    {
+      name: "onEditMemory",
+      type: "(memoryId: string, value: string) => void",
+      description: "Called when the user edits a memory",
+    },
+    {
+      name: "onDeleteMemory",
+      type: "(memoryId: string) => void",
+      description: "Called when the user deletes a memory",
+    },
+    {
+      name: "dataItems",
+      type: "DataOwnershipItem[]",
+      description: "The kinds of data the agent stores about the user",
+    },
+    {
+      name: "onDeleteData",
+      type: "(dataId: string) => void",
+      description: "Called when the user deletes one kind of stored data",
+    },
+    {
+      name: "onExportData",
+      type: "() => void",
+      description: "Called when the user exports their data",
+    },
+    {
+      name: "onDeleteAllData",
+      type: "() => void",
+      description: "Called when the user deletes all their data",
+    },
+    {
+      name: "incognito",
+      type: "boolean",
+      description: "Whether the agent is working without saving anything",
+    },
+    {
+      name: "onToggleIncognito",
+      type: "(enabled: boolean) => void",
+      description: "Called when the user turns incognito on or off",
+    },
+    {
+      name: "onEndIncognitoSession",
+      type: "() => void",
+      default: "undefined",
+      description: "Called when the user ends the incognito session",
+    },
+    {
+      name: "incognitoDescription",
+      type: "string",
+      default: "undefined",
+      description: "Explains what incognito does here",
+    },
+    {
+      name: "retentionNotice",
+      type: "string",
+      default: "undefined",
+      description: "What happens to data when the incognito session ends",
+    },
+  ],
+  "agent-workspace": [
+    {
+      name: "taskTitle",
+      type: "string",
+      description: "The task the agent is working on, shown above the blocks",
+    },
+    {
+      name: "planReview",
+      type: "AgentPlanReviewProps",
+      description:
+        "Props for the Agent plan review block: steps, cost, consent and controls",
+    },
+    {
+      name: "runProgress",
+      type: "AgentRunProgressProps",
+      description:
+        "Props for the Agent run progress block: reasoning, claims, controls and actions",
+    },
+    {
+      name: "memoryPanel",
+      type: "AgentMemoryPanelProps",
+      description:
+        "Props for the Agent memory panel block: memories, stored data and incognito",
+    },
+  ],
+  "writing-inline-toolbar": [
+    {
+      name: "selectedText",
+      type: "string",
+      description: "The passage the user selected in the editor",
+    },
+    {
+      name: "actions",
+      type: "InlineActionItem[]",
+      description: "Quick actions on the selection, such as copy or delete",
+    },
+    {
+      name: "onAction",
+      type: "(actionId: string) => void",
+      description: "Called when the user picks a quick action",
+    },
+    {
+      name: "transformOptions",
+      type: "TransformOption[]",
+      description:
+        "Ways to rewrite the selection, such as shorter or more formal",
+    },
+    {
+      name: "onTransform",
+      type: "(optionId: string) => void",
+      description: "Called when the user picks a transformation",
+    },
+    {
+      name: "transformedText",
+      type: "string",
+      default: "undefined",
+      description: "The rewritten selection, shown in place of the original",
+    },
+    {
+      name: "isTransforming",
+      type: "boolean",
+      default: "false",
+      description: "Shows that a transformation is running",
+    },
+    {
+      name: "onExpand",
+      type: "() => void",
+      description: "Called when the user asks to expand the selection",
+    },
+    {
+      name: "expandedText",
+      type: "string",
+      default: "undefined",
+      description: "The expanded selection",
+    },
+    {
+      name: "isExpanding",
+      type: "boolean",
+      default: "false",
+      description: "Shows that the expansion is running",
+    },
+    {
+      name: "summary",
+      type: "string",
+      description: "A short summary of the selection",
+    },
+    {
+      name: "onRegenerateSummary",
+      type: "() => void",
+      default: "undefined",
+      description: "Called when the user asks for a new summary",
+    },
+    {
+      name: "onCopySummary",
+      type: "() => void",
+      default: "undefined",
+      description: "Called when the user copies the summary",
+    },
+    {
+      name: "isSummarizing",
+      type: "boolean",
+      default: "false",
+      description: "Shows that the summary is being written",
+    },
+    {
+      name: "restyleOptions",
+      type: "RestyleOption[]",
+      description: "Writing styles the selection can be rewritten in",
+    },
+    {
+      name: "onRestyle",
+      type: "(optionId: string) => void",
+      description: "Called when the user picks a style",
+    },
+    {
+      name: "restyledText",
+      type: "string",
+      default: "undefined",
+      description: "The selection rewritten in the chosen style",
+    },
+    {
+      name: "isRestyling",
+      type: "boolean",
+      default: "false",
+      description: "Shows that the restyle is running",
+    },
+  ],
+  "writing-style-panel": [
+    {
+      name: "axes",
+      type: "VoiceToneAxis[]",
+      description: "Voice and tone sliders; each axis carries its own value",
+    },
+    {
+      name: "onChangeAxis",
+      type: "(axisId: string, value: number) => void",
+      description: "Called when the user moves a slider",
+    },
+    {
+      name: "presets",
+      type: "PresetStyle[]",
+      description: "Ready-made styles the user can apply",
+    },
+    {
+      name: "selectedPresetId",
+      type: "string",
+      default: "undefined",
+      description: "The preset currently applied",
+    },
+    {
+      name: "onApplyPreset",
+      type: "(presetId: string, values: Record<string, unknown>) => void",
+      description: "Called when the user applies a preset",
+    },
+    {
+      name: "savedStyles",
+      type: "SavedStyleItem[]",
+      description: "Styles the user saved",
+    },
+    {
+      name: "selectedStyleId",
+      type: "string",
+      default: "undefined",
+      description: "The saved style currently in use",
+    },
+    {
+      name: "onSelectStyle",
+      type: "(styleId: string) => void",
+      description: "Called when the user picks a saved style",
+    },
+    {
+      name: "onSaveStyle",
+      type: "(name: string) => void",
+      description: "Called with the name the user gives the current style",
+    },
+    {
+      name: "onDeleteStyle",
+      type: "(styleId: string) => void",
+      default: "undefined",
+      description: "Called when the user deletes a saved style",
+    },
+  ],
+  "writing-draft-compare": [
+    {
+      name: "variations",
+      type: "VariationItem[]",
+      description: "Alternative takes on the same passage, side by side",
+    },
+    {
+      name: "selectedVariationId",
+      type: "string",
+      default: "undefined",
+      description: "The variation the user picked",
+    },
+    {
+      name: "onSelectVariation",
+      type: "(variationId: string) => void",
+      description: "Called when the user picks a variation",
+    },
+    {
+      name: "drafts",
+      type: "DraftItem[]",
+      description: "The saved versions of the document, oldest first",
+    },
+    {
+      name: "activeDraftId",
+      type: "string",
+      default: "undefined",
+      description: "The draft currently open",
+    },
+    {
+      name: "onSelectDraft",
+      type: "(draftId: string) => void",
+      description: "Called when the user opens a draft",
+    },
+    {
+      name: "onRevertToDraft",
+      type: "(draftId: string) => void",
+      description: "Called when the user reverts the document to a draft",
+    },
+    {
+      name: "onBranchFromDraft",
+      type: "(draftId: string) => void",
+      default: "undefined",
+      description: "Called when the user branches from a draft",
+    },
+    {
+      name: "branches",
+      type: "BranchItem[]",
+      description: "The lines of editing the document has split into",
+    },
+    {
+      name: "activeBranchId",
+      type: "string",
+      default: "undefined",
+      description: "The branch currently open",
+    },
+    {
+      name: "onSelectBranch",
+      type: "(branchId: string) => void",
+      description: "Called when the user switches branch",
+    },
+    {
+      name: "onCreateBranch",
+      type: "(fromBranchId: string) => void",
+      description: "Called when the user branches from a branch",
+    },
+  ],
+  "writing-editor": [
+    {
+      name: "documentTitle",
+      type: "string",
+      description: "The title shown above the document",
+    },
+    {
+      name: "content",
+      type: "string",
+      description: "The text being written",
+    },
+    {
+      name: "onContentChange",
+      type: "(content: string) => void",
+      description: "Called when the user edits the text",
+    },
+    {
+      name: "inlineToolbar",
+      type: "WritingInlineToolbarProps",
+      description:
+        "Props for the Writing inline toolbar block: actions on the selection",
+    },
+    {
+      name: "stylePanel",
+      type: "WritingStylePanelProps",
+      description:
+        "Props for the Writing style panel block: voice, presets and saved styles",
+    },
+    {
+      name: "draftCompare",
+      type: "WritingDraftCompareProps",
+      description:
+        "Props for the Writing draft compare block: variations, drafts and branches",
+    },
+  ],
+  "research-query-bar": [
+    {
+      name: "placeholder",
+      type: "string",
+      default: "undefined",
+      description: "Hint text for the question field",
+    },
+    {
+      name: "query",
+      type: "string",
+      default: "undefined",
+      description:
+        "The question being typed. Leave unset for the field to keep its own text",
+    },
+    {
+      name: "onQueryChange",
+      type: "(query: string) => void",
+      default: "undefined",
+      description: "Called with the new text on every edit",
+    },
+    {
+      name: "onSubmit",
+      type: "(query: string) => void",
+      description: "Called with the question when the user searches",
+    },
+    {
+      name: "isSearching",
+      type: "boolean",
+      default: "undefined",
+      description: "Shows that a search is running",
+    },
+    {
+      name: "filterGroups",
+      type: "FilterGroup[]",
+      description:
+        "Ways to narrow the search, such as date range or source type",
+    },
+    {
+      name: "filterValues",
+      type: "Record<string, unknown>",
+      description: "The current value of each filter group, keyed by group id",
+    },
+    {
+      name: "onChangeFilter",
+      type: "(groupId: string, value: unknown) => void",
+      description: "Called when the user changes a filter",
+    },
+    {
+      name: "onClearFilters",
+      type: "() => void",
+      default: "undefined",
+      description: "Called when the user clears every filter",
+    },
+    {
+      name: "connectors",
+      type: "ConnectorSource[]",
+      description: "The places the research can search",
+    },
+    {
+      name: "onConnect",
+      type: "(sourceId: string) => void",
+      description: "Called when the user connects a source",
+    },
+    {
+      name: "onDisconnect",
+      type: "(sourceId: string) => void",
+      description: "Called when the user disconnects a source",
+    },
+    {
+      name: "onSyncConnector",
+      type: "(sourceId: string) => void",
+      default: "undefined",
+      description: "Called when the user asks a source to sync",
+    },
+    {
+      name: "modes",
+      type: "ModeOption[]",
+      description: "How deep to go, such as quick answer or deep research",
+    },
+    {
+      name: "selectedModeId",
+      type: "string",
+      description: "The id of the mode in use",
+    },
+    {
+      name: "onModeChange",
+      type: "(modeId: string) => void",
+      description: "Called when the user switches mode",
+    },
+  ],
+  "research-answer": [
+    {
+      name: "sources",
+      type: "SynthesisSource[]",
+      description: "The material the answer was drawn from",
+    },
+    {
+      name: "insights",
+      type: "SynthesisInsight[]",
+      description: "The findings, each linked to the sources behind it",
+    },
+    {
+      name: "onSourceClick",
+      type: "(sourceId: string) => void",
+      default: "undefined",
+      description: "Called when the user clicks a source",
+    },
+    {
+      name: "onRegenerate",
+      type: "() => void",
+      default: "undefined",
+      description: "Called when the user asks for a new answer",
+    },
+    {
+      name: "isProcessing",
+      type: "boolean",
+      default: "undefined",
+      description: "Shows that the answer is being written",
+    },
+    {
+      name: "citations",
+      type: "CitationItem[]",
+      description: "The passages quoted in the answer",
+    },
+    {
+      name: "caveat",
+      type: "string",
+      description:
+        "What the reader should keep in mind, such as gaps or low confidence",
+    },
+    {
+      name: "followUps",
+      type: "FollowUpItem[]",
+      description: "Questions that dig further into the answer",
+    },
+    {
+      name: "onSelectFollowUp",
+      type: "(followUp: FollowUpItem) => void",
+      description: "Called with the follow-up the user picks",
+    },
+  ],
+  "research-sources": [
+    {
+      name: "references",
+      type: "ReferenceItem[]",
+      description: "The sources behind the answer",
+    },
+    {
+      name: "onSelectReference",
+      type: "(referenceId: string) => void",
+      default: "undefined",
+      description: "Called when the user selects a reference",
+    },
+    {
+      name: "onRemoveReference",
+      type: "(referenceId: string) => void",
+      default: "undefined",
+      description: "Called when the user removes a reference",
+    },
+    {
+      name: "claims",
+      type: "VerificationClaim[]",
+      description:
+        "Claims from the answer, each with how well its source backs it",
+    },
+    {
+      name: "onRunVerification",
+      type: "() => void",
+      default: "undefined",
+      description: "Called when the user asks to check the claims again",
+    },
+    {
+      name: "onSelectClaim",
+      type: "(claimId: string) => void",
+      default: "undefined",
+      description: "Called when the user selects a claim",
+    },
+    {
+      name: "footprints",
+      type: "FootprintEntry[]",
+      description: "The searches and lookups behind the answer",
+    },
+    {
+      name: "onFootprintClick",
+      type: "(entryId: string) => void",
+      default: "undefined",
+      description: "Called when the user opens an entry in the search trail",
+    },
+    {
+      name: "onClearFootprints",
+      type: "() => void",
+      default: "undefined",
+      description: "Called when the user clears the search trail",
+    },
+  ],
+  "research-assistant": [
+    {
+      name: "queryBar",
+      type: "ResearchQueryBarProps",
+      description:
+        "Props for the Research query bar block: question, filters, connectors and modes",
+    },
+    {
+      name: "answer",
+      type: "ResearchAnswerProps",
+      description:
+        "Props for the Research answer block: findings, citations, caveat and follow-ups",
+    },
+    {
+      name: "sources",
+      type: "ResearchSourcesProps",
+      description:
+        "Props for the Research sources block: references, verification and search trail",
     },
   ],
 };

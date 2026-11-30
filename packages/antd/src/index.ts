@@ -142,3 +142,21 @@ export {
   WatermarkInline,
 } from "./components/watermark";
 export { getAntdTheme } from "./lib/theme";
+
+// Blocks
+export { AgentMemoryPanel } from "./components/blocks/agent-memory-panel";
+export { AgentPlanReview } from "./components/blocks/agent-plan-review";
+export { AgentRunProgress } from "./components/blocks/agent-run-progress";
+export { ChatComposer } from "./components/blocks/chat-composer";
+export { ChatResponse } from "./components/blocks/chat-response";
+export { ChatWelcome } from "./components/blocks/chat-welcome";
+export { ResearchAnswer } from "./components/blocks/research-answer";
+export { ResearchQueryBar } from "./components/blocks/research-query-bar";
+export { ResearchSources } from "./components/blocks/research-sources";
+export { WritingDraftCompare } from "./components/blocks/writing-draft-compare";
+export { WritingInlineToolbar } from "./components/blocks/writing-inline-toolbar";
+export { WritingStylePanel } from "./components/blocks/writing-style-panel";
+export { AgentWorkspace } from "./components/screens/agent-workspace";
+export { ChatAssistant } from "./components/screens/chat-assistant";
+export { ResearchAssistant } from "./components/screens/research-assistant";
+export { WritingEditor } from "./components/screens/writing-editor";

@@ -98,7 +98,7 @@ export function WatermarkBanner({
       icon={<SafetyCertificateOutlined aria-hidden="true" />}
       message={label}
       description={
-        <Space direction="vertical" size={2}>
+        <Space orientation="vertical" size={2}>
           <Text>{modeLabel}</Text>
           {algorithm ? (
             <Text type="secondary" style={{ fontSize: 12 }}>

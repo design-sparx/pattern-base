@@ -8,18 +8,26 @@ const { TextArea } = Input;
 
 export function OpenInput({
   placeholder = "Ask anything...",
+  value: controlledValue,
+  onChange,
   onSubmit,
+  clearOnSubmit = true,
   isLoading = false,
   suggestions = [],
   maxLength,
 }: OpenInputProps) {
-  const [value, setValue] = useState("");
+  const [uncontrolledValue, setUncontrolledValue] = useState("");
+  const value = controlledValue ?? uncontrolledValue;
+  const setValue = (next: string) => {
+    if (controlledValue === undefined) setUncontrolledValue(next);
+    onChange?.(next);
+  };
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const handleSubmit = () => {
     if (value.trim()) {
       onSubmit(value.trim());
-      setValue("");
+      if (clearOnSubmit) setValue("");
     }
   };
 
@@ -31,7 +39,7 @@ export function OpenInput({
   };
 
   return (
-    <Space direction="vertical" style={{ width: "100%" }}>
+    <Space orientation="vertical" style={{ width: "100%" }}>
       {suggestions.length > 0 && !value && (
         <Space wrap>
           {suggestions.map((s) => (

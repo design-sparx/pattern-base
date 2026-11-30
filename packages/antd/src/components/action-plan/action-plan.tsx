@@ -63,7 +63,7 @@ export function ActionPlan({
       ) : null}
 
       <Steps
-        direction="vertical"
+        orientation="vertical"
         size="small"
         items={steps.map((step) => ({
           title: (
@@ -87,7 +87,7 @@ export function ActionPlan({
               ) : null}
             </span>
           ),
-          description: (
+          content: (
             <div>
               {step.description ? (
                 <Text type="secondary" style={{ fontSize: 12 }}>

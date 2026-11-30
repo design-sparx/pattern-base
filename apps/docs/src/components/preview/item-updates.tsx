@@ -8,9 +8,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { getPatternChangelog } from "@/data/pattern-changelog";
+import { getItemChangelog } from "@/data/item-changelog";
 import {
   copyPasteUpdateGuidance,
+  type ItemKind,
   updateCommands,
   usesShadcnCli,
 } from "@/lib/install-commands";
@@ -26,18 +27,23 @@ const UI_LIBRARY_LABELS: Record<Framework, string> = {
   shadcn: "shadcn/ui",
 };
 
-interface PatternUpdatesProps {
-  patternId: string;
+interface ItemUpdatesProps {
+  itemSlug: string;
+  /** Where the item installs; a pattern unless said otherwise. */
+  kind?: ItemKind;
 }
 
-export function PatternUpdates({ patternId }: Readonly<PatternUpdatesProps>) {
-  const changes = getPatternChangelog(patternId);
+export function ItemUpdates({
+  itemSlug,
+  kind = "pattern",
+}: Readonly<ItemUpdatesProps>) {
+  const changes = getItemChangelog(itemSlug);
   const commands = FRAMEWORKS.map((uiLibrary) => ({
     uiLibrary,
     label: UI_LIBRARY_LABELS[uiLibrary],
     ...(usesShadcnCli(uiLibrary)
-      ? { commands: updateCommands(patternId) }
-      : { guidance: copyPasteUpdateGuidance(patternId) }),
+      ? { commands: updateCommands(itemSlug) }
+      : { guidance: copyPasteUpdateGuidance(itemSlug, kind) }),
   }));
 
   return (

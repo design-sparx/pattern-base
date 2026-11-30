@@ -4,12 +4,20 @@ import * as React from "react";
 
 import {
   ActionPlan as AntActionPlan,
+  AgentMemoryPanel as AntAgentMemoryPanel,
+  AgentPlanReview as AntAgentPlanReview,
+  AgentRunProgress as AntAgentRunProgress,
+  AgentWorkspace as AntAgentWorkspace,
   Attachments as AntAttachments,
   AutoFill as AntAutoFill,
   Avatar as AntAvatar,
   Branches as AntBranches,
   Caveat as AntCaveat,
   ChainedAction as AntChainedAction,
+  ChatAssistant as AntChatAssistant,
+  ChatComposer as AntChatComposer,
+  ChatResponse as AntChatResponse,
+  ChatWelcome as AntChatWelcome,
   CitationsList as AntCitationsList,
   Color as AntColor,
   Connectors as AntConnectors,
@@ -57,7 +65,32 @@ import {
   Verification as AntVerification,
   VoiceAndTone as AntVoiceAndTone,
   Watermark as AntWatermark,
+  ResearchAnswer as AntResearchAnswer,
+  ResearchAssistant as AntResearchAssistant,
+  ResearchQueryBar as AntResearchQueryBar,
+  ResearchSources as AntResearchSources,
+  WritingDraftCompare as AntWritingDraftCompare,
+  WritingEditor as AntWritingEditor,
+  WritingInlineToolbar as AntWritingInlineToolbar,
+  WritingStylePanel as AntWritingStylePanel,
 } from "@patternbase/antd";
+
+import { useAgentMemoryPanelDemo } from "./agent-memory-panel-demo";
+import { useAgentPlanReviewDemo } from "./agent-plan-review-demo";
+import { useAgentRunProgressDemo } from "./agent-run-progress-demo";
+import { useAgentWorkspaceDemo } from "./agent-workspace-demo";
+import { useChatAssistantDemo } from "./chat-assistant-demo";
+import { useChatComposerDemo } from "./chat-composer-demo";
+import { useChatResponseDemo } from "./chat-response-demo";
+import { useChatWelcomeDemo } from "./chat-welcome-demo";
+import { useResearchAnswerDemo } from "./research-answer-demo";
+import { useResearchAssistantDemo } from "./research-assistant-demo";
+import { useResearchQueryBarDemo } from "./research-query-bar-demo";
+import { useResearchSourcesDemo } from "./research-sources-demo";
+import { useWritingDraftCompareDemo } from "./writing-draft-compare-demo";
+import { useWritingEditorDemo } from "./writing-editor-demo";
+import { useWritingInlineToolbarDemo } from "./writing-inline-toolbar-demo";
+import { useWritingStylePanelDemo } from "./writing-style-panel-demo";
 
 import {
   demoActionPlanSteps,
@@ -121,6 +154,90 @@ import {
   demoVoiceToneAxes,
   demoWatermark,
 } from "@/data/demo-data";
+
+function AgentPlanReviewPreview() {
+  return <AntAgentPlanReview {...useAgentPlanReviewDemo()} />;
+}
+
+function AgentRunProgressPreview() {
+  return <AntAgentRunProgress {...useAgentRunProgressDemo()} />;
+}
+
+function AgentMemoryPanelPreview() {
+  return <AntAgentMemoryPanel {...useAgentMemoryPanelDemo()} />;
+}
+
+/** Fills a preview frame the way an app's page would. */
+function AgentWorkspacePreview() {
+  return (
+    <div style={{ height: "min(40rem, 75svh)" }}>
+      <AntAgentWorkspace {...useAgentWorkspaceDemo()} />
+    </div>
+  );
+}
+
+function ResearchQueryBarPreview() {
+  return <AntResearchQueryBar {...useResearchQueryBarDemo()} />;
+}
+
+function ResearchAnswerPreview() {
+  return <AntResearchAnswer {...useResearchAnswerDemo()} />;
+}
+
+function ResearchSourcesPreview() {
+  return <AntResearchSources {...useResearchSourcesDemo()} />;
+}
+
+/** Fills a preview frame the way an app's page would. */
+function ResearchAssistantPreview() {
+  return (
+    <div style={{ height: "min(40rem, 75svh)" }}>
+      <AntResearchAssistant {...useResearchAssistantDemo()} />
+    </div>
+  );
+}
+
+function WritingInlineToolbarPreview() {
+  return <AntWritingInlineToolbar {...useWritingInlineToolbarDemo()} />;
+}
+
+function WritingStylePanelPreview() {
+  return <AntWritingStylePanel {...useWritingStylePanelDemo()} />;
+}
+
+function WritingDraftComparePreview() {
+  return <AntWritingDraftCompare {...useWritingDraftCompareDemo()} />;
+}
+
+/** Fills a preview frame the way an app's page would. */
+function WritingEditorPreview() {
+  return (
+    <div style={{ height: "min(40rem, 75svh)" }}>
+      <AntWritingEditor {...useWritingEditorDemo()} />
+    </div>
+  );
+}
+
+/** Fills a preview frame the way an app's page would. */
+function ChatAssistantPreview() {
+  return (
+    <div style={{ height: "min(40rem, 75svh)" }}>
+      <AntChatAssistant {...useChatAssistantDemo()} />
+    </div>
+  );
+}
+
+function ChatComposerPreview() {
+  return <AntChatComposer {...useChatComposerDemo()} />;
+}
+
+function ChatWelcomePreview() {
+  return <AntChatWelcome {...useChatWelcomeDemo()} />;
+}
+
+function ChatResponsePreview() {
+  return <AntChatResponse {...useChatResponseDemo()} />;
+}
 
 const noop = () => {
   /* no-op for demo callbacks */
@@ -684,4 +801,21 @@ export const antdPreviewCatalog: Record<
       showConfidence
     />
   ),
+
+  "chat-composer": ChatComposerPreview,
+  "chat-response": ChatResponsePreview,
+  "chat-welcome": ChatWelcomePreview,
+  "chat-assistant": ChatAssistantPreview,
+  "agent-plan-review": AgentPlanReviewPreview,
+  "agent-run-progress": AgentRunProgressPreview,
+  "agent-memory-panel": AgentMemoryPanelPreview,
+  "agent-workspace": AgentWorkspacePreview,
+  "research-query-bar": ResearchQueryBarPreview,
+  "research-answer": ResearchAnswerPreview,
+  "research-sources": ResearchSourcesPreview,
+  "research-assistant": ResearchAssistantPreview,
+  "writing-inline-toolbar": WritingInlineToolbarPreview,
+  "writing-style-panel": WritingStylePanelPreview,
+  "writing-draft-compare": WritingDraftComparePreview,
+  "writing-editor": WritingEditorPreview,
 };

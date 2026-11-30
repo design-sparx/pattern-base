@@ -1,5 +1,14 @@
 import { PlusOutlined, TeamOutlined } from "@ant-design/icons";
-import { Button, Card, Input, List, Space, Tag, Typography } from "antd";
+import {
+  Button,
+  Card,
+  Empty,
+  Input,
+  Space,
+  Tag,
+  theme,
+  Typography,
+} from "antd";
 import { useState } from "react";
 
 import type { SharedVisionProps } from "@patternbase/core";
@@ -26,9 +35,10 @@ function SharedVisionBody({
 }: SharedVisionPartProps & { contextTitle: string }) {
   const [goalDraft, setGoalDraft] = useState("");
 
+  const { token } = theme.useToken();
   return (
     <Card size="small" title={title}>
-      <Space direction="vertical" size={12} style={{ width: "100%" }}>
+      <Space orientation="vertical" size={12} style={{ width: "100%" }}>
         <Space wrap>
           {participants.map((participant) => (
             <Tag
@@ -47,22 +57,36 @@ function SharedVisionBody({
         </Space>
 
         <Card size="small" type="inner" title="Goals">
-          <List
-            dataSource={goals}
-            rowKey="id"
-            renderItem={(goal) => (
-              <List.Item>
-                <Space>
-                  <Text>{goal.text}</Text>
-                  {goal.priority ? (
-                    <Tag color={priorityColorMap[goal.priority]}>
-                      {goal.priority}
-                    </Tag>
-                  ) : null}
-                </Space>
-              </List.Item>
-            )}
-          />
+          {goals.length === 0 ? (
+            <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} />
+          ) : (
+            <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+              {goals.map((goal, index) => (
+                <li
+                  key={goal.id}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    padding: "12px 0",
+                    borderBottom:
+                      index < goals.length - 1
+                        ? `1px solid ${token.colorSplit}`
+                        : "none",
+                  }}
+                >
+                  <Space>
+                    <Text>{goal.text}</Text>
+                    {goal.priority ? (
+                      <Tag color={priorityColorMap[goal.priority]}>
+                        {goal.priority}
+                      </Tag>
+                    ) : null}
+                  </Space>
+                </li>
+              ))}
+            </ul>
+          )}
           {onAddGoal ? (
             <Space style={{ width: "100%", marginTop: 8 }}>
               <Input
@@ -94,22 +118,35 @@ function SharedVisionBody({
         </Card>
 
         <Card size="small" type="inner" title={contextTitle}>
-          <List
-            size="small"
-            dataSource={context}
-            rowKey="id"
-            renderItem={(item) => (
-              <List.Item>
-                <Space direction="vertical" size={2}>
-                  <Space>
-                    <Text strong>{item.label}</Text>
-                    {item.type ? <Tag>{item.type}</Tag> : null}
+          {context.length === 0 ? (
+            <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} />
+          ) : (
+            <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+              {context.map((item, index) => (
+                <li
+                  key={item.id}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    padding: "8px 16px",
+                    borderBottom:
+                      index < context.length - 1
+                        ? `1px solid ${token.colorSplit}`
+                        : "none",
+                  }}
+                >
+                  <Space orientation="vertical" size={2}>
+                    <Space>
+                      <Text strong>{item.label}</Text>
+                      {item.type ? <Tag>{item.type}</Tag> : null}
+                    </Space>
+                    <Text type="secondary">{item.value}</Text>
                   </Space>
-                  <Text type="secondary">{item.value}</Text>
-                </Space>
-              </List.Item>
-            )}
-          />
+                </li>
+              ))}
+            </ul>
+          )}
         </Card>
       </Space>
     </Card>

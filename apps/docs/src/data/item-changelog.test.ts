@@ -4,8 +4,9 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import { getPatternChangelog, patternChangelog } from "./pattern-changelog";
+import { getItemChangelog, itemChangelog } from "./item-changelog";
 
+import { blocks, screens } from "@/data/blocks";
 import { patterns } from "@/data/patterns";
 import { FRAMEWORKS } from "@/lib/workbench-params";
 
@@ -21,17 +22,22 @@ const releasedVersions = new Set(
     .map((line) => line.replace(/^##\s+(?:<small>)?/, "").split(/[\s(]/)[0]),
 );
 
-const entries = Object.entries(patternChangelog);
+const entries = Object.entries(itemChangelog);
 
-describe("pattern changelog source", () => {
+describe("item changelog source", () => {
   it("can read the released versions from CHANGELOG.md", () => {
     expect(releasedVersions.has("0.3.4")).toBe(true);
   });
 
-  it("is keyed only by real pattern ids", () => {
-    const ids = new Set(patterns.map((p) => p.id));
+  it("is keyed only by real item slugs", () => {
+    // Patterns, blocks and screens share one slug space.
+    const slugs = new Set([
+      ...patterns.map((p) => p.id),
+      ...blocks.map((b) => b.slug),
+      ...screens.map((s) => s.slug),
+    ]);
     for (const [id] of entries) {
-      expect(ids.has(id), `unknown pattern id "${id}"`).toBe(true);
+      expect(slugs.has(id), `unknown item slug "${id}"`).toBe(true);
     }
   });
 
@@ -77,14 +83,14 @@ describe("pattern changelog source", () => {
   });
 });
 
-describe("getPatternChangelog", () => {
+describe("getItemChangelog", () => {
   it("returns the entries recorded for a pattern", () => {
     for (const [id, list] of entries) {
-      expect(getPatternChangelog(id)).toBe(list);
+      expect(getItemChangelog(id)).toBe(list);
     }
   });
 
-  it("returns an empty list for a pattern with no changes since release", () => {
-    expect(getPatternChangelog("a-pattern-with-no-entries")).toEqual([]);
+  it("returns an empty list for an item with no changes since release", () => {
+    expect(getItemChangelog("an-item-with-no-entries")).toEqual([]);
   });
 });

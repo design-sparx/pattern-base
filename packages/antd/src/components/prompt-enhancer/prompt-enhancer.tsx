@@ -20,7 +20,7 @@ export function PromptEnhancer({
   if (variant === "inline") {
     return (
       <Card size="small" title={title}>
-        <Space direction="vertical" style={{ width: "100%" }} size={10}>
+        <Space orientation="vertical" style={{ width: "100%" }} size={10}>
           <Input.TextArea
             value={prompt}
             autoSize={{ minRows: 2, maxRows: 5 }}
@@ -66,7 +66,7 @@ export function PromptEnhancer({
 
   return (
     <Card size="small" title={title}>
-      <Space direction="vertical" style={{ width: "100%" }} size={10}>
+      <Space orientation="vertical" style={{ width: "100%" }} size={10}>
         <div
           style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}
         >

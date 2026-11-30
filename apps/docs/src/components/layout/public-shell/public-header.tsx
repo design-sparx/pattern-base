@@ -8,6 +8,7 @@ import {
 } from "@tabler/icons-react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 
 import { MainNav } from "./main-nav";
 import { MobileNav } from "./mobile-nav";
@@ -19,6 +20,12 @@ import { LogoMark } from "@/components/layout/logo";
 
 export function PublicHeader() {
   const { setTheme, resolvedTheme } = useTheme();
+  // next-themes only knows the theme on the client, so anything that depends
+  // on it must wait for mount to match the server HTML.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
   const isDark = resolvedTheme === "dark";
   const { open: openSpotlight } = useSpotlight();
 
@@ -58,17 +65,25 @@ export function PublicHeader() {
             variant="ghost"
             size="icon"
             aria-label={
-              isDark ? "Switch to light theme" : "Switch to dark theme"
+              mounted
+                ? isDark
+                  ? "Switch to light theme"
+                  : "Switch to dark theme"
+                : "Toggle theme"
             }
             onClick={() => {
               setTheme(isDark ? "light" : "dark");
             }}
             className="text-muted-foreground"
           >
-            {isDark ? (
-              <IconSun className="size-[18px]" />
+            {mounted ? (
+              isDark ? (
+                <IconSun className="size-[18px]" />
+              ) : (
+                <IconMoon className="size-[18px]" />
+              )
             ) : (
-              <IconMoon className="size-[18px]" />
+              <span className="size-[18px]" />
             )}
           </Button>
           <Button

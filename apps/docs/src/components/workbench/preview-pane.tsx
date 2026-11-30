@@ -14,6 +14,7 @@ import {
   preloadInactiveSlots,
 } from "./framework-slots";
 import { InstallPanel } from "./install-panel";
+import { type Composition, UsedItemLinks } from "./used-items";
 import { useWorkbench } from "./workbench-context";
 
 import { CodeBlock } from "@/components/preview/code-block";
@@ -63,11 +64,14 @@ interface PreviewPaneProps {
   patternId: string;
   /** The registry item files per UI library: exactly what the registry installs. */
   sources: PatternSources;
+  /** Set for a block or screen: what it uses, linked from Install and Source. */
+  composition?: Composition;
 }
 
 export function PreviewPane({
   patternId,
   sources,
+  composition,
 }: Readonly<PreviewPaneProps>) {
   const { framework, viewport, tab, setFramework, setViewport, setTab } =
     useWorkbench();
@@ -170,11 +174,30 @@ export function PreviewPane({
             patternId={patternId}
             framework={framework}
             shown={sources[framework]}
+            composition={composition}
           />
         </CardContent>
       ) : viewer === "source" ? (
         <CardContent className="p-0">
           <div className="flex flex-col gap-4 p-4">
+            {composition ? (
+              <div className="flex flex-col gap-2">
+                <p className="text-muted-foreground text-sm">
+                  These are the {composition.kind}&apos;s own files. The{" "}
+                  {composition.kind === "block" ? "patterns" : "blocks"} it uses
+                  have their own Source tabs:
+                </p>
+                <UsedItemLinks
+                  items={
+                    composition.kind === "block"
+                      ? composition.patterns
+                      : composition.blocks
+                  }
+                  framework={framework}
+                  tab="source"
+                />
+              </div>
+            ) : null}
             {sources[framework].files.map((file) => (
               <CodeBlock
                 key={file.name}
@@ -198,7 +221,10 @@ export function PreviewPane({
               <div
                 className={`preview-wrapper relative overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm dark:border-neutral-700 dark:bg-neutral-900`}
               >
-                <div className="bg-white p-4 dark:bg-neutral-900">
+                {/* A screen fills its frame edge to edge, as it would a page. */}
+                <div
+                  className={`bg-white dark:bg-neutral-900 ${composition?.kind === "screen" ? "" : "p-4"}`}
+                >
                   <PreviewErrorBoundary
                     key={`${patternId}-${framework}`}
                     patternId={patternId}

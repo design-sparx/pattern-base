@@ -61,7 +61,7 @@ export function IncognitoModeCard({
         ) : null
       }
     >
-      <Space direction="vertical" size={8} style={{ width: "100%" }}>
+      <Space orientation="vertical" size={8} style={{ width: "100%" }}>
         <Tag
           color={enabled ? "green" : "default"}
           icon={<EyeInvisibleOutlined aria-hidden="true" />}
@@ -102,7 +102,7 @@ export function IncognitoModeBanner({
       icon={<EyeInvisibleOutlined aria-hidden="true" />}
       message={title}
       description={
-        <Space direction="vertical" size={2}>
+        <Space orientation="vertical" size={2}>
           <Text>{summaryText}</Text>
           <Text type="secondary" style={{ fontSize: 12 }}>
             {noticeText}

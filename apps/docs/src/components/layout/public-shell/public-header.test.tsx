@@ -35,4 +35,13 @@ describe("PublicHeader", () => {
     );
     expect(homeLinks).toHaveLength(1);
   });
+
+  it("renders the same theme toggle on the server as on the first client render (hydration)", () => {
+    // renderToStaticMarkup does not run effects, so this is the pre-mount
+    // render. next-themes resolves the theme only on the client, so nothing
+    // theme-dependent may appear before mount.
+    const html = renderToStaticMarkup(<PublicHeader />);
+    expect(html).not.toMatch(/Switch to (light|dark) theme/);
+    expect(html).not.toMatch(/tabler-icon-(sun|moon)/);
+  });
 });

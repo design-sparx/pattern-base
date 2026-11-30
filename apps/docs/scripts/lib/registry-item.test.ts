@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 
+import { REGISTRY_BASE_URL } from "../../src/lib/install-commands";
 import { buildRegistryItem } from "./registry-item";
 
 const file = (item: ReturnType<typeof buildRegistryItem>, name: string) => {
@@ -155,6 +156,225 @@ describe("buildRegistryItem failures", () => {
   it("throws when the implementation is missing", () => {
     expect(() =>
       buildRegistryItem({ patternId: "no-such-pattern", uiLibrary: "shadcn" }),
+    ).toThrow(/Missing implementation/);
+  });
+});
+
+const CHAT_COMPOSER_PATTERNS = [
+  "open-input",
+  "attachments",
+  "modes",
+  "model-management",
+  "prompt-enhancer",
+];
+
+describe.each(["shadcn", "antd", "mantine"] as const)(
+  "buildRegistryItem (chat-composer block, %s)",
+  (uiLibrary) => {
+    const item = buildRegistryItem({
+      blockSlug: "chat-composer",
+      patterns: CHAT_COMPOSER_PATTERNS,
+      uiLibrary,
+    });
+    const dir = `registry/${uiLibrary}/blocks/chat-composer`;
+    const targetRoot =
+      uiLibrary === "shadcn"
+        ? "components/patternbase/blocks/chat-composer"
+        : "~/src/components/patternbase/blocks/chat-composer";
+
+    it("is named <slug>-<ui library>", () => {
+      expect(item.name).toBe(`chat-composer-${uiLibrary}`);
+    });
+
+    it("installs under blocks/<slug>/, next to the patterns folders", () => {
+      expect(item.files.map((f) => [f.path, f.target])).toEqual([
+        [`${dir}/chat-composer.tsx`, `${targetRoot}/chat-composer.tsx`],
+        [`${dir}/types.ts`, `${targetRoot}/types.ts`],
+      ]);
+    });
+
+    it("slices the block's prop types from core into types.ts", () => {
+      const types = file(item, "types.ts");
+      expect(types).toContain("export interface ChatComposerProps");
+      expect(types).toContain("export interface AttachmentItem");
+      expect(file(item, "chat-composer.tsx")).toContain('from "./types"');
+      for (const f of item.files) {
+        expect(f.content).not.toContain("@patternbase");
+      }
+    });
+
+    it("imports each pattern relatively from its components/patternbase folder", () => {
+      const impl = file(item, "chat-composer.tsx");
+      for (const id of CHAT_COMPOSER_PATTERNS) {
+        expect(impl).toContain(`from "../../${id}/${id}"`);
+      }
+    });
+  },
+);
+
+describe("buildRegistryItem (chat-composer block) dependencies", () => {
+  it("lists exactly the pattern items for shadcn, by full registry URL", () => {
+    const item = buildRegistryItem({
+      blockSlug: "chat-composer",
+      patterns: CHAT_COMPOSER_PATTERNS,
+      uiLibrary: "shadcn",
+    });
+    expect([...(item.registryDependencies ?? [])].sort()).toEqual(
+      CHAT_COMPOSER_PATTERNS.map(
+        (id) => `${REGISTRY_BASE_URL}/r/${id}-shadcn.json`,
+      ).sort(),
+    );
+  });
+
+  it("keeps universal block items free of registryDependencies", () => {
+    const item = buildRegistryItem({
+      blockSlug: "chat-composer",
+      patterns: CHAT_COMPOSER_PATTERNS,
+      uiLibrary: "antd",
+    });
+    expect(item.registryDependencies).toBeUndefined();
+    expect(item.files.every((f) => f.type === "registry:file")).toBe(true);
+    expect(item.dependencies).toEqual(["antd@^6"]);
+  });
+
+  it("fails when the declared patterns differ from the imports", () => {
+    expect(() =>
+      buildRegistryItem({
+        blockSlug: "chat-composer",
+        patterns: CHAT_COMPOSER_PATTERNS.slice(1),
+        uiLibrary: "mantine",
+      }),
+    ).toThrow(/chat-composer[\s\S]*mantine[\s\S]*open-input/);
+    expect(() =>
+      buildRegistryItem({
+        blockSlug: "chat-composer",
+        patterns: [...CHAT_COMPOSER_PATTERNS, "suggestions"],
+        uiLibrary: "mantine",
+      }),
+    ).toThrow(/suggestions/);
+  });
+
+  it("throws when the block implementation is missing", () => {
+    expect(() =>
+      buildRegistryItem({
+        blockSlug: "no-such-block",
+        patterns: [],
+        uiLibrary: "shadcn",
+      }),
+    ).toThrow(/Missing implementation/);
+  });
+});
+
+const CHAT_ASSISTANT_BLOCKS = [
+  "chat-welcome",
+  "chat-response",
+  "chat-composer",
+];
+
+describe.each(["shadcn", "antd", "mantine"] as const)(
+  "buildRegistryItem (chat-assistant screen, %s)",
+  (uiLibrary) => {
+    const item = buildRegistryItem({
+      screenSlug: "chat-assistant",
+      blocks: CHAT_ASSISTANT_BLOCKS,
+      uiLibrary,
+    });
+    const dir = `registry/${uiLibrary}/screens/chat-assistant`;
+    const targetRoot =
+      uiLibrary === "shadcn"
+        ? "components/patternbase/screens/chat-assistant"
+        : "~/src/components/patternbase/screens/chat-assistant";
+
+    it("is named <slug>-<ui library>", () => {
+      expect(item.name).toBe(`chat-assistant-${uiLibrary}`);
+    });
+
+    it("installs under screens/<slug>/, next to the blocks and patterns folders", () => {
+      expect(item.files.map((f) => [f.path, f.target])).toEqual([
+        [`${dir}/chat-assistant.tsx`, `${targetRoot}/chat-assistant.tsx`],
+        [`${dir}/types.ts`, `${targetRoot}/types.ts`],
+      ]);
+    });
+
+    it("slices the screen's prop types, with the block props they build on, into types.ts", () => {
+      const types = file(item, "types.ts");
+      expect(types).toContain("export interface ChatAssistantProps");
+      expect(types).toContain("export interface ChatComposerProps");
+      expect(file(item, "chat-assistant.tsx")).toContain('from "./types"');
+      for (const f of item.files) {
+        expect(f.content).not.toContain("@patternbase");
+      }
+    });
+
+    it("imports each block relatively from its components/patternbase/blocks folder", () => {
+      const impl = file(item, "chat-assistant.tsx");
+      for (const slug of CHAT_ASSISTANT_BLOCKS) {
+        expect(impl).toContain(`from "../../blocks/${slug}/${slug}"`);
+      }
+    });
+  },
+);
+
+describe("buildRegistryItem (chat-assistant screen) dependencies", () => {
+  it("lists the block items for shadcn, by full registry URL, and no pattern items", () => {
+    const item = buildRegistryItem({
+      screenSlug: "chat-assistant",
+      blocks: CHAT_ASSISTANT_BLOCKS,
+      uiLibrary: "shadcn",
+    });
+    const urls = (item.registryDependencies ?? []).filter((d) =>
+      d.startsWith(REGISTRY_BASE_URL),
+    );
+    // The blocks bring in their patterns; the screen names none itself.
+    expect([...urls].sort()).toEqual(
+      CHAT_ASSISTANT_BLOCKS.map(
+        (slug) => `${REGISTRY_BASE_URL}/r/${slug}-shadcn.json`,
+      ).sort(),
+    );
+  });
+
+  it("keeps universal screen items free of registryDependencies", () => {
+    const item = buildRegistryItem({
+      screenSlug: "chat-assistant",
+      blocks: CHAT_ASSISTANT_BLOCKS,
+      uiLibrary: "mantine",
+    });
+    expect(item.registryDependencies).toBeUndefined();
+    expect(item.files.every((f) => f.type === "registry:file")).toBe(true);
+    expect(item.dependencies).toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(/^@mantine\/core@/),
+        expect.stringMatching(/^@mantine\/hooks@/),
+      ]),
+    );
+  });
+
+  it("fails when the declared blocks differ from the imports", () => {
+    expect(() =>
+      buildRegistryItem({
+        screenSlug: "chat-assistant",
+        blocks: CHAT_ASSISTANT_BLOCKS.slice(1),
+        uiLibrary: "antd",
+      }),
+    ).toThrow(
+      /chat-assistant[\s\S]*antd[\s\S]*imported but not declared[\s\S]*chat-welcome/,
+    );
+    expect(() =>
+      buildRegistryItem({
+        screenSlug: "chat-assistant",
+        blocks: [...CHAT_ASSISTANT_BLOCKS, "ghost-block"],
+        uiLibrary: "antd",
+      }),
+    ).toThrow(/declared but not imported[\s\S]*ghost-block/);
+  });
+
+  it("throws when the screen implementation is missing", () => {
+    expect(() =>
+      buildRegistryItem({
+        screenSlug: "no-such-screen",
+        blocks: [],
+        uiLibrary: "shadcn",
+      }),
     ).toThrow(/Missing implementation/);
   });
 });

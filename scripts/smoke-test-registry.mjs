@@ -12,7 +12,8 @@
  *
  * Usage: node scripts/smoke-test-registry.mjs [options]
  *   --fixture <a,b>      fixtures to run (default: all)
- *   --items <a,b>        pattern ids to install (default: citation,disclosure,follow-up,attachments,color,action-plan);
+ *   --items <a,b>        pattern ids, block or screen slugs to install (default:
+ *                        citation,disclosure,follow-up,attachments,color,action-plan,chat-composer,chat-assistant);
  *                        each becomes <id>-<ui library of the fixture>
  *   --registry-dir <dir> registry output to serve (default: apps/docs/public/r)
  *   --port <n>           port to serve on (default: any free port)
@@ -45,7 +46,9 @@ const SHADCN_VERSION = readShadcnVersion();
 // One item per distinct import shape: citation/disclosure/follow-up (core
 // layout), attachments (@mantine/dropzone, antd icons), color (shadcn `cn` via
 // @/lib/utils plus several @/components/ui primitives), action-plan (icon
-// libraries).
+// libraries), chat-composer (a block: its pattern items install with it, and
+// it imports them from their own folders), chat-assistant (a screen: its block
+// items, and their patterns, install with it).
 const DEFAULT_ITEMS = [
   "citation",
   "disclosure",
@@ -53,6 +56,8 @@ const DEFAULT_ITEMS = [
   "attachments",
   "color",
   "action-plan",
+  "chat-composer",
+  "chat-assistant",
 ];
 
 /** fixture directory -> UI library suffix of its registry items */
@@ -95,6 +100,18 @@ function fail(message) {
   process.exit(1);
 }
 
+// Items name their dependencies by the URL the registry was generated for: it
+// is the generated registry's `homepage`, so there is one source for it.
+const PUBLISHED_BASE_URL = readPublishedBaseUrl();
+
+function readPublishedBaseUrl() {
+  const { homepage } = JSON.parse(
+    readFileSync(join(registryDir, "registry.json"), "utf-8"),
+  );
+  if (!homepage) fail(`${registryDir}/registry.json has no homepage`);
+  return homepage;
+}
+
 /** Runs a command, streaming its output, and resolves with the combined output. */
 function run(label, command, args, cwd) {
   console.log(`
@@ -131,6 +148,8 @@ function serve(port) {
       item.files[0].content += '\nexport * from "@patternbase/core";\n';
       body = JSON.stringify(item);
     }
+    // Items name their dependencies by published URL: serve them from here.
+    body = body.replaceAll(PUBLISHED_BASE_URL, `http://127.0.0.1:${server.address().port}`);
     res.writeHead(200, { "content-type": "application/json" }).end(body);
   });
   return new Promise((resolveServer) => {
@@ -138,8 +157,30 @@ function serve(port) {
   });
 }
 
+/**
+ * Every item an item needs, read from its shadcn item's registryDependencies
+ * and followed transitively: a screen's blocks, and those blocks' patterns.
+ * Only the shadcn CLI follows registryDependencies; antd and Mantine items are
+ * copy-paste, so for them the smoke test installs these explicitly.
+ */
+function dependenciesOf(id, seen = new Set()) {
+  const file = join(registryDir, `${id}-shadcn.json`);
+  if (!existsSync(file)) return [];
+  const { registryDependencies = [] } = JSON.parse(readFileSync(file, "utf-8"));
+  const direct = registryDependencies
+    .filter((dep) => dep.startsWith(PUBLISHED_BASE_URL))
+    .map((dep) => basename(dep).replace(/-shadcn\.json$/, ""))
+    .filter((dep) => !seen.has(dep));
+  for (const dep of direct) seen.add(dep);
+  return [...direct, ...direct.flatMap((dep) => dependenciesOf(dep, seen))];
+}
+
 async function smokeFixture(fixture, baseUrl) {
   const library = FIXTURES[fixture];
+  const installItems =
+    library === "shadcn"
+      ? items
+      : [...new Set([...items, ...items.flatMap((id) => dependenciesOf(id))])];
   const dir = mkdtempSync(join(tmpdir(), `pb-smoke-${fixture}-`));
   const log = (step) => console.log(`\n=== ${fixture}: ${step}`);
   try {
@@ -153,8 +194,8 @@ async function smokeFixture(fixture, baseUrl) {
       return "npm ci failed";
     }
 
-    log(`shadcn add ${items.join(", ")}`);
-    const urls = items.map((id) => `${baseUrl}/r/${id}-${library}.json`);
+    log(`shadcn add ${installItems.join(", ")}`);
+    const urls = installItems.map((id) => `${baseUrl}/r/${id}-${library}.json`);
     const add = await run(
       fixture,
       "npx",
@@ -163,10 +204,15 @@ async function smokeFixture(fixture, baseUrl) {
     );
     if (!add.ok) return "shadcn add failed";
 
-    for (const id of items) {
-      const installed = join(dir, "src", "components", "patternbase", id);
-      if (!existsSync(installed)) {
-        return `item ${id} did not land in src/components/patternbase/${id}`;
+    for (const id of installItems) {
+      const root = join(dir, "src", "components", "patternbase");
+      // A block lands under blocks/<slug>/, a screen under screens/<slug>/, a pattern under <pattern>/.
+      if (
+        !["", "blocks", "screens"].some((folder) =>
+          existsSync(join(root, folder, id)),
+        )
+      ) {
+        return `item ${id} did not land in src/components/patternbase/ (${id}/, blocks/${id}/ or screens/${id}/)`;
       }
     }
 

@@ -1,4 +1,4 @@
-import { Button, Card, List, Space, Tag, Typography } from "antd";
+import { Button, Card, Empty, Space, Tag, theme, Typography } from "antd";
 
 import type { BranchesProps } from "@patternbase/core";
 
@@ -15,56 +15,72 @@ function BranchesBody({
   title = "Branches",
   offset,
 }: BranchesPartProps & { offset: (depth?: number) => number }) {
+  const { token } = theme.useToken();
   return (
     <Card size="small" title={title}>
-      <List
-        dataSource={branches}
-        rowKey="id"
-        renderItem={(branch) => (
-          <List.Item
-            style={{
-              cursor: "pointer",
-              background:
-                activeBranchId === branch.id
-                  ? "rgba(22,119,255,0.08)"
-                  : "transparent",
-              borderRadius: 6,
-              paddingInline: 8,
-              marginLeft: offset(branch.depth),
-            }}
-            onClick={() => {
-              onSelectBranch(branch.id);
-            }}
-            actions={[
-              <Button
-                key={`branch-${branch.id}`}
-                size="small"
-                variant="text"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCreateBranch(branch.id);
-                }}
-              >
-                Branch
-              </Button>,
-            ]}
-          >
-            <Space direction="vertical" size={2}>
-              <Space>
-                <Text strong>{branch.label}</Text>
-                {activeBranchId === branch.id ? (
-                  <Tag color="blue">Active</Tag>
+      {branches.length === 0 ? (
+        <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} />
+      ) : (
+        <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+          {branches.map((branch, index) => (
+            <li
+              key={branch.id}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                padding: "12px 8px",
+                borderBottom:
+                  index < branches.length - 1
+                    ? `1px solid ${token.colorSplit}`
+                    : "none",
+                cursor: "pointer",
+                background:
+                  activeBranchId === branch.id
+                    ? "rgba(22,119,255,0.08)"
+                    : "transparent",
+                borderRadius: 6,
+                marginLeft: offset(branch.depth),
+              }}
+              onClick={() => {
+                onSelectBranch(branch.id);
+              }}
+            >
+              <Space orientation="vertical" size={2}>
+                <Space>
+                  <Text strong>{branch.label}</Text>
+                  {activeBranchId === branch.id ? (
+                    <Tag color="blue">Active</Tag>
+                  ) : null}
+                </Space>
+                {branch.preview ? (
+                  <Text type="secondary" style={{ fontSize: 12 }}>
+                    {branch.preview}
+                  </Text>
                 ) : null}
               </Space>
-              {branch.preview ? (
-                <Text type="secondary" style={{ fontSize: 12 }}>
-                  {branch.preview}
-                </Text>
-              ) : null}
-            </Space>
-          </List.Item>
-        )}
-      />
+              <div
+                style={{
+                  flex: "0 0 auto",
+                  marginInlineStart: 48,
+                  paddingInlineEnd: 8,
+                }}
+              >
+                <Button
+                  size="small"
+                  variant="text"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onCreateBranch(branch.id);
+                  }}
+                >
+                  Branch
+                </Button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
     </Card>
   );
 }

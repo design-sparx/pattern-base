@@ -83,7 +83,7 @@ export function ColorCard({
 }: ColorPartProps) {
   return (
     <Card size="small" title={title}>
-      <Space direction="vertical" size={10} style={{ width: "100%" }}>
+      <Space orientation="vertical" size={10} style={{ width: "100%" }}>
         <Space size={10} wrap>
           {options.map((option) => (
             <ColorSwatchButton
@@ -96,7 +96,7 @@ export function ColorCard({
           ))}
         </Space>
         {showLabels ? (
-          <Space direction="vertical" size={4}>
+          <Space orientation="vertical" size={4}>
             {options.map((option) => (
               <Text key={option.id} type="secondary" style={{ fontSize: 12 }}>
                 {option.label}: {option.value}
@@ -117,7 +117,7 @@ export function ColorSwatches({
   showLabels = true,
 }: ColorPartProps) {
   return (
-    <Space direction="vertical" size={8}>
+    <Space orientation="vertical" size={8}>
       {title ? <Text strong>{title}</Text> : null}
       <Space size={10} wrap>
         {options.map((option) => (

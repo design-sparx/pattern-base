@@ -57,11 +57,28 @@ export function copyAllText(files: ShownSource["files"]) {
   return files.map((file) => `// ${file.name}\n${file.content}`).join("\n");
 }
 
-/** What the Install tab shows antd and Mantine users: no CLI, just copy. */
-export function copyPasteInstall(patternId: string, shown: ShownSource) {
+export type ItemKind = "pattern" | "block" | "screen";
+
+/** Where an item installs, under `components/patternbase/`. */
+const INSTALL_SUBFOLDER: Record<ItemKind, string> = {
+  pattern: "",
+  block: "blocks/",
+  screen: "screens/",
+};
+
+/**
+ * What the Install tab shows antd and Mantine users: no CLI, just copy.
+ * A block installs next to the patterns, under `blocks/<slug>/`, and a screen
+ * under `screens/<slug>/`.
+ */
+export function copyPasteInstall(
+  slug: string,
+  shown: ShownSource,
+  kind: ItemKind = "pattern",
+) {
   return {
     dependencyCommand: dependencyInstallCommand(shown.dependencies),
-    folder: `src/components/patternbase/${patternId}/`,
+    folder: `src/components/patternbase/${INSTALL_SUBFOLDER[kind]}${slug}/`,
     copyAll: copyAllText(shown.files),
   };
 }
@@ -70,22 +87,44 @@ export function copyPasteInstall(patternId: string, shown: ShownSource) {
  * How antd and Mantine users pick up a change: read Recent changes, compare the
  * Source tab with their copy, re-copy what changed.
  */
-export function copyPasteUpdateGuidance(patternId: string) {
-  return `Read Recent changes above. If a change matters to you, compare the files in the Source tab with your copy in src/components/patternbase/${patternId}/ and copy over the files that changed. Copying replaces a file, so commit your own edits first.`;
+export function copyPasteUpdateGuidance(
+  slug: string,
+  kind: ItemKind = "pattern",
+) {
+  return `Read Recent changes above. If a change matters to you, compare the files in the Source tab with your copy in src/components/patternbase/${INSTALL_SUBFOLDER[kind]}${slug}/ and copy over the files that changed. Copying replaces a file, so commit your own edits first.`;
 }
 
-/** Setup notes shown under the install steps: host-app setup. */
-export function installNotes(patternId: string, uiLibrary: Framework) {
+/**
+ * Setup notes shown under the install steps: host-app setup for the `kind`
+ * of item being installed. `usedPatterns` is the patterns a block imports, or
+ * all those of a screen's blocks.
+ */
+export function installNotes(
+  slug: string,
+  uiLibrary: Framework,
+  kind: ItemKind = "pattern",
+  usedPatterns: readonly string[] = [],
+) {
   if (uiLibrary === "shadcn") {
-    return [
-      `Files land in components/patternbase/${patternId}/ (per your components.json) and the shadcn primitives it needs are added too.`,
-    ];
+    if (kind === "screen") {
+      return [
+        `Files land in components/patternbase/screens/${slug}/ (per your components.json). The blocks it is built from are installed too, with their patterns, reusing any you already have.`,
+      ];
+    }
+    const count = usedPatterns.length;
+    return kind === "block"
+      ? [
+          `Files land in components/patternbase/blocks/${slug}/ (per your components.json). The ${String(count)} ${count === 1 ? "pattern it uses is" : "patterns it uses are"} installed too, reusing any you already have.`,
+        ]
+      : [
+          `Files land in components/patternbase/${slug}/ (per your components.json) and the shadcn primitives it needs are added too.`,
+        ];
   }
   if (uiLibrary === "antd") return [];
   const notes = [
     "Mantine needs <MantineProvider> and @mantine/core/styles.css in your app, as in any Mantine setup.",
   ];
-  if (patternId === "attachments") {
+  if (slug === "attachments" || usedPatterns.includes("attachments")) {
     notes.push("Also import @mantine/dropzone/styles.css.");
   }
   return notes;

@@ -26,7 +26,13 @@ export interface SuggestionsProps {
 
 export interface OpenInputProps {
   placeholder?: string;
+  /** Makes the field controlled. Leave unset for the field to keep its own text. */
+  value?: string;
+  /** Called with the new text on every edit, and with "" after a submit unless `clearOnSubmit` is false. */
+  onChange?: (value: string) => void;
   onSubmit: (prompt: string) => void;
+  /** Empty the field after a submit. Defaults to true; set false to keep the submitted text. */
+  clearOnSubmit?: boolean;
   isLoading?: boolean;
   suggestions?: string[];
   multiModal?: boolean;
@@ -954,4 +960,368 @@ export interface SynthesisProps {
   showSources?: boolean;
   showConfidence?: boolean;
   variant?: "aggregated" | "comparative" | "thematic";
+}
+
+// ── Blocks ──
+
+/**
+ * Chat composer block: Open Input, Attachments, Modes, Model Management and
+ * Prompt Enhancer. Presentational and controlled: it renders what it is given
+ * and reports user actions through callbacks.
+ */
+export interface ChatComposerProps {
+  /** The prompt text. */
+  value: string;
+  onChange: (value: string) => void;
+  onSend: (prompt: string) => void;
+  isLoading?: boolean;
+  placeholder?: string;
+  attachments: AttachmentItem[];
+  onAddFiles: (files: File[]) => void;
+  onRemoveFile: (id: string) => void;
+  modes: ModeOption[];
+  selectedModeId: string;
+  onModeChange: (modeId: string) => void;
+  models: ModelInfo[];
+  selectedModelId: string;
+  onSelectModel: (modelId: string) => void;
+  /** The suggested rewrite of `value`, once the parent has produced one. */
+  enhancedPrompt?: string;
+  isEnhancing?: boolean;
+  /** Asks the parent to rewrite the prompt; the result comes back as `enhancedPrompt`. */
+  onEnhance: (prompt: string) => void;
+}
+
+/**
+ * Chat welcome block: the empty state before the first message. Initial CTA,
+ * Suggestions, Templates and Disclosure. Presentational and controlled.
+ */
+export interface ChatWelcomeProps {
+  title: string;
+  subtitle?: string;
+  /** The main calls to action, such as "Start a chat". */
+  actions: InitialCtaAction[];
+  onAction: (action: InitialCtaAction) => void;
+  suggestions: StarterPrompt[];
+  onSelectSuggestion: (prompt: StarterPrompt) => void;
+  templates: TemplateItem[];
+  onSelectTemplate: (
+    template: TemplateItem,
+    variables?: Record<string, string>,
+  ) => void;
+  /** The model named in the AI disclosure. */
+  model?: string;
+}
+
+/**
+ * Chat response block: one assistant message. Stream of Thought, Citation,
+ * Regenerate, Caveat and Follow-up. Presentational and controlled.
+ */
+export interface ChatResponseProps {
+  /** The answer text. */
+  content: string;
+  /** The reasoning behind the answer. */
+  steps: ThoughtStep[];
+  isStreaming?: boolean;
+  citations: CitationItem[];
+  onRegenerate: () => void;
+  isRegenerating?: boolean;
+  /** A warning about the answer, such as its limits. Hidden when unset. */
+  caveat?: string;
+  followUps: FollowUpItem[];
+  onSelectFollowUp: (followUp: FollowUpItem) => void;
+}
+
+/**
+ * Agent plan review block: approve what the agent will do. Action Plan, Cost
+ * Estimate, Consent and Controls. Presentational and controlled.
+ */
+export interface AgentPlanReviewProps {
+  title?: string;
+  /** The steps the agent proposes to take. */
+  steps: ActionPlanStep[];
+  onStepClick?: (stepId: string) => void;
+  /** What running the plan is expected to cost. */
+  breakdown: CostBreakdown;
+  currency?: string;
+  /** What the user is asked to allow before the agent starts. */
+  consentItems: ConsentItem[];
+  /** Called with the ids of the allowed consent items when the user approves. */
+  onApprove: (acceptedIds: string[]) => void;
+  onReject: () => void;
+  /** What the agent may do while it runs. */
+  controls: ControlCapability[];
+  onToggleControl: (controlId: string, enabled: boolean) => void;
+}
+
+/**
+ * Agent run progress block: watch and steer a running task. Stream of Thought,
+ * Verification, Controls and Footprints. Presentational and controlled.
+ */
+export interface AgentRunProgressProps {
+  /** What the agent is thinking and doing right now. */
+  steps: ThoughtStep[];
+  isStreaming?: boolean;
+  /** Claims the agent made, with how far each is verified. */
+  claims: VerificationClaim[];
+  onRunVerification?: () => void;
+  onSelectClaim?: (claimId: string) => void;
+  /** What the agent may do; the user can change it mid-run. */
+  controls: ControlCapability[];
+  onToggleControl: (controlId: string, enabled: boolean) => void;
+  /** The actions the agent has taken so far. */
+  entries: FootprintEntry[];
+  onEntryClick?: (entryId: string) => void;
+  onClearEntries?: () => void;
+}
+
+/**
+ * Agent memory panel block: what the agent knows and keeps. Memory, Data
+ * Ownership and Incognito Mode. Presentational and controlled.
+ */
+export interface AgentMemoryPanelProps {
+  memories: MemoryEntry[];
+  onEditMemory: (memoryId: string, value: string) => void;
+  onDeleteMemory: (memoryId: string) => void;
+  /** The kinds of data the agent stores about the user. */
+  dataItems: DataOwnershipItem[];
+  onDeleteData: (dataId: string) => void;
+  onExportData: () => void;
+  onDeleteAllData: () => void;
+  /** Whether the agent is working without saving anything. */
+  incognito: boolean;
+  onToggleIncognito: (enabled: boolean) => void;
+  onEndIncognitoSession?: () => void;
+  incognitoDescription?: string;
+  /** What happens to data when the incognito session ends. */
+  retentionNotice?: string;
+}
+
+/**
+ * Writing inline toolbar block: act on selected text. Inline Action,
+ * Transform, Expand, Summary and Restyle. Presentational and controlled.
+ */
+export interface WritingInlineToolbarProps {
+  /** The passage the user selected in the editor. */
+  selectedText: string;
+  /** Quick actions on the selection, such as copy or delete. */
+  actions: InlineActionItem[];
+  onAction: (actionId: string) => void;
+  /** Ways to rewrite the selection, such as shorter or more formal. */
+  transformOptions: TransformOption[];
+  onTransform: (optionId: string) => void;
+  transformedText?: string;
+  isTransforming?: boolean;
+  onExpand: () => void;
+  expandedText?: string;
+  isExpanding?: boolean;
+  /** A short summary of the selection. */
+  summary: string;
+  onRegenerateSummary?: () => void;
+  onCopySummary?: () => void;
+  isSummarizing?: boolean;
+  /** Writing styles the selection can be rewritten in. */
+  restyleOptions: RestyleOption[];
+  onRestyle: (optionId: string) => void;
+  restyledText?: string;
+  isRestyling?: boolean;
+}
+
+/**
+ * Writing style panel block: set how the tool writes. Voice and Tone, Preset
+ * Styles and Saved Styles. Presentational and controlled.
+ */
+export interface WritingStylePanelProps {
+  /** Voice and tone sliders; each axis carries its own value. */
+  axes: VoiceToneAxis[];
+  onChangeAxis: (axisId: string, value: number) => void;
+  presets: PresetStyle[];
+  selectedPresetId?: string;
+  onApplyPreset: (presetId: string, values: Record<string, unknown>) => void;
+  savedStyles: SavedStyleItem[];
+  selectedStyleId?: string;
+  onSelectStyle: (styleId: string) => void;
+  onSaveStyle: (name: string) => void;
+  onDeleteStyle?: (styleId: string) => void;
+}
+
+/**
+ * Writing draft compare block: pick between versions of a text. Variations,
+ * Draft Mode and Branches. Presentational and controlled.
+ */
+export interface WritingDraftCompareProps {
+  /** Alternative takes on the same passage, side by side. */
+  variations: VariationItem[];
+  selectedVariationId?: string;
+  onSelectVariation: (variationId: string) => void;
+  /** The saved versions of the document, oldest first. */
+  drafts: DraftItem[];
+  activeDraftId?: string;
+  onSelectDraft: (draftId: string) => void;
+  onRevertToDraft: (draftId: string) => void;
+  onBranchFromDraft?: (draftId: string) => void;
+  /** The lines of editing the document has split into. */
+  branches: BranchItem[];
+  activeBranchId?: string;
+  onSelectBranch: (branchId: string) => void;
+  onCreateBranch: (fromBranchId: string) => void;
+}
+
+/**
+ * Research query bar block: ask with scope. Open Input, Filters, Connectors
+ * and Modes. Presentational and controlled.
+ */
+interface ResearchQueryBarBaseProps {
+  placeholder?: string;
+  onSubmit: (query: string) => void;
+  isSearching?: boolean;
+  /** Ways to narrow the search, such as date range or source type. */
+  filterGroups: FilterGroup[];
+  filterValues: Record<string, unknown>;
+  onChangeFilter: (groupId: string, value: unknown) => void;
+  onClearFilters?: () => void;
+  /** The places the research can search. */
+  connectors: ConnectorSource[];
+  onConnect: (sourceId: string) => void;
+  onDisconnect: (sourceId: string) => void;
+  onSyncConnector?: (sourceId: string) => void;
+  /** How deep to go, such as quick answer or deep research. */
+  modes: ModeOption[];
+  selectedModeId: string;
+  onModeChange: (modeId: string) => void;
+}
+
+/** Controlled: pass `query` with `onQueryChange`. Uncontrolled: pass neither. */
+export type ResearchQueryBarProps = ResearchQueryBarBaseProps &
+  (
+    | {
+        /** The question being typed. Leave unset for the field to keep its own text. */
+        query: string;
+        onQueryChange: (query: string) => void;
+      }
+    | { query?: undefined; onQueryChange?: (query: string) => void }
+  );
+
+/**
+ * Research answer block: a sourced answer. Synthesis, Citation, Caveat and
+ * Follow-up. Presentational and controlled.
+ */
+export interface ResearchAnswerProps {
+  /** The material the answer was drawn from. */
+  sources: SynthesisSource[];
+  /** The findings, each linked to the sources behind it. */
+  insights: SynthesisInsight[];
+  onSourceClick?: (sourceId: string) => void;
+  onRegenerate?: () => void;
+  isProcessing?: boolean;
+  /** The passages quoted in the answer. */
+  citations: CitationItem[];
+  /** What the reader should keep in mind, such as gaps or low confidence. */
+  caveat: string;
+  /** Questions that dig further into the answer. */
+  followUps: FollowUpItem[];
+  onSelectFollowUp: (followUp: FollowUpItem) => void;
+}
+
+/**
+ * Research sources block: inspect and check sources. References,
+ * Verification and Footprints. Presentational and controlled.
+ */
+export interface ResearchSourcesProps {
+  references: ReferenceItem[];
+  onSelectReference?: (referenceId: string) => void;
+  onRemoveReference?: (referenceId: string) => void;
+  /** Claims from the answer, each with how well its source backs it. */
+  claims: VerificationClaim[];
+  onRunVerification?: () => void;
+  onSelectClaim?: (claimId: string) => void;
+  /** The searches and lookups behind the answer. */
+  footprints: FootprintEntry[];
+  onFootprintClick?: (entryId: string) => void;
+  onClearFootprints?: () => void;
+}
+
+// ── Screens ──
+
+/** One conversation in the Chat assistant screen's sidebar. */
+export interface ChatAssistantConversation {
+  id: string;
+  title: string;
+}
+
+/**
+ * One message in the thread. The fields after `content` apply to assistant
+ * messages only; they feed that message's Chat response block.
+ */
+export interface ChatAssistantMessage {
+  id: string;
+  role: "user" | "assistant";
+  content: string;
+  steps?: ThoughtStep[];
+  isStreaming?: boolean;
+  citations?: CitationItem[];
+  isRegenerating?: boolean;
+  caveat?: string;
+  followUps?: FollowUpItem[];
+}
+
+/**
+ * Chat assistant screen: a conversation sidebar, the thread and the composer,
+ * built from the Chat welcome, Chat response and Chat composer blocks. One
+ * component that fills its container, with no routing. Presentational and
+ * controlled.
+ */
+export interface ChatAssistantProps {
+  conversations: ChatAssistantConversation[];
+  activeConversationId?: string;
+  onSelectConversation: (conversationId: string) => void;
+  onNewConversation: () => void;
+  /** The thread. While it is empty the screen shows the welcome instead. */
+  messages: ChatAssistantMessage[];
+  welcome: ChatWelcomeProps;
+  composer: ChatComposerProps;
+  onRegenerate: (messageId: string) => void;
+  onSelectFollowUp: (messageId: string, followUp: FollowUpItem) => void;
+}
+
+/**
+ * Agent workspace screen: review a plan, watch the run and manage what the
+ * agent remembers, built from the Agent plan review, Agent run progress and
+ * Agent memory panel blocks. One component that fills its container, with no
+ * routing. Presentational and controlled.
+ */
+export interface AgentWorkspaceProps {
+  /** The task the agent is working on, shown above the blocks. */
+  taskTitle: string;
+  planReview: AgentPlanReviewProps;
+  runProgress: AgentRunProgressProps;
+  memoryPanel: AgentMemoryPanelProps;
+}
+
+/**
+ * Writing editor screen: write in the middle, act on a selection, set the
+ * style and compare drafts, built from the Writing inline toolbar, Writing
+ * style panel and Writing draft compare blocks. One component that fills its
+ * container, with no routing. Presentational and controlled.
+ */
+export interface WritingEditorProps {
+  documentTitle: string;
+  /** The text being written. */
+  content: string;
+  onContentChange: (content: string) => void;
+  inlineToolbar: WritingInlineToolbarProps;
+  stylePanel: WritingStylePanelProps;
+  draftCompare: WritingDraftCompareProps;
+}
+
+/**
+ * Research assistant screen: ask a question, read a sourced answer and check
+ * the sources, built from the Research query bar, Research answer and
+ * Research sources blocks. One component that fills its container, with no
+ * routing. Presentational and controlled.
+ */
+export interface ResearchAssistantProps {
+  queryBar: ResearchQueryBarProps;
+  answer: ResearchAnswerProps;
+  sources: ResearchSourcesProps;
 }

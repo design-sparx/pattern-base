@@ -1,4 +1,4 @@
-import { Card, Col, Input, List, Row, Space, Typography } from "antd";
+import { Card, Col, Empty, Input, Row, Space, theme, Typography } from "antd";
 import { useState } from "react";
 
 import type { TemplatesProps } from "@patternbase/core";
@@ -32,6 +32,7 @@ export function Templates({
       }, {})
     : { "": filtered };
 
+  const { token } = theme.useToken();
   return (
     <div>
       {searchable ? (
@@ -54,32 +55,45 @@ export function Templates({
           ) : null}
 
           {layout === "list" ? (
-            <List
-              size="small"
-              dataSource={items}
-              renderItem={(t) => (
-                <List.Item
-                  style={{ cursor: "pointer" }}
-                  onClick={() => {
-                    onSelect(t);
-                  }}
-                >
-                  <Space>
-                    {t.icon ? <span>{t.icon}</span> : null}
-                    <div>
-                      <Text strong>{t.name}</Text>
-                      {t.description ? (
-                        <div>
-                          <Text type="secondary" style={{ fontSize: 12 }}>
-                            {t.description}
-                          </Text>
-                        </div>
-                      ) : null}
-                    </div>
-                  </Space>
-                </List.Item>
-              )}
-            />
+            items.length === 0 ? (
+              <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} />
+            ) : (
+              <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+                {items.map((t, index) => (
+                  <li
+                    key={t.id}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      padding: "8px 16px",
+                      borderBottom:
+                        index < items.length - 1
+                          ? `1px solid ${token.colorSplit}`
+                          : "none",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => {
+                      onSelect(t);
+                    }}
+                  >
+                    <Space>
+                      {t.icon ? <span>{t.icon}</span> : null}
+                      <div>
+                        <Text strong>{t.name}</Text>
+                        {t.description ? (
+                          <div>
+                            <Text type="secondary" style={{ fontSize: 12 }}>
+                              {t.description}
+                            </Text>
+                          </div>
+                        ) : null}
+                      </div>
+                    </Space>
+                  </li>
+                ))}
+              </ul>
+            )
           ) : (
             <Row gutter={[16, 16]}>
               {items.map((t) => (
@@ -92,7 +106,7 @@ export function Templates({
                     }}
                     style={{ height: "100%" }}
                   >
-                    <Space direction="vertical" size={4}>
+                    <Space orientation="vertical" size={4}>
                       <Text strong>
                         {t.icon ? (
                           <span style={{ marginRight: 8 }}>{t.icon}</span>

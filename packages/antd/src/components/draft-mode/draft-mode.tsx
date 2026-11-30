@@ -1,4 +1,13 @@
-import { Button, Card, List, Space, Tag, Typography } from "antd";
+import {
+  Button,
+  Card,
+  Divider,
+  Empty,
+  Space,
+  Tag,
+  theme,
+  Typography,
+} from "antd";
 
 import type { DraftModeProps } from "@patternbase/core";
 
@@ -16,71 +25,88 @@ function DraftModeBody({
   title = "Draft Mode",
   offset,
 }: DraftModePartProps & { offset: (draftNumber: number) => number }) {
+  const { token } = theme.useToken();
   return (
     <Card title={title} size="small">
-      <List
-        dataSource={drafts}
-        rowKey="id"
-        renderItem={(draft) => (
-          <List.Item
-            style={{
-              cursor: "pointer",
-              background:
-                activeDraftId === draft.id
-                  ? "rgba(22,119,255,0.08)"
-                  : "transparent",
-              borderRadius: 6,
-              paddingInline: 8,
-              marginLeft: offset(draft.number),
-            }}
-            onClick={() => {
-              onSelectDraft(draft.id);
-            }}
-            actions={[
-              <Button
-                key={`revert-${draft.id}`}
-                size="small"
-                variant="text"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onRevertToDraft(draft.id);
+      {drafts.length === 0 ? (
+        <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} />
+      ) : (
+        <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+          {drafts.map((draft, index) => (
+            <li
+              key={draft.id}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                padding: "12px 8px",
+                borderBottom:
+                  index < drafts.length - 1
+                    ? `1px solid ${token.colorSplit}`
+                    : "none",
+                cursor: "pointer",
+                background:
+                  activeDraftId === draft.id
+                    ? "rgba(22,119,255,0.08)"
+                    : "transparent",
+                borderRadius: 6,
+                marginLeft: offset(draft.number),
+              }}
+              onClick={() => {
+                onSelectDraft(draft.id);
+              }}
+            >
+              <Space orientation="vertical" size={2}>
+                <Space>
+                  <Text strong>
+                    {draft.label ?? `Draft ${String(draft.number)}`}
+                  </Text>
+                  {activeDraftId === draft.id ? (
+                    <Tag color="blue">Active</Tag>
+                  ) : null}
+                </Space>
+                {draft.preview ? (
+                  <Text type="secondary" style={{ fontSize: 12 }}>
+                    {draft.preview}
+                  </Text>
+                ) : null}
+              </Space>
+              <Space
+                size={0}
+                separator={<Divider orientation="vertical" />}
+                style={{
+                  flex: "0 0 auto",
+                  marginInlineStart: 48,
+                  paddingInlineEnd: 8,
                 }}
               >
-                Revert
-              </Button>,
-              onBranchFromDraft ? (
                 <Button
-                  key={`branch-${draft.id}`}
                   size="small"
                   variant="text"
                   onClick={(e) => {
                     e.stopPropagation();
-                    onBranchFromDraft(draft.id);
+                    onRevertToDraft(draft.id);
                   }}
                 >
-                  Branch
+                  Revert
                 </Button>
-              ) : null,
-            ].filter(Boolean)}
-          >
-            <Space direction="vertical" size={2}>
-              <Space>
-                <Text strong>
-                  {draft.label ?? `Draft ${String(draft.number)}`}
-                </Text>
-                {activeDraftId === draft.id ? (
-                  <Tag color="blue">Active</Tag>
+                {onBranchFromDraft ? (
+                  <Button
+                    size="small"
+                    variant="text"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onBranchFromDraft(draft.id);
+                    }}
+                  >
+                    Branch
+                  </Button>
                 ) : null}
               </Space>
-              {draft.preview ? (
-                <Text type="secondary" style={{ fontSize: 12 }}>
-                  {draft.preview}
-                </Text>
-              ) : null}
-            </Space>
-          </List.Item>
-        )}
-      />
+            </li>
+          ))}
+        </ul>
+      )}
     </Card>
   );
 }

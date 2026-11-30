@@ -17,9 +17,12 @@ import {
 import {
   getNavCategories,
   getNavResources,
+  getNavUseCases,
+  isBlocksPath,
   isHomePath,
   isPatternsPath,
   isResourcePath,
+  isScreensPath,
 } from "@/lib/public-shell";
 
 export function MainNav() {
@@ -27,6 +30,8 @@ export function MainNav() {
   const categories = getNavCategories();
   const resources = getNavResources();
   const patternsActive = isPatternsPath(pathname);
+  const useCases = getNavUseCases();
+  const blocksActive = isBlocksPath(pathname);
 
   return (
     <NavigationMenu
@@ -68,6 +73,43 @@ export function MainNav() {
               ))}
             </ul>
           </NavigationMenuContent>
+        </NavigationMenuItem>
+
+        <NavigationMenuItem>
+          <NavigationMenuTrigger className={cn(blocksActive && "bg-muted")}>
+            Blocks
+          </NavigationMenuTrigger>
+          <NavigationMenuContent>
+            <ul className="grid w-[400px] gap-1.5 md:w-[500px] md:grid-cols-2">
+              <ListItem
+                title="All Blocks"
+                href="/blocks"
+                active={pathname === "/blocks"}
+                className="md:col-span-2"
+              >
+                Sections of an AI interface, built from patterns.
+              </ListItem>
+              {useCases.map((useCase) => (
+                <ListItem
+                  key={useCase.id}
+                  title={useCase.name}
+                  href={useCase.href}
+                  count={useCase.count}
+                  active={pathname === useCase.href}
+                >
+                  {useCase.description}
+                </ListItem>
+              ))}
+            </ul>
+          </NavigationMenuContent>
+        </NavigationMenuItem>
+
+        <NavigationMenuItem>
+          <NavigationMenuLink active={isScreensPath(pathname)} asChild>
+            <Link href="/screens" className={navigationMenuTriggerStyle()}>
+              Screens
+            </Link>
+          </NavigationMenuLink>
         </NavigationMenuItem>
 
         {resources.map((res) => (

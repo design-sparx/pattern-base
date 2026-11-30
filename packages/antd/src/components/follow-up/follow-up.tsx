@@ -1,4 +1,4 @@
-import { Button, List, Space, Tag, Typography } from "antd";
+import { Button, Empty, Space, Tag, theme, Typography } from "antd";
 
 import type { FollowUpProps } from "@patternbase/core";
 
@@ -13,6 +13,7 @@ export function FollowUp({
 }: Readonly<FollowUpProps>) {
   const visible = maxVisible ? followUps.slice(0, maxVisible) : followUps;
 
+  const { token } = theme.useToken();
   if (variant === "list") {
     return (
       <div>
@@ -21,21 +22,36 @@ export function FollowUp({
             {title}
           </Text>
         ) : null}
-        <List
-          size="small"
-          dataSource={visible}
-          renderItem={(f) => (
-            <List.Item
-              style={{ cursor: "pointer" }}
-              onClick={() => {
-                onSelect(f);
-              }}
-            >
-              {f.icon ? <span style={{ marginRight: 8 }}>{f.icon}</span> : null}
-              {f.text}
-            </List.Item>
-          )}
-        />
+        {visible.length === 0 ? (
+          <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} />
+        ) : (
+          <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+            {visible.map((f, index) => (
+              <li
+                key={f.id}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  padding: "8px 16px",
+                  borderBottom:
+                    index < visible.length - 1
+                      ? `1px solid ${token.colorSplit}`
+                      : "none",
+                  cursor: "pointer",
+                }}
+                onClick={() => {
+                  onSelect(f);
+                }}
+              >
+                {f.icon ? (
+                  <span style={{ marginRight: 8 }}>{f.icon}</span>
+                ) : null}
+                {f.text}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     );
   }

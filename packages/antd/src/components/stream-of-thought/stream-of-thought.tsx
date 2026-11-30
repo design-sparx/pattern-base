@@ -67,7 +67,7 @@ export function StreamOfThought({
   });
 
   return (
-    <Space direction="vertical" style={{ width: "100%" }}>
+    <Space orientation="vertical" style={{ width: "100%" }}>
       <Space>
         <span>{"\uD83E\uDDE0"}</span>
         <Text strong>Reasoning Process</Text>
@@ -78,7 +78,7 @@ export function StreamOfThought({
       {collapsible ? (
         <Collapse items={items} />
       ) : (
-        <Space direction="vertical" style={{ width: "100%" }}>
+        <Space orientation="vertical" style={{ width: "100%" }}>
           {steps.map((step, index) => {
             const config = STEP_CONFIG[step.type] ?? {
               icon: "\u2022",

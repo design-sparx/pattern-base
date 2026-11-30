@@ -13,18 +13,26 @@ import type { OpenInputProps } from "@patternbase/core";
 
 export function OpenInput({
   placeholder = "Ask anything...",
+  value: controlledValue,
+  onChange,
   onSubmit,
+  clearOnSubmit = true,
   isLoading = false,
   suggestions = [],
   maxLength,
 }: OpenInputProps) {
-  const [value, setValue] = useState("");
+  const [uncontrolledValue, setUncontrolledValue] = useState("");
+  const value = controlledValue ?? uncontrolledValue;
+  const setValue = (next: string) => {
+    if (controlledValue === undefined) setUncontrolledValue(next);
+    onChange?.(next);
+  };
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const handleSubmit = () => {
     if (value.trim()) {
       onSubmit(value.trim());
-      setValue("");
+      if (clearOnSubmit) setValue("");
     }
   };
 

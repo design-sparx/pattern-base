@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { Button, Card, List, Tag, Typography } from "antd";
+import { Button, Card, Empty, Tag, theme, Typography } from "antd";
 
 import type { FootprintsProps } from "@patternbase/core";
 
@@ -48,15 +48,28 @@ function FootprintsEntryList({
   FootprintsPartProps,
   "entries" | "onEntryClick" | "maxVisible" | "showTimestamps"
 >) {
+  const { token } = theme.useToken();
   const visible = maxVisible ? entries.slice(0, maxVisible) : entries;
 
+  if (visible.length === 0)
+    return <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} />;
+
   return (
-    <List
-      size="small"
-      dataSource={visible}
-      renderItem={(e) => (
-        <List.Item
-          style={{ cursor: onEntryClick ? "pointer" : undefined }}
+    <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+      {visible.map((e, index) => (
+        <li
+          key={e.id}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            padding: "8px 16px",
+            borderBottom:
+              index < visible.length - 1
+                ? `1px solid ${token.colorSplit}`
+                : "none",
+            cursor: onEntryClick ? "pointer" : undefined,
+          }}
           onClick={() => onEntryClick?.(e.id)}
           role={onEntryClick ? "button" : undefined}
           tabIndex={onEntryClick ? 0 : undefined}
@@ -67,47 +80,44 @@ function FootprintsEntryList({
             }
           }}
         >
-          <List.Item.Meta
-            title={
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                }}
-              >
-                <Text style={{ fontSize: 13 }}>{e.action}</Text>
-                {showTimestamps ? (
-                  <Text type="secondary" style={{ fontSize: 12 }}>
-                    {e.timestamp.toLocaleString()}
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                marginBottom: 4,
+              }}
+            >
+              <Text style={{ fontSize: 13 }}>{e.action}</Text>
+              {showTimestamps ? (
+                <Text type="secondary" style={{ fontSize: 12 }}>
+                  {e.timestamp.toLocaleString()}
+                </Text>
+              ) : null}
+            </div>
+            <div style={{ color: token.colorTextDescription }}>
+              {e.model ? (
+                <Tag style={{ marginBottom: 4 }}>{e.model}</Tag>
+              ) : null}
+              {e.inputPreview ? (
+                <div>
+                  <Text type="secondary" ellipsis style={{ fontSize: 12 }}>
+                    In: {e.inputPreview}
                   </Text>
-                ) : null}
-              </div>
-            }
-            description={
-              <div>
-                {e.model ? (
-                  <Tag style={{ marginBottom: 4 }}>{e.model}</Tag>
-                ) : null}
-                {e.inputPreview ? (
-                  <div>
-                    <Text type="secondary" ellipsis style={{ fontSize: 12 }}>
-                      In: {e.inputPreview}
-                    </Text>
-                  </div>
-                ) : null}
-                {e.outputPreview ? (
-                  <div>
-                    <Text type="secondary" ellipsis style={{ fontSize: 12 }}>
-                      Out: {e.outputPreview}
-                    </Text>
-                  </div>
-                ) : null}
-              </div>
-            }
-          />
-        </List.Item>
-      )}
-    />
+                </div>
+              ) : null}
+              {e.outputPreview ? (
+                <div>
+                  <Text type="secondary" ellipsis style={{ fontSize: 12 }}>
+                    Out: {e.outputPreview}
+                  </Text>
+                </div>
+              ) : null}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
   );
 }
 

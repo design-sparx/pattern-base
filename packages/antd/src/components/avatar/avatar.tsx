@@ -67,7 +67,7 @@ export function AvatarInline({
         status={status}
         size={size}
       />
-      <Space direction="vertical" size={0}>
+      <Space orientation="vertical" size={0}>
         <Text>{name}</Text>
         {persona ? (
           <Text type="secondary" style={{ fontSize: 12 }}>
@@ -96,7 +96,7 @@ export function AvatarCompact({
         status={status}
         size={size}
       />
-      <Space direction="vertical" size={0}>
+      <Space orientation="vertical" size={0}>
         <Text strong style={{ lineHeight: 1.1 }}>
           {name}
         </Text>
@@ -122,7 +122,7 @@ export function AvatarCard({
 }: AvatarPartProps) {
   return (
     <Card size="small">
-      <Space direction="vertical" size={10} style={{ width: "100%" }}>
+      <Space orientation="vertical" size={10} style={{ width: "100%" }}>
         <Space size={10}>
           <AvatarVisual
             name={name}
@@ -130,7 +130,7 @@ export function AvatarCard({
             status={status}
             size={size}
           />
-          <Space direction="vertical" size={0}>
+          <Space orientation="vertical" size={0}>
             <Text strong>{name}</Text>
             {persona ? <Text type="secondary">{persona}</Text> : null}
           </Space>

@@ -81,7 +81,7 @@ export function RestyleSlider({
   return (
     <Card size="small" title={title ?? "Restyle"}>
       <Paragraph style={{ fontSize: 13 }}>{displayContent}</Paragraph>
-      <Space direction="vertical" style={{ width: "100%" }}>
+      <Space orientation="vertical" style={{ width: "100%" }}>
         {options.length > 0 ? (
           <Space wrap>
             {options.map((opt) => (

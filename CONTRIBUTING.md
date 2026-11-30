@@ -28,7 +28,7 @@ Every pattern must exist in all three UI libraries with identical props, and CI 
 2. Implement it in `packages/{shadcn,mantine,antd}/src/components/<name>/` using only that library's primitives.
 3. Register it in the docs: `apps/docs/src/data/patterns.ts`, demo data, the three `src/lib/preview-catalog/*.tsx` files and `props-data.ts`.
 4. Run `pnpm generate-registry` inside `apps/docs` and commit the generated files.
-5. Prepend an entry to the pattern in `apps/docs/src/data/pattern-changelog.ts` (`version: "unreleased"`).
+5. Prepend an entry to the pattern in `apps/docs/src/data/item-changelog.ts` (`version: "unreleased"`).
 
 ## Checks
 

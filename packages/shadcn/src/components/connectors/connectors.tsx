@@ -24,8 +24,8 @@ export function Connectors({
   const renderSource = (source: (typeof sources)[0]) => (
     <Card key={source.id} className="p-3">
       <CardContent className="flex items-start justify-between p-0">
-        <div className="flex flex-1 flex-col gap-0.5">
-          <div className="flex items-center gap-2">
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-sm font-semibold">{source.name}</span>
             <Badge variant="secondary" className="text-xs">
               <span
@@ -50,7 +50,7 @@ export function Connectors({
             </span>
           ) : null}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           {onSync && source.status === "connected" ? (
             <Button
               variant="ghost"

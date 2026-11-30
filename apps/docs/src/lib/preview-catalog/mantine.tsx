@@ -4,12 +4,20 @@ import * as React from "react";
 
 import {
   ActionPlan as MaActionPlan,
+  AgentMemoryPanel as MaAgentMemoryPanel,
+  AgentPlanReview as MaAgentPlanReview,
+  AgentRunProgress as MaAgentRunProgress,
+  AgentWorkspace as MaAgentWorkspace,
   Attachments as MaAttachments,
   AutoFill as MaAutoFill,
   Avatar as MaAvatar,
   Branches as MaBranches,
   Caveat as MaCaveat,
   ChainedAction as MaChainedAction,
+  ChatAssistant as MaChatAssistant,
+  ChatComposer as MaChatComposer,
+  ChatResponse as MaChatResponse,
+  ChatWelcome as MaChatWelcome,
   CitationsList as MaCitationsList,
   Color as MaColor,
   Connectors as MaConnectors,
@@ -57,7 +65,32 @@ import {
   Verification as MaVerification,
   VoiceAndTone as MaVoiceAndTone,
   Watermark as MaWatermark,
+  ResearchAnswer as MaResearchAnswer,
+  ResearchAssistant as MaResearchAssistant,
+  ResearchQueryBar as MaResearchQueryBar,
+  ResearchSources as MaResearchSources,
+  WritingDraftCompare as MaWritingDraftCompare,
+  WritingEditor as MaWritingEditor,
+  WritingInlineToolbar as MaWritingInlineToolbar,
+  WritingStylePanel as MaWritingStylePanel,
 } from "@patternbase/mantine";
+
+import { useAgentMemoryPanelDemo } from "./agent-memory-panel-demo";
+import { useAgentPlanReviewDemo } from "./agent-plan-review-demo";
+import { useAgentRunProgressDemo } from "./agent-run-progress-demo";
+import { useAgentWorkspaceDemo } from "./agent-workspace-demo";
+import { useChatAssistantDemo } from "./chat-assistant-demo";
+import { useChatComposerDemo } from "./chat-composer-demo";
+import { useChatResponseDemo } from "./chat-response-demo";
+import { useChatWelcomeDemo } from "./chat-welcome-demo";
+import { useResearchAnswerDemo } from "./research-answer-demo";
+import { useResearchAssistantDemo } from "./research-assistant-demo";
+import { useResearchQueryBarDemo } from "./research-query-bar-demo";
+import { useResearchSourcesDemo } from "./research-sources-demo";
+import { useWritingDraftCompareDemo } from "./writing-draft-compare-demo";
+import { useWritingEditorDemo } from "./writing-editor-demo";
+import { useWritingInlineToolbarDemo } from "./writing-inline-toolbar-demo";
+import { useWritingStylePanelDemo } from "./writing-style-panel-demo";
 
 import {
   demoActionPlanSteps,
@@ -121,6 +154,90 @@ import {
   demoVoiceToneAxes,
   demoWatermark,
 } from "@/data/demo-data";
+
+function AgentPlanReviewPreview() {
+  return <MaAgentPlanReview {...useAgentPlanReviewDemo()} />;
+}
+
+function AgentRunProgressPreview() {
+  return <MaAgentRunProgress {...useAgentRunProgressDemo()} />;
+}
+
+function AgentMemoryPanelPreview() {
+  return <MaAgentMemoryPanel {...useAgentMemoryPanelDemo()} />;
+}
+
+/** Fills a preview frame the way an app's page would. */
+function AgentWorkspacePreview() {
+  return (
+    <div style={{ height: "min(40rem, 75svh)" }}>
+      <MaAgentWorkspace {...useAgentWorkspaceDemo()} />
+    </div>
+  );
+}
+
+function ResearchQueryBarPreview() {
+  return <MaResearchQueryBar {...useResearchQueryBarDemo()} />;
+}
+
+function ResearchAnswerPreview() {
+  return <MaResearchAnswer {...useResearchAnswerDemo()} />;
+}
+
+function ResearchSourcesPreview() {
+  return <MaResearchSources {...useResearchSourcesDemo()} />;
+}
+
+/** Fills a preview frame the way an app's page would. */
+function ResearchAssistantPreview() {
+  return (
+    <div style={{ height: "min(40rem, 75svh)" }}>
+      <MaResearchAssistant {...useResearchAssistantDemo()} />
+    </div>
+  );
+}
+
+function WritingInlineToolbarPreview() {
+  return <MaWritingInlineToolbar {...useWritingInlineToolbarDemo()} />;
+}
+
+function WritingStylePanelPreview() {
+  return <MaWritingStylePanel {...useWritingStylePanelDemo()} />;
+}
+
+function WritingDraftComparePreview() {
+  return <MaWritingDraftCompare {...useWritingDraftCompareDemo()} />;
+}
+
+/** Fills a preview frame the way an app's page would. */
+function WritingEditorPreview() {
+  return (
+    <div style={{ height: "min(40rem, 75svh)" }}>
+      <MaWritingEditor {...useWritingEditorDemo()} />
+    </div>
+  );
+}
+
+/** Fills a preview frame the way an app's page would. */
+function ChatAssistantPreview() {
+  return (
+    <div style={{ height: "min(40rem, 75svh)" }}>
+      <MaChatAssistant {...useChatAssistantDemo()} />
+    </div>
+  );
+}
+
+function ChatComposerPreview() {
+  return <MaChatComposer {...useChatComposerDemo()} />;
+}
+
+function ChatWelcomePreview() {
+  return <MaChatWelcome {...useChatWelcomeDemo()} />;
+}
+
+function ChatResponsePreview() {
+  return <MaChatResponse {...useChatResponseDemo()} />;
+}
 
 const noop = () => {
   /* no-op for demo callbacks */
@@ -680,4 +797,21 @@ export const mantinePreviewCatalog: Record<
       showConfidence
     />
   ),
+
+  "chat-composer": ChatComposerPreview,
+  "chat-response": ChatResponsePreview,
+  "chat-welcome": ChatWelcomePreview,
+  "chat-assistant": ChatAssistantPreview,
+  "agent-plan-review": AgentPlanReviewPreview,
+  "agent-run-progress": AgentRunProgressPreview,
+  "agent-memory-panel": AgentMemoryPanelPreview,
+  "agent-workspace": AgentWorkspacePreview,
+  "research-query-bar": ResearchQueryBarPreview,
+  "research-answer": ResearchAnswerPreview,
+  "research-sources": ResearchSourcesPreview,
+  "research-assistant": ResearchAssistantPreview,
+  "writing-inline-toolbar": WritingInlineToolbarPreview,
+  "writing-style-panel": WritingStylePanelPreview,
+  "writing-draft-compare": WritingDraftComparePreview,
+  "writing-editor": WritingEditorPreview,
 };

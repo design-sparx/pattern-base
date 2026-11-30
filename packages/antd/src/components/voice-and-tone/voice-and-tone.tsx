@@ -13,7 +13,7 @@ export function VoiceAndTone({
 }: Readonly<VoiceAndToneProps>) {
   return (
     <Card size="small" title={title}>
-      <Space direction="vertical" style={{ width: "100%" }} size={12}>
+      <Space orientation="vertical" style={{ width: "100%" }} size={12}>
         {axes.map((axis) => (
           <div key={axis.id}>
             <div

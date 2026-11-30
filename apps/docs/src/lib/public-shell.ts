@@ -1,3 +1,4 @@
+import { getBlocksByUseCase, getVisibleUseCases } from "@/data/blocks";
 import { categories, getPatternsByCategory } from "@/data/patterns";
 
 export interface PublicNavCategory {
@@ -22,6 +23,32 @@ export function getNavCategories(): PublicNavCategory[] {
     href: `/patterns/${cat.id}`,
     description: cat.description,
   }));
+}
+
+export interface PublicNavUseCase {
+  id: string;
+  name: string;
+  count: number;
+  href: string;
+  description: string;
+}
+
+export function getNavUseCases(): PublicNavUseCase[] {
+  return getVisibleUseCases().map((useCase) => ({
+    id: useCase.id,
+    name: useCase.name,
+    count: getBlocksByUseCase(useCase.id).length,
+    href: `/blocks/use-case/${useCase.id}`,
+    description: useCase.description,
+  }));
+}
+
+export function isBlocksPath(pathname: string): boolean {
+  return pathname.startsWith("/blocks");
+}
+
+export function isScreensPath(pathname: string): boolean {
+  return pathname === "/screens" || pathname.startsWith("/screens/");
 }
 
 export function getNavResources(): PublicNavResource[] {

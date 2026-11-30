@@ -20,7 +20,10 @@ function componentsDir(uiLibrary: UiLibrary, packagesDir = PACKAGES_DIR) {
   return join(packagesDir, uiLibrary, "src", "components");
 }
 
-/** Where one implementation lives (it may not exist). */
+/** Folders under `components/` that hold something other than patterns. */
+const NON_PATTERN_DIRS = new Set(["ui", "blocks", "screens"]);
+
+/** Where one pattern implementation lives (it may not exist). */
 export function implementationFile(
   uiLibrary: UiLibrary,
   patternId: string,
@@ -33,28 +36,84 @@ export function implementationFile(
   );
 }
 
+/** Where one block implementation lives (it may not exist). */
+export function blockImplementationFile(
+  uiLibrary: UiLibrary,
+  blockSlug: string,
+  packagesDir = PACKAGES_DIR,
+): string {
+  return join(
+    componentsDir(uiLibrary, packagesDir),
+    "blocks",
+    blockSlug,
+    `${blockSlug}.tsx`,
+  );
+}
+
+/** Where one screen implementation lives (it may not exist). */
+export function screenImplementationFile(
+  uiLibrary: UiLibrary,
+  screenSlug: string,
+  packagesDir = PACKAGES_DIR,
+): string {
+  return join(
+    componentsDir(uiLibrary, packagesDir),
+    "screens",
+    screenSlug,
+    `${screenSlug}.tsx`,
+  );
+}
+
+function listDirectories(dir: string): string[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
+    .sort();
+}
+
 /** Pattern ids found on disk for one UI library: one folder per pattern. */
 export function listImplementedPatternIds(
   uiLibrary: UiLibrary,
   packagesDir = PACKAGES_DIR,
 ): string[] {
-  return readdirSync(componentsDir(uiLibrary, packagesDir), {
-    withFileTypes: true,
-  })
-    .filter((d) => d.isDirectory() && d.name !== "ui")
-    .map((d) => d.name)
-    .sort();
+  return listDirectories(componentsDir(uiLibrary, packagesDir)).filter(
+    (name) => !NON_PATTERN_DIRS.has(name),
+  );
+}
+
+/** Block slugs found on disk for one UI library: one folder per block. */
+export function listImplementedBlockSlugs(
+  uiLibrary: UiLibrary,
+  packagesDir = PACKAGES_DIR,
+): string[] {
+  return listDirectories(join(componentsDir(uiLibrary, packagesDir), "blocks"));
+}
+
+/** Screen slugs found on disk for one UI library: one folder per screen. */
+export function listImplementedScreenSlugs(
+  uiLibrary: UiLibrary,
+  packagesDir = PACKAGES_DIR,
+): string[] {
+  return listDirectories(
+    join(componentsDir(uiLibrary, packagesDir), "screens"),
+  );
 }
 
 /** Reads one implementation's source. Throws when it does not exist. */
 export function readImplementationSource(
   uiLibrary: UiLibrary,
-  patternId: string,
+  id: string,
+  kind: "pattern" | "block" | "screen" = "pattern",
 ): string {
-  const filePath = implementationFile(uiLibrary, patternId);
+  const filePath = {
+    pattern: implementationFile,
+    block: blockImplementationFile,
+    screen: screenImplementationFile,
+  }[kind](uiLibrary, id);
   if (!existsSync(filePath)) {
     throw new Error(
-      `Missing implementation: ${uiLibrary}/${patternId} (expected ${filePath})`,
+      `Missing implementation: ${uiLibrary}/${id} (expected ${filePath})`,
     );
   }
   return readSource(filePath);

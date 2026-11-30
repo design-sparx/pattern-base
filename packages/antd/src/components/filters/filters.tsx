@@ -41,7 +41,7 @@ export function Filters({
             onChange(group.id, checked);
           }}
         >
-          <Space direction="vertical">
+          <Space orientation="vertical">
             {group.options.map((opt) => (
               <Checkbox key={opt.id} value={opt.value}>
                 {opt.label}
@@ -61,7 +61,7 @@ export function Filters({
             onChange(group.id, e.target.value);
           }}
         >
-          <Space direction="vertical">
+          <Space orientation="vertical">
             {group.options.map((opt) => (
               <Radio key={opt.id} value={opt.value}>
                 {opt.label}
