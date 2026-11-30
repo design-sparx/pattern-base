@@ -35,6 +35,7 @@ export function AgentRunProgress({
         entries={entries}
         onEntryClick={onEntryClick}
         onClear={onClearEntries}
+        showTimestamps={false}
       />
     </div>
   );

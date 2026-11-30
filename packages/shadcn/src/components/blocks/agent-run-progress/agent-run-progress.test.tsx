@@ -46,6 +46,12 @@ describe("AgentRunProgress", () => {
     expect(screen.getByText("Opened the report")).toBeInTheDocument();
   });
 
+  it("does not print locale-formatted timestamps, which differ between the server and the browser", () => {
+    render(<AgentRunProgress {...baseProps} />);
+    expect(screen.getByText("Opened the report")).toBeInTheDocument();
+    expect(screen.queryByText(/2026/)).not.toBeInTheDocument();
+  });
+
   it("asks to verify through onRunVerification", async () => {
     const onRunVerification = vi.fn();
     render(
