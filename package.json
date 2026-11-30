@@ -31,7 +31,7 @@
     "prettier": "^3.2.0",
     "prettier-plugin-tailwindcss": "^0.6.0",
     "release-it": "^19.2.4",
-    "turbo": "^2.3.0"
+    "turbo": "^2.9.14"
   },
   "packageManager": "pnpm@9.15.0"
 }
