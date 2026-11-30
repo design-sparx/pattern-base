@@ -29,7 +29,7 @@ export function Memory({
           return (
             <List.Item>
               <Space
-                direction="vertical"
+                orientation="vertical"
                 size={6}
                 style={{
                   width: "100%",

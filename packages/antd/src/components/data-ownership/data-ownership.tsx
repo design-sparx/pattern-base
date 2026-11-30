@@ -130,7 +130,7 @@ export function DataOwnershipTable({
             title: "Data Type",
             key: "dataType",
             render: (_, item) => (
-              <Space direction="vertical" size={0}>
+              <Space orientation="vertical" size={0}>
                 <Text style={{ fontSize: 13 }}>{item.dataType}</Text>
                 {item.description ? (
                   <Text type="secondary" style={{ fontSize: 12 }}>

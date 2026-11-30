@@ -27,7 +27,7 @@ export function Controls({
         renderItem={(control) => (
           <List.Item>
             <Space
-              direction="vertical"
+              orientation="vertical"
               size={4}
               style={{
                 width: "100%",

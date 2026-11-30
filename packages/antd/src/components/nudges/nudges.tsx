@@ -30,7 +30,7 @@ export function Nudges({
           : undefined
       }
     >
-      <Space direction="vertical" style={{ width: "100%" }}>
+      <Space orientation="vertical" style={{ width: "100%" }}>
         {visible.map((n) => (
           <Alert
             key={n.id}

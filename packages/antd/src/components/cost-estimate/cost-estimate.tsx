@@ -59,7 +59,7 @@ export function CostEstimate({
 
   return (
     <Card size="small">
-      <Space direction="vertical" style={{ width: "100%" }}>
+      <Space orientation="vertical" style={{ width: "100%" }}>
         <div
           style={{
             display: "flex",

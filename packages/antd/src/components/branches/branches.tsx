@@ -49,7 +49,7 @@ function BranchesBody({
               </Button>,
             ]}
           >
-            <Space direction="vertical" size={2}>
+            <Space orientation="vertical" size={2}>
               <Space>
                 <Text strong>{branch.label}</Text>
                 {activeBranchId === branch.id ? (

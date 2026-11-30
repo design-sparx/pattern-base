@@ -28,7 +28,7 @@ function SharedVisionBody({
 
   return (
     <Card size="small" title={title}>
-      <Space direction="vertical" size={12} style={{ width: "100%" }}>
+      <Space orientation="vertical" size={12} style={{ width: "100%" }}>
         <Space wrap>
           {participants.map((participant) => (
             <Tag
@@ -100,7 +100,7 @@ function SharedVisionBody({
             rowKey="id"
             renderItem={(item) => (
               <List.Item>
-                <Space direction="vertical" size={2}>
+                <Space orientation="vertical" size={2}>
                   <Space>
                     <Text strong>{item.label}</Text>
                     {item.type ? <Tag>{item.type}</Tag> : null}

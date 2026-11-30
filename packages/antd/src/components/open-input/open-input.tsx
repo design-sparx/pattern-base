@@ -39,7 +39,7 @@ export function OpenInput({
   };
 
   return (
-    <Space direction="vertical" style={{ width: "100%" }}>
+    <Space orientation="vertical" style={{ width: "100%" }}>
       {suggestions.length > 0 && !value && (
         <Space wrap>
           {suggestions.map((s) => (

@@ -21,7 +21,7 @@ export function Verification({
 }: Readonly<VerificationProps>) {
   if (variant === "inline") {
     return (
-      <Space direction="vertical" size={8} style={{ width: "100%" }}>
+      <Space orientation="vertical" size={8} style={{ width: "100%" }}>
         <Space>
           <Text strong>{title}</Text>
           {onRunVerification ? (
@@ -93,7 +93,7 @@ export function Verification({
               onSelectClaim?.(claim.id);
             }}
           >
-            <Space direction="vertical" size={6} style={{ width: "100%" }}>
+            <Space orientation="vertical" size={6} style={{ width: "100%" }}>
               <Space>
                 <Text>{claim.text}</Text>
                 {claim.status ? (

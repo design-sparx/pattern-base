@@ -21,7 +21,7 @@ export function ParameterControl({
 }: ParameterControlProps) {
   const { token } = theme.useToken();
   return (
-    <Space direction="vertical" style={{ width: "100%" }} size="large">
+    <Space orientation="vertical" style={{ width: "100%" }} size="large">
       {title ? (
         <Text strong style={{ fontSize: 16 }}>
           {title}
@@ -38,7 +38,7 @@ export function ParameterControl({
         {parameters.map((param) => (
           <Space
             key={param.id}
-            direction="vertical"
+            orientation="vertical"
             style={{ width: layout === "horizontal" ? 200 : "100%" }}
             size="small"
           >

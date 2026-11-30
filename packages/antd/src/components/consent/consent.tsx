@@ -67,7 +67,7 @@ function ConsentCard(props: ConsentPartProps) {
         </Text>
       ) : null}
 
-      <Space direction="vertical" style={{ width: "100%" }}>
+      <Space orientation="vertical" style={{ width: "100%" }}>
         {items.map((item) => (
           <Checkbox
             key={item.id}

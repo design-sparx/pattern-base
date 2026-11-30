@@ -34,7 +34,7 @@ export function PresetStyles({
                 onApplyPreset(preset.id, preset.values);
               }}
             >
-              <Space direction="vertical" size={2}>
+              <Space orientation="vertical" size={2}>
                 <Text strong>
                   {preset.icon ? (
                     <span style={{ marginRight: 4 }}>{preset.icon}</span>

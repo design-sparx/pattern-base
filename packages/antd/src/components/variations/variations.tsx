@@ -41,7 +41,7 @@ export function Variations({
 
   if (layout === "list") {
     return (
-      <Space direction="vertical" style={{ width: "100%" }}>
+      <Space orientation="vertical" style={{ width: "100%" }}>
         {variations.map((v, i) => (
           <Card
             key={v.id}
@@ -53,7 +53,7 @@ export function Variations({
             }}
             onClick={() => onSelect?.(v.id)}
           >
-            <Space direction="vertical" size={4} style={{ width: "100%" }}>
+            <Space orientation="vertical" size={4} style={{ width: "100%" }}>
               <Space>
                 <Tag>{v.label ?? `#${String(i + 1)}`}</Tag>
                 {selectedId === v.id && (
@@ -88,7 +88,7 @@ export function Variations({
             }}
             onClick={() => onSelect?.(v.id)}
           >
-            <Space direction="vertical" size={8} style={{ width: "100%" }}>
+            <Space orientation="vertical" size={8} style={{ width: "100%" }}>
               <Space>
                 <Tag>{v.label ?? `Variation ${String(i + 1)}`}</Tag>
                 {selectedId === v.id && (

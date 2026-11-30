@@ -125,7 +125,7 @@ export function Synthesis({
           >
             Sources ({sources.length})
           </Text>
-          <Space direction="vertical" style={{ width: "100%" }} size={4}>
+          <Space orientation="vertical" style={{ width: "100%" }} size={4}>
             {sources.map((src) => (
               <div
                 key={src.id}

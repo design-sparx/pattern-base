@@ -92,7 +92,7 @@ export function Templates({
                     }}
                     style={{ height: "100%" }}
                   >
-                    <Space direction="vertical" size={4}>
+                    <Space orientation="vertical" size={4}>
                       <Text strong>
                         {t.icon ? (
                           <span style={{ marginRight: 8 }}>{t.icon}</span>

@@ -65,7 +65,7 @@ export function Connectors({
                 ) : null,
               ].filter(Boolean)}
             >
-              <Space direction="vertical" size={2}>
+              <Space orientation="vertical" size={2}>
                 <Space size={8}>
                   <Text strong>{source.name}</Text>
                   {source.type ? <Tag>{source.type}</Tag> : null}

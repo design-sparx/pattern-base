@@ -26,7 +26,7 @@ export function SavedStyles({
   if (variant === "cards") {
     return (
       <Card size="small" title={title}>
-        <Space direction="vertical" style={{ width: "100%" }} size={10}>
+        <Space orientation="vertical" style={{ width: "100%" }} size={10}>
           <Space.Compact style={{ width: "100%" }}>
             <Input
               placeholder="Save current style as..."
@@ -67,7 +67,11 @@ export function SavedStyles({
                   onSelectStyle(style.id);
                 }}
               >
-                <Space direction="vertical" size={2} style={{ width: "100%" }}>
+                <Space
+                  orientation="vertical"
+                  size={2}
+                  style={{ width: "100%" }}
+                >
                   <Space>
                     <Text strong>{style.name}</Text>
                     {style.isDefault ? <Tag color="blue">Default</Tag> : null}
@@ -101,7 +105,7 @@ export function SavedStyles({
 
   return (
     <Card size="small" title={title}>
-      <Space direction="vertical" style={{ width: "100%" }} size={10}>
+      <Space orientation="vertical" style={{ width: "100%" }} size={10}>
         <Space.Compact style={{ width: "100%" }}>
           <Input
             placeholder="Save current style as..."
@@ -158,7 +162,7 @@ export function SavedStyles({
                   : undefined
               }
             >
-              <Space direction="vertical" size={2}>
+              <Space orientation="vertical" size={2}>
                 <Space>
                   <Text strong>{style.name}</Text>
                   {style.isDefault ? <Tag color="blue">Default</Tag> : null}

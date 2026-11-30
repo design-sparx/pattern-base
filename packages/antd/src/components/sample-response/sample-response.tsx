@@ -15,7 +15,7 @@ export function SampleResponseInline({
   title = "Sample Response",
 }: SampleResponsePartProps) {
   return (
-    <Space direction="vertical" size={6} style={{ width: "100%" }}>
+    <Space orientation="vertical" size={6} style={{ width: "100%" }}>
       <Space>
         <Text strong>{title}</Text>
         <Button

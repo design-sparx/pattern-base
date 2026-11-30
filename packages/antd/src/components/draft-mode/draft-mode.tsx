@@ -63,7 +63,7 @@ function DraftModeBody({
               ) : null,
             ].filter(Boolean)}
           >
-            <Space direction="vertical" size={2}>
+            <Space orientation="vertical" size={2}>
               <Space>
                 <Text strong>
                   {draft.label ?? `Draft ${String(draft.number)}`}

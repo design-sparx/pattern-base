@@ -29,7 +29,7 @@ export function ModelManagement({
         }}
         style={{ width: "100%" }}
       >
-        <Space direction="vertical" style={{ width: "100%" }}>
+        <Space orientation="vertical" style={{ width: "100%" }}>
           {Object.entries(grouped).map(([provider, providerModels]) => (
             <div key={provider}>
               {groupByProvider ? (
@@ -63,7 +63,7 @@ export function ModelManagement({
                     }}
                   >
                     <Space
-                      direction="vertical"
+                      orientation="vertical"
                       size={2}
                       style={{ width: "100%" }}
                     >

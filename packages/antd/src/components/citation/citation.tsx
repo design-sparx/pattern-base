@@ -29,7 +29,7 @@ export function Citation({ citation }: CitationProps) {
 
   return (
     <Card size="small" style={{ marginBottom: 8 }}>
-      <Space direction="vertical" style={{ width: "100%" }}>
+      <Space orientation="vertical" style={{ width: "100%" }}>
         <div
           style={{
             display: "flex",
@@ -37,7 +37,7 @@ export function Citation({ citation }: CitationProps) {
             alignItems: "flex-start",
           }}
         >
-          <Space direction="vertical" size={2}>
+          <Space orientation="vertical" size={2}>
             <Space>
               <Text strong style={{ color: token.colorPrimary }}>
                 {source}
@@ -99,7 +99,7 @@ export function CitationsList({
   const display = showAll ? citations : citations.slice(0, maxVisible);
 
   return (
-    <Space direction="vertical" style={{ width: "100%" }}>
+    <Space orientation="vertical" style={{ width: "100%" }}>
       <Space>
         <Text strong>{title}</Text>
         <Badge

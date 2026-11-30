@@ -63,7 +63,7 @@ export function ActionPlan({
       ) : null}
 
       <Steps
-        direction="vertical"
+        orientation="vertical"
         size="small"
         items={steps.map((step) => ({
           title: (
