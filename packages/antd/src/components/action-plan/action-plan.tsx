@@ -87,7 +87,7 @@ export function ActionPlan({
               ) : null}
             </span>
           ),
-          description: (
+          content: (
             <div>
               {step.description ? (
                 <Text type="secondary" style={{ fontSize: 12 }}>
