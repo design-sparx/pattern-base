@@ -43,7 +43,7 @@
     "jsdom": "^25.0.0",
     "tsup": "^8.0.1",
     "typescript": "^5.3.3",
-    "vitest": "^2.0.0",
+    "vitest": "^4.1.11",
     "rimraf": "^5.0.5"
   },
   "publishConfig": {
